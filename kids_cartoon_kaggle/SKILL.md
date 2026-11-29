@@ -16,7 +16,7 @@
 
 ## Write the episode script
 
-- An episode is 15 shots. Shot 1 is the opening with no dialogue. Shots 2 to 15 have 2 spoken lines each.
+- An episode is 15 shots. Shot 1 is the opening with no dialogue. Shots 2 to 15 have 3 spoken lines each.
 - Each episode follows five parts, counted in shots, not seconds (one shot = one model generation; see the duration rule below): opening hook (Shot 1, the crisis is already in progress, the first line is a reaction not a greeting), escalation (Shots 2 to 3, the problem gets worse or the first attempt fails, and by the end of Shot 3 the viewer knows the problem, the characters, and what to learn), question and answer (Shots 4 to 10, 3 to 4 rounds, speaking while doing), reversal (Shots 11 to 13, an unexpected small turn), warm ending (Shots 14 to 15, a hug, a high-five, or laughing together, freezing on Huihui's big laugh).
 - Change the variant every 10 episodes to stay fresh: a new friend moves to town, a small misunderstanding, a small competition, or a small help.
 - No core-word list: there is no 'core words' concept in this series. Do not invent, list, count, or require repetition of core words in the skill or in a script. Vocabulary comes from the dialogue itself.
@@ -143,18 +143,20 @@
 
 ## Dialogue and voice
 
-- Dialogue is US Grade 3 level (8 to 9 year old native speakers). Every line is a complete natural sentence of 7 words or fewer, and its Chinese translation must be instantly clear to someone who does not read English.
+- Dialogue is US Grade 3 level (8 to 9 year old native speakers). Every line is a complete natural sentence of 7 words or fewer, and its Chinese translation must be instantly clear to someone who does not read English. The rabbit's echo lines are the one exception: an echo is a single key word or a short repeated sentence asked back as a curious question ("Sunshine?", "I am up?").
 
 - The vocabulary list must cover the dialogue's key words.
 
-- Each shot has 2 lines, except the opening shot, which has no dialogue.
+- Each shot has 3 lines, except the opening shot, which has no dialogue.
 
 - Voice anchors are all Lion King characters: Huihui is young Simba, Ningning is young Nala, Tiaotiao is Nala higher and more lively, Zhuangzhuang is young Pumbaa, Pipi is Timon, Dudu is young Mufasa, Qiuqiu is Zazu, Huahua is Nala gentler and more elegant. The adult characters are also anchored: Mom is Sarabi, Teacher is adult Nala, Grandma is older Sarabi, Doctor is Mufasa. The last three child characters are assigned by image inference and the user has the final say if they differ. Timbre and pitch come from the anchor alone, so put no pitch words in the anchors.
 
 - Per-line delivery follows the script's emotion words (sleepily, excitedly, and so on), which take priority over the anchor's default mood.
 
+- Tiaotiao's echo role (2026-11-29, user decision): from Shot 3 on, the very small rabbit Tiaotiao always follows beside Ningning, clearly smaller than the goat, the smallest of the three. She is the teaching echo: she repeats what the others say, but only key words and complex sentences. A key word she asks back curiously as a one-word question ("Sunshine?", "Shoes?", "Pancakes?"); a complex sentence she repeats once in a wondering tone, as if thinking about what the other person said ("I am up?", "Thank you so much?"). The echo's delivery is always curious and wondering, never flat. Write the echo line in the prompt with her full voice anchor (young Nala, higher and more lively) plus "speaking curiously, wondering what she/he means".
+
 - Voice requirements are mandatory in every dialogue shot's prompt, written out in full for each line in speaking order: who speaks, the voice anchor (Lion King character), and the emotion/delivery word from the script. Quote each line exactly once. Never leave the voice anchor or the delivery out of the prompt, and never write a dialogue prompt without them. The speaking voice and lip movement are generated together by the model; a line must be spoken in the anchor's voice with the scripted emotion, and in a sleepy scene the sleepiness must be in the voice itself, not only in the picture.
-- In a two-character shot the two lines must be two clearly different voices. Write "Two clearly different voices, never the same voice for both lines" in the prompt, and name each voice as clearly a little girl's voice or clearly a little boy's voice with its anchor. Shot 3 v1 failed this: both lines sounded like the tiger's voice while the goat's mouth was moving. Shot 3 v3 fixed it (first line ~432 Hz, second line ~184 Hz).
+- Each character's lines must be in that character's own voice, clearly different from every other character's voice. Write "Each character speaks in their own clearly different voice, never the same voice for two characters" in the prompt, and name each voice as clearly a little girl's voice or clearly a little boy's voice with its anchor. Ningning and Tiaotiao are both young Nala, so separate them by pitch and energy: Ningning is young Nala sweet and clear, Tiaotiao is young Nala higher and more lively. Shot 3 v1 failed this: both lines sounded like the tiger's voice while the goat's mouth was moving. Shot 3 v3 fixed it (first line ~432 Hz, second line ~184 Hz).
 - Only the speaking character's mouth moves for each line. Write it in the prompt: when the goat speaks, only the goat's mouth moves and the tiger's mouth stays still; when the tiger speaks, only the tiger's mouth moves and the goat's mouth stays CLOSED in a smile, her lips together, she does not move her mouth at all. Shot 3 v2 failed this: the goat's mouth moved during the tiger's line.
 - A character's laughter must stay the SAME voice from the first giggle to the last, never changing halfway through. The general rule: laughter is pinned to the character's own voice, the same anchor as the speaking voice — Huihui laughs young Simba's laugh, Ningning laughs young Nala's laugh. Write it in the prompt: "he laughs all the way through in the SAME voice — young Simba's laugh, his own laugh, a high bright child's laugh from the first giggle to the last, never an adult voice, never a deep laugh, never any other voice." Shot 4 v2 failed this: the user heard Huihui's laugh change from a child's voice in the first half to an adult's voice in the second half, and measurement agreed — spectral centroid 2091 Hz in the early laugh, ~1243 Hz in the late laugh, while "Stop it" was bright again at 2113 Hz.
 
@@ -166,7 +168,7 @@
 
 - Shot 1 is the opening: no dialogue, a crisis close-up, the announcement, at least 2 seconds of interval, then the protagonist's first silent physical reaction. The slow push-in on shot 1 is done at assembly, not by the video model.
 
-- Shot 2 is the hook: protagonist reaction plus the first two story lines. The first line is a reaction, not a greeting. The episode title is overlaid on this shot.
+- Shot 2 is the hook: protagonist reaction plus the first three story lines. The first line is a reaction, not a greeting. The episode title is overlaid on this shot.
 
 - Shot 3 is the escalation: the problem gets worse or the first attempt fails. By the end of Shot 3 the viewer knows the problem, the characters, and what to learn.
 
@@ -180,7 +182,7 @@
 
 - Extract frames and check for burned-in text on every frame, including the first frame of a no-dialogue shot, plus two legs, the action, and the characters.
 - Check the camera framing on the first, middle, and last frames: the framing must not change. The model pushes in on its own even when the prompt says the camera never moves (Shot 3 v2 pushed in between t=2 and t=5, v3 between t=5 and t=6.5, and stayed close to the end). A shot whose framing drifts is regenerated.
-- Check voice separation, not only the words: measure the pitch (F0 median) of each line's audio burst. The two lines must sit clearly apart (Shot 3 v3: ~432 Hz for the girl's line, ~184 Hz for the boy's line). Two lines near the same fundamental mean one voice did both lines. Check a laughing character's voice the same way across the whole laugh, not only at one moment, and against the character's own anchor voice: compare the early laugh with the late laugh (spectral centroid and high-frequency energy). Shot 4 v2 failed this: the laugh's centroid fell from 2091 Hz early to ~1243 Hz late, a child's laugh turning into an adult's laugh mid-shot.
+- Check voice separation, not only the words: measure the pitch (F0 median) of each line's audio burst. The lines from different characters must sit clearly apart (Shot 3 v3: ~432 Hz for the girl's line, ~184 Hz for the boy's line). Two lines near the same fundamental mean one voice did both lines. Check the echo line too: it must be the rabbit's own high lively voice, not the voice of the character she is echoing. Check a laughing character's voice the same way across the whole laugh, not only at one moment, and against the character's own anchor voice: compare the early laugh with the late laugh (spectral centroid and high-frequency energy). Shot 4 v2 failed this: the laugh's centroid fell from 2091 Hz early to ~1243 Hz late, a child's laugh turning into an adult's laugh mid-shot.
 - Check the true last frame by extracting the frame at 9.9 seconds from the settled file. A screenshot taken mid-video is not the last frame: at 8 seconds Huihui is mid-line with his mouth moving and his eyes open, while the true last frame at 9.9 seconds has both characters' eyes closed. (2026-11-29: the user caught this with their own screenshot.)
 - Check Huihui's eye color (deep blue) and the bunny's eyes (open dots) on every checked frame.
 
