@@ -65,7 +65,7 @@
 
 - Describe every animal in full in every shot's prompt, and keep only one of each animal in the whole episode.
 
-- Write "exactly ONE rabbit" in the prompt, not just "one rabbit": the model produced a duplicate rabbit in Shot 3 v8 and v22. Write Ningning as "only slightly chubby, NOT very fat" and place that phrase AFTER the bipedal instruction, never before it. Never write "slim" before "bipedal": Shot 3 v7 and v25 both regressed her into a QUADRUPED real goat when "slim" came before the bipedal wording.
+- Write "exactly ONE rabbit" in the prompt, not just "one rabbit": the model produced a duplicate rabbit in Shot 3 v8 and v22. Write Ningning as "only slightly chubby, NOT very fat" and place that phrase AFTER the bipedal instruction, never before it. Never write "slim" before "bipedal": Shot 3 v7 and v25 both regressed her into a QUADRUPED real goat when "slim" came before the bipedal wording. **Every close-up prompt must name the setting (the bedroom, the wardrobe, the mostly-closed curtains, the bed) — Shot 4 v1's Ningning close-up named only her and the model put her outdoors on grass; Shot 4 v2 anchored the bedroom and she stayed in it.**
 
 - Remove "standing" from the appearance block when the action is not standing, because appearance wording can override the action sentence.
 
