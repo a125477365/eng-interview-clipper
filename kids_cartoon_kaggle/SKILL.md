@@ -111,11 +111,11 @@
 
 - The style is 3D cute-pet animation, chubby round bodies, big round heads (head about 1/3 of body height), soft toy-like fur.
 
-- Huihui is a white tiger: white fur with grey-black stripes, red vest with gold buttons open at the front, red shorts, big round deep-blue eyes. He is about 7 years old, strong, boyish, brave, and friendly. His catchphrases are "I can try!", "Don't worry, I'm here!", and "We are friends!"
+- Huihui is a white tiger: white fur with grey-black stripes, red vest with gold buttons open at the front, red shorts, big round deep-blue eyes. **His arms are SHORT and stubby, like a chubby cartoon child: his paws end at his waist, well above his shorts — his arms are only about 15% of his total height. Write "short stubby arms, his paws end at his waist" in every prompt.** He is about 7 years old, strong, boyish, brave, and friendly. His catchphrases are "I can try!", "Don't worry, I'm here!", and "We are friends!"
 
-- Ningning is a white goat: white fur, pink dress and pink scarf, small horns, standing on two legs like a person. She is Huihui's younger sister, about 4 years old, gentle, curious, and she asks "why" — she is the one who asks the questions and Huihui answers. Her voice must be clearly a girl's voice, never a boy's.
+- Ningning is a white goat: white fur, pink dress and pink scarf, small horns, standing on two legs like a person. **Her arms are SHORT and stubby, like a chubby cartoon baby: her paws end at her waist (around her belly button), well above the hem of her dress — her arms are only about 15% of her total height, roughly HALF the length of a human child's arms. NEVER long arms hanging to her knees or thighs. Write "short stubby arms, her paws end at her waist, well above the hem of her dress" in every prompt — the model defaults to long human-length arms if this is not pinned (Shot 8 first-frame still v1–v3 all failed this to some degree: her arms hung to her knees/thighs instead of ending at her waist; the image model has a strong prior for long goat legs and resists the correction, so verify her arm length on every still and clip).** She is Huihui's younger sister, about 4 years old, gentle, curious, and she asks "why" — she is the one who asks the questions and Huihui answers. Her voice must be clearly a girl's voice, never a boy's.
 
-- Tiaotiao is a white rabbit: white fur, long upright ears with pink inner ears, pink bow headband, red dress, standing on two legs. Only one white rabbit exists in the whole series.
+- Tiaotiao is a white rabbit: white fur, long upright ears with pink inner ears, pink bow headband, red dress, standing on two legs. **Her arms are SHORT and stubby, like a chubby cartoon baby: her paws end at her waist, well above the hem of her dress. Write "short stubby arms, her paws end at her waist" in every prompt.** Only one white rabbit exists in the whole series.
 
 - Zhuangzhuang is a grey-blue little elephant: plain grey-blue skin with subtle wrinkles (smooth skin, NOT furry), big floppy ears, long trunk in front, NO clothes and NO vest (deliberate), clearly bigger than the other animals, chubby round body, big round head, small round friendly eyes with highlights, friendly smile. Bipedal, standing on 2 legs, 2 arms.
 
@@ -267,3 +267,6 @@
 
 - Try a corrected prompt or first frame only when the picture is otherwise right; a prompt change does not cure a wrong character or a wrong action.
 
+
+## EP2 rebuild (2026-11-29, user decision)
+- Ningning's arms were drawn too long in every EP2 shot (hanging to her knees/thighs instead of ending at her waist, as in the reference image). Root cause: the skill's character text never specified arm length, so the model defaulted to long human-length arms. Fixed by writing the short-arm spec into every character description above and into every prompt. **Verify arm length on every still and clip: all three characters have short stubby arms with paws ending at the waist.** The user ordered a full EP2 rebuild from Shot 1 (2026-11-29 19:55), strictly following the skill's character descriptions.
