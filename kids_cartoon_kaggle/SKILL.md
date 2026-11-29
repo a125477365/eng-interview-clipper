@@ -55,7 +55,7 @@
 
 - Speaker order and voice anchors go in the prompt, for example "The goat speaks first, in a voice like young Nala... The tiger answers sleepily..., in a voice like young Simba..."
 
-- The prompt carries the picture, the speaker order with voice anchors, the lighting sentences, and a fixed closing sentence such as "Fixed wide camera, no camera movement. No subtitles, no captions, no text on screen, no extra limbs, the goat stands on two legs." Adjust the closing sentence per shot.
+- The prompt carries the picture, the speaker order with voice anchors, the lighting sentences, and a fixed closing sentence such as "Fixed wide camera, no camera movement. No subtitles, no captions, no text on screen, no extra limbs, the goat stands on two legs." Adjust the closing sentence per shot. For the camera, use the stronger wording: "the camera is completely static and never moves, the framing NEVER changes: the wide shot stays wide from the first frame to the last frame, no zoom, no push-in, no pull-back, no cut to a close-up, the whole room stays in frame the entire time." The model still sometimes pushes in despite this, so verify the framing on every shot (see Verify).
 
 - The lighting sentences must say warm, bright, even natural morning light: "Bright, even, warm natural morning light throughout the scene, no shadows, no dark corners, no vignette." plus "Pure saturated warm colors, clean bright high-definition look, sharp details." Do NOT write the word "flat" for lighting. (2026-11-29: the user chose warm natural light over flat; flat was the earlier rule.)
 
@@ -78,6 +78,10 @@
 - Never use the previous shot's last frame directly as the next shot's first frame. For every shot from shot 2 onward, first regenerate an identical high-quality still from the previous shot's settled last frame with the image model, and use that regenerated still as the first-frame image input for the next shot.
 
 - The regenerated still keeps the same characters, poses, positions, room and door, and only raises the quality to the reference-image standard: warm, bright, even natural light, clean saturated colors, sharp HD. Resize it to 1280x720 and show it to the user before the shot is dispatched. If the user does not answer within 1 minute, proceed on the assistant's own recommendation.
+- Generate the still from the previous shot's settled LAST frame, never from an earlier still. Bridging from the previous shot's first-frame still was tried for Shot 4 and rejected by the user: it is not the last frame, and the characters come out wrong.
+- Keep the last frame's composition and framing in the still. Do NOT widen a close-up last frame into a full wide room shot: the image model redraws the scene, moves the characters, and breaks continuity. If the last frame is a close-up, the next shot's first frame stays a close-up with the same composition.
+- A character's size in the still must match how they look in the previous shot. Ningning drawn smaller than she appears in the previous shot was rejected by the user (Shot 4 still v1).
+- Re-render the still as a sharp high-definition image (the image model outputs 2048x1152 natively). A frame taken from the video is soft; the still must be re-rendered crisply, with fine fur detail, clear eye highlights, and no blur or compression artifacts. (2026-11-29: the user asked for the Shot 4 first frame to be re-rendered in HD for this reason.)
 
 - The regenerated still gets closer to the reference look, but it cannot be pixel-identical to the last frame. Judge it by whether the characters, poses, and composition match and the quality is high, not by pixel equality.
 
@@ -98,6 +102,7 @@
 - Every shot prompt names the fixed props in full, including the three plush toys by name, count, and position.
 - The first-frame still and the end-frame still of a shot must show the identical room, the identical props in identical places, and the same camera framing. If the two stills disagree on any prop, regenerate the stills until they agree. Never dispatch a video from stills that disagree.
 - Verify prop permanence on every checked frame: the alarm clock, the three plush toys, the furniture, and the drawings must be in the same places in the first, middle, and last frames.
+- The beige plush bunny's eyes are two open round black dots in every frame: never closed, never curved lines. The bunny's eyes closed mid-shot in Shot 3 v1 and v2 despite the general "eyes open" wording; pin them as open dots in the prompt.
 
 ## Characters and picture style
 
@@ -126,6 +131,7 @@
 - The character reference images are the gold standard for how each character looks. They sit in the same directory as this skill (huihui_char_ref.png, ningning_char_ref.png, tiaotiao_char_ref.png); download them with the skill. If a character has no reference image yet, regenerate it following the appearance descriptions in this section.
 
 - Eyes are very large perfect circles, deep-blue irises, large black pupils, two white highlights. Eyebrows are thin, soft, slightly arched, never slanted.
+- Huihui's irises are DEEP BLUE in every frame, never brown, never amber, never any other color. Shot 3 v2 failed this: his irises came out amber/brown in the close-ups. Write the deep-blue requirement in every shot's prompt.
 
 - New characters are generated in the established set style. The user no longer needs to see each new character first.
 
@@ -148,6 +154,8 @@
 - Per-line delivery follows the script's emotion words (sleepily, excitedly, and so on), which take priority over the anchor's default mood.
 
 - Voice requirements are mandatory in every dialogue shot's prompt, written out in full for each line in speaking order: who speaks, the voice anchor (Lion King character), and the emotion/delivery word from the script. Quote each line exactly once. Never leave the voice anchor or the delivery out of the prompt, and never write a dialogue prompt without them. The speaking voice and lip movement are generated together by the model; a line must be spoken in the anchor's voice with the scripted emotion, and in a sleepy scene the sleepiness must be in the voice itself, not only in the picture.
+- In a two-character shot the two lines must be two clearly different voices. Write "Two clearly different voices, never the same voice for both lines" in the prompt, and name each voice as clearly a little girl's voice or clearly a little boy's voice with its anchor. Shot 3 v1 failed this: both lines sounded like the tiger's voice while the goat's mouth was moving. Shot 3 v3 fixed it (first line ~432 Hz, second line ~184 Hz).
+- Only the speaking character's mouth moves for each line. Write it in the prompt: when the goat speaks, only the goat's mouth moves and the tiger's mouth stays still; when the tiger speaks, only the tiger's mouth moves and the goat's mouth stays CLOSED in a smile, her lips together, she does not move her mouth at all. Shot 3 v2 failed this: the goat's mouth moved during the tiger's line.
 
 - Treat sleepiness as emotion in the performance, not as slower audio, and do not slow audio to 0.75x or 0.7x to fake a sleepy voice.
 
@@ -170,6 +178,10 @@
 - Never trust a report of resolution, pose, camera, transcription, or file size. Verify every shot yourself by extracting frames from the generated file.
 
 - Extract frames and check for burned-in text on every frame, including the first frame of a no-dialogue shot, plus two legs, the action, and the characters.
+- Check the camera framing on the first, middle, and last frames: the framing must not change. The model pushes in on its own even when the prompt says the camera never moves (Shot 3 v2 pushed in between t=2 and t=5, v3 between t=5 and t=6.5, and stayed close to the end). A shot whose framing drifts is regenerated.
+- Check voice separation, not only the words: measure the pitch (F0 median) of each line's audio burst. The two lines must sit clearly apart (Shot 3 v3: ~432 Hz for the girl's line, ~184 Hz for the boy's line). Two lines near the same fundamental mean one voice did both lines.
+- Check the true last frame by extracting the frame at 9.9 seconds from the settled file. A screenshot taken mid-video is not the last frame: at 8 seconds Huihui is mid-line with his mouth moving and his eyes open, while the true last frame at 9.9 seconds has both characters' eyes closed. (2026-11-29: the user caught this with their own screenshot.)
+- Check Huihui's eye color (deep blue) and the bunny's eyes (open dots) on every checked frame.
 
 - Run ASR yourself on the generated clip. Whisper hallucinates on non-speech, so verify pauses with ffmpeg silencedetect (noise=-40dB, d=0.2, -v info).
 
