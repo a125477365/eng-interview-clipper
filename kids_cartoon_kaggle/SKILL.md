@@ -8,7 +8,7 @@
 
 - Gather every file, reference image and prompt before you start so a batch never waits on a missing input.
 
-- Muse generates at most 6 videos per user message, so 15 shots need at least 3 batches. Do Shot 1 first (Gate 2), verify it, then continue in batches of up to 6, verifying each batch before the next.
+- Muse generates at most 6 videos per user message, so 15 shots need at least 3 batches. Do Shot 1 first (Gate 2), verify it, then continue in batches of up to 6, verifying each batch before the next. Multi-speaker shots use the shot/reverse-shot structure (about 5 short generations per shot: silent establishing, one close-up per line, silent closing), so a multi-speaker shot counts as several generations against the 6-per-message limit — plan batches accordingly.
 
 - Quota is Muse's overall weekly usage, not a Kaggle account quota. Do not quote a Kaggle quota, account, or GPU hours.
 
@@ -39,7 +39,7 @@
 
 - Use Muse's own video generation (`media.generate_video`) as the only model. Do not use Kaggle, MiniMax H3 Turbo, LTX-2.5, or any other external video model as the primary route.
 
-- One shot = one Muse generation. A generation takes a prompt made of text plus image inputs (character reference images and, where needed, a first-frame still).
+- One shot = one Muse generation, EXCEPT for multi-speaker shots, which use the shot/reverse-shot structure (see "Multi-speaker shots" below): one shot = several short Muse generations (one per speaker per line, plus silent wide bookends), assembled with ffmpeg into one complete shot. A generation takes a prompt made of text plus image inputs (character reference images and, where needed, a first-frame still).
 
 - Observed output, to verify on every clip: 1280x720, about 10 seconds per generation. There is no resolution choice in the tool (no 720p / 1080p / 4K option), so do not claim one and do not pad a 1280x704 file — that padding was for the old H3 route.
 
@@ -65,6 +65,8 @@
 
 - Describe every animal in full in every shot's prompt, and keep only one of each animal in the whole episode.
 
+- Write "exactly ONE rabbit" in the prompt, not just "one rabbit": the model produced a duplicate rabbit in Shot 3 v8 and v22. Write Ningning as "only slightly chubby, NOT very fat" and place that phrase AFTER the bipedal instruction, never before it. Never write "slim" before "bipedal": Shot 3 v7 and v25 both regressed her into a QUADRUPED real goat when "slim" came before the bipedal wording.
+
 - Remove "standing" from the appearance block when the action is not standing, because appearance wording can override the action sentence.
 
 - When a shot's scripted lines are short and the shot is long, the model tends to add improvised sounds before them. Guard with "each line spoken once" and "only these two characters speak" in the prompt. Whether to trim or keep any extra lead-in sound is the user's call.
@@ -79,6 +81,7 @@
 
 - The regenerated still keeps the same characters, poses, positions, room and door, and only raises the quality to the reference-image standard: warm, bright, even natural light, clean saturated colors, sharp HD. Resize it to 1280x720 and show it to the user before the shot is dispatched. If the user does not answer within 1 minute, proceed on the assistant's own recommendation.
 - Generate the still from the previous shot's settled LAST frame, never from an earlier still. Bridging from the previous shot's first-frame still was tried for Shot 4 and rejected by the user: it is not the last frame, and the characters come out wrong.
+- **Curtains stay mostly closed until Shot 5:** still generations keep opening the curtains (Shot 4 still v1 came out with the curtains wide open and bright sunlight streaming in). Pin them with strong wording: "curtains stay mostly closed the whole time, they never open", "the curtains cover almost the whole window, only a narrow vertical gap in the middle", and "NO bright sunlight streaming through the window". Regenerate the still if the curtains open.
 - Keep the last frame's composition and framing in the still. Do NOT widen a close-up last frame into a full wide room shot: the image model redraws the scene, moves the characters, and breaks continuity. If the last frame is a close-up, the next shot's first frame stays a close-up with the same composition.
 - A character's size in the still must match how they look in the previous shot. Ningning drawn smaller than she appears in the previous shot was rejected by the user (Shot 4 still v1).
 - Re-render the still as a sharp high-definition image (the image model outputs 2048x1152 natively). A frame taken from the video is soft; the still must be re-rendered crisply, with fine fur detail, clear eye highlights, and no blur or compression artifacts. (2026-11-29: the user asked for the Shot 4 first frame to be re-rendered in HD for this reason.)
@@ -159,10 +162,21 @@
 - Each character's lines must be in that character's own voice, clearly different from every other character's voice. Write "Each character speaks in their own clearly different voice, never the same voice for two characters" in the prompt, and name each voice as clearly a little girl's voice or clearly a little boy's voice with its anchor. Ningning and Tiaotiao are both young Nala, so separate them by pitch and energy: Ningning is young Nala sweet and clear, Tiaotiao is young Nala higher and more lively. Shot 3 v1 failed this: both lines sounded like the tiger's voice while the goat's mouth was moving. Shot 3 v3 fixed it (first line ~432 Hz, second line ~184 Hz).
 - Only the speaking character's mouth moves for each line. Write it in the prompt: when the goat speaks, only the goat's mouth moves and the tiger's mouth stays still; when the tiger speaks, only the tiger's mouth moves and the goat's mouth stays CLOSED in a smile, her lips together, she does not move her mouth at all. Shot 3 v2 failed this: the goat's mouth moved during the tiger's line.
 - A character's laughter must stay the SAME voice from the first giggle to the last, never changing halfway through. The general rule: laughter is pinned to the character's own voice, the same anchor as the speaking voice — Huihui laughs young Simba's laugh, Ningning laughs young Nala's laugh. Write it in the prompt: "he laughs all the way through in the SAME voice — young Simba's laugh, his own laugh, a high bright child's laugh from the first giggle to the last, never an adult voice, never a deep laugh, never any other voice." Shot 4 v2 failed this: the user heard Huihui's laugh change from a child's voice in the first half to an adult's voice in the second half, and measurement agreed — spectral centroid 2091 Hz in the early laugh, ~1243 Hz in the late laugh, while "Stop it" was bright again at 2113 Hz.
+- Keep laughter SHORT: a brief giggle instead of sustained hard laughter (user decision 2026-11-29). Shot 4 v4's short giggle was consistent (centroid 1458 Hz early → 1410 Hz late), but the model added a second low-voiced laugh burst after the giggle — keep the words pinned and giggling sound effects out of the prompt, and verify the laugh timbre across the whole segment.
 
 - Treat sleepiness as emotion in the performance, not as slower audio, and do not slow audio to 0.75x or 0.7x to fake a sleepy voice.
 
 - In a sleepy scene, the voice itself must carry the sleepiness. A sleepy picture cannot substitute for a sleepy voice, so a clear wide-awake voice over sleepy pictures is not acceptable. This applies only to sleepy scenes, not to other scenes.
+
+## Multi-speaker shots: shot/reverse-shot (分镜拍)
+
+- **The problem (proven 2026-11-29, Shot 3):** when 3 characters talk in one frame, the model cannot keep only the speaker's mouth moving. Prompt wording alone does NOT fix it: 23 takes (v4–v26) were tried with "only the speaker's mouth moves", "closed-lip smile, lips pressed together", and per-line voice anchors, and every take introduced a new fault — the listener's mouth opened during the speaker's line, the goat turned into a quadruped, a duplicate rabbit appeared, or the camera pushed in. Each new take randomly introduced a new fault; the multi-take lottery does not converge. Deep research confirmed no text-to-video model reliably handles 3 cartoon animals talking in one frame (a binding problem, documented as officially unsolved for Seedance 2.0 and as open GitHub issue #395 for LTX).
+- **The fix (user decision 2026-11-29, now the standing approach):** shot/reverse-shot. One complete shot is built as: (1) a silent wide establishing shot with all characters in frame; (2) one medium close-up per spoken line, showing ONLY the speaker (locked camera, no other character in frame, so only one mouth can ever move); (3) optional silent reaction shots of a non-speaker; (4) a silent wide closing shot with all characters in frame. The cuts happen inside the one complete shot. Never go back to 3-characters-in-one-frame for dialogue.
+- **Do NOT generate the multi-cut shot as one generation:** the video tool declines a prompt describing internal cuts ("SHOT 1... CUT TO... SHOT 2...") — 3 attempts all declined (integrity_check_failed). Do NOT retry or reword around a declined generation. Generate each segment as a separate clip and assemble them with ffmpeg instead.
+- **Assemble with ffmpeg:** (1) verify each clip first (frames + ASR + RMS speech timing); (2) trim each clip to its useful portion only — the line clip's speech burst, located from the RMS profile, NOT Whisper timestamps (unreliable); keep a short lead-in and tail around the burst; (3) normalize every clip to 1280x720 BEFORE concatenating, because the model sometimes returns portrait video (768x1120) from a portrait-derived first frame: use `scale=1280:720:force_original_aspect_ratio=increase,crop=1280:720` on each video stream, then `trim`/`atrim`, then `concat=n=5:v=1:a=1`. Without the normalize step the concat fails with a resolution mismatch.
+- **Echo repeats:** the model sometimes repeats an echo line ("Wake up?" then a second "Up?"). Fix it in assembly by trimming the segment to end before the repeat (e.g. trim to 2–4s to keep only the first "Wake up?"), rather than regenerating the clip.
+- **Close-up stills must not distort the character:** cropping a non-16:9 region and resizing it to 1280x720 stretches the character horizontally (Huihui came out with a wide fat face in Shot 3). Use the full unstretched 1280x720 frame as the first frame, or crop a proper 16:9 region and scale it without changing the aspect ratio. Never resize a non-16:9 crop to 16:9.
+- **Still frames cannot settle mouth discipline:** a frame can show a listener's mouth closed at that instant while it visibly moves during the line. Only the user watching the motion can judge it. Shot/reverse-shot removes the question entirely by putting only one mouth in frame per line.
 
 ## Opening, announcement, and music
 
@@ -183,6 +197,7 @@
 - Extract frames and check for burned-in text on every frame, including the first frame of a no-dialogue shot, plus two legs, the action, and the characters.
 - Check the camera framing on the first, middle, and last frames: the framing must not change. The model pushes in on its own even when the prompt says the camera never moves (Shot 3 v2 pushed in between t=2 and t=5, v3 between t=5 and t=6.5, and stayed close to the end). A shot whose framing drifts is regenerated.
 - Check voice separation, not only the words: measure the pitch (F0 median) of each line's audio burst. The lines from different characters must sit clearly apart (Shot 3 v3: ~432 Hz for the girl's line, ~184 Hz for the boy's line). Two lines near the same fundamental mean one voice did both lines. Check the echo line too: it must be the rabbit's own high lively voice, not the voice of the character she is echoing. Check a laughing character's voice the same way across the whole laugh, not only at one moment, and against the character's own anchor voice: compare the early laugh with the late laugh (spectral centroid and high-frequency energy). Shot 4 v2 failed this: the laugh's centroid fell from 2091 Hz early to ~1243 Hz late, a child's laugh turning into an adult's laugh mid-shot.
+- **CRITICAL CAVEAT (learned 2026-11-29 from the user's correction):** autocorrelation F0 suffers octave doubling on Huihui's boy voice — it read ~296–381 Hz on a line where the user confirms the voice is actually Huihui's correct boy voice (~150–200 Hz doubled). Do NOT conclude a voice is wrong from a high F0 reading alone; the user's hearing outranks the pitch number. Use F0 only to check that two lines are clearly separated, never as sole proof that a voice is wrong.
 - Check the true last frame by extracting the frame at 9.9 seconds from the settled file. A screenshot taken mid-video is not the last frame: at 8 seconds Huihui is mid-line with his mouth moving and his eyes open, while the true last frame at 9.9 seconds has both characters' eyes closed. (2026-11-29: the user caught this with their own screenshot.)
 - Check Huihui's eye color (deep blue) and the bunny's eyes (open dots) on every checked frame.
 
@@ -209,6 +224,10 @@
 - Do not use Kaggle, MiniMax H3 Turbo, LTX-2.5, MultiTalk, or audio-driven video (A2V) as the primary route. The user chose Muse's own video model.
 
 - Do not retest slowing audio to fake sleepiness, and do not retest feeding clean F5-TTS audio into CosyVoice to add sleepiness, because F5-TTS clones only the emotion already in its reference and CosyVoice instruction mode reads the instruction aloud or fails.
+
+- Do not retest the multi-take lottery for multi-speaker mouth discipline: 23 takes of Shot 3 (v4–v26) with prompt wording alone never converged, each new take randomly introducing a new fault. Use shot/reverse-shot instead.
+
+- Do not retest generating a multi-cut shot as one generation: the video tool declined it 3 times (integrity_check_failed) and must not be retried or reworded around. Generate the segments as separate clips and assemble with ffmpeg.
 
 - Do not retest XTTS for child voice cloning. Five versions failed because it is trained on adult voices and clones a child's high pitch with a sandy, distorted sound.
 
