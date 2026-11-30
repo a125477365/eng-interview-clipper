@@ -274,6 +274,7 @@
 - Submit the portrait (3:4) cover for the short-video platform (its feed is vertical). If the platform allows separate covers for different displays, set the landscape (4:3) cover for the video page and the portrait (3:4) cover for the vertical feed; if it allows only one cover, use the portrait one.
 - Select the most suitable tag with the most followers from the platform's suggested tags, and make sure it ends up in the selected state. The hashtags in the caption stay exactly as approved.
 - Schedule the post for the time the user specified; do not publish immediately. Report back the scheduled time, the title, the cover, the collection, and the tag that was selected.
+- Schedule at least 2 hours in advance — the platform rejects a scheduled time less than 2 hours away (Douyin: "supports scheduled publishing 2 hours from now and within 14 days"). If the user's requested time is less than 2 hours away, do not substitute another time on your own — save the post as a draft with everything set, and ask the user for a new time.
 
 ## Available connectors
 
