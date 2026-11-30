@@ -253,7 +253,7 @@
 
 - Settled files are the Muse outputs at 1280x720 (no padding). The next shot's first frame is a high-quality still regenerated from the settled file's last frame, never the last frame itself.
 
-- Assembly splices the settled shots, burns bilingual subtitles, and mixes the announcement, dialogue, and music. Subtitles are burned in, centered lower, English on top in white bold with a black outline and a large size, Chinese below, each line 2 to 4 seconds and synced with the dialogue. An end card (such as a quiz card) is optional: if the user asks to remove it, remove it entirely and end the episode cleanly on the last shot, with the music fading out there — leave no trailing black or silence.
+- Assembly splices the settled shots, burns bilingual subtitles, and mixes the announcement, dialogue, and music. Subtitles are burned in, centered lower, English on top in white bold with a black outline and a large size, Chinese below, each line 2 to 4 seconds and synced with the dialogue. There is no end card: the episode ends cleanly on the last shot, with the music fading out there — leave no trailing black or silence.
 
 - Deliver the finished episode via Google Drive (the episode folder) and the home server video folder.
 
