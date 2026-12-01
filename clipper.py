@@ -22,6 +22,19 @@ import string as _string
 # punctuation stripped from Whisper word timestamps before vocab lookup
 _PUNCT = _string.punctuation
 
+# CJK font face rule (2026-11-30, user-reported 总复习 deformation):
+# Noto Sans CJK .ttc files are collections: index 0 = JP, 1 = KR,
+# 2 = SC, 3 = TC, 4 = HK (verified with fontTools). PIL loads index 0
+# by default, which renders Japanese glyph variants — 复/习 look
+# deformed to a Chinese reader. Always load the SC face via _cjk_font.
+CJK_SC_INDEX = 2
+
+
+def _cjk_font(path, size):
+    from PIL import ImageFont
+    return ImageFont.truetype(path, size, index=CJK_SC_INDEX)
+
+
 # robust: invoke via the current interpreter so venv installs are found
 YTDLP = os.environ.get("YTDLP_BIN", "").split() or [sys.executable, "-m", "yt_dlp"]
 
@@ -1537,7 +1550,7 @@ writes cover_34.png (1080x1440) and cover_43.png (1200x900).
 
 def _cover_text(draw, W, y, s, size, fill, font_path, stroke=0):
     from PIL import ImageFont
-    f = ImageFont.truetype(font_path, size)
+    f = _cjk_font(font_path, size)
     bb = draw.textbbox((0, 0), s, font=f)
     w = bb[2] - bb[0]
     draw.text(((W - w) / 2, y), s, font=f, fill=fill,
@@ -1606,7 +1619,11 @@ def make_covers(frame_png: str, title_lines: list, kicker: str,
     _cover_text(d, W, 40, kicker, 36, (255, 215, 0), fb)
     _cover_text(d, W, 95, "，".join(title_lines), 54,
                 (255, 255, 255), fb, 2)
-    _cover_text(d, W, 175, subline, 38, (255, 215, 0), fr)
+    _cover_text(d, W, 175, subline, 38, (255, 255, 255), fr)
+    # 4:3 carries the same elements as 3:4 (§11): white subtitle +
+    # account badge. Badge sits in the strip below the photo
+    # (photo ends y=822, canvas H=900); no re-composition.
+    _cover_text(d, W, 838, badge, 36, (255, 255, 255), fr)
     p43 = os.path.join(out_dir, "cover_43.png")
     img.save(p43)
     return p34, p43
@@ -1749,12 +1766,12 @@ def make_outro_card(vocab_count: int, out_png: str, badge: str = "",
     d = ImageDraw.Draw(img)
     d.rounded_rectangle([390, 480, 690, 660], radius=45, fill=(255, 200, 70))
     d.polygon([(470, 650), (440, 720), (530, 650)], fill=(255, 200, 70))
-    f = ImageFont.truetype(fb, 64)
+    f = _cjk_font(fb, 64)
     bb = d.textbbox((0, 0), "群", font=f)
     d.text(((W - (bb[2] - bb[0])) / 2, 530), "群", font=f, fill=(12, 18, 44))
 
     def tc(y, s, size, fill, fp=fb):
-        f2 = ImageFont.truetype(fp, size)
+        f2 = _cjk_font(fp, size)
         bb2 = d.textbbox((0, 0), s, font=f2)
         d.text(((W - (bb2[2] - bb2[0])) / 2, y), s, font=f2, fill=fill)
     if traditional:
@@ -1832,7 +1849,7 @@ def make_source_card(source_name: str, out_png: str,
     d.polygon([(470, 650), (440, 720), (530, 650)], fill=(255, 200, 70))
 
     def tc(y, s, size, fill, fp=fb):
-        f2 = ImageFont.truetype(fp, size)
+        f2 = _cjk_font(fp, size)
         bb2 = d.textbbox((0, 0), s, font=f2)
         d.text(((W - (bb2[2] - bb2[0])) / 2, y), s, font=f2, fill=fill)
     if traditional:
@@ -1993,20 +2010,40 @@ build_ass / compose / outro with its own geometry:
   near-black background. RIGHT column (x 1150..1920) = vocab panel.
 - Panel: header 本集生词 N 个 + progress i/N, divider, 5-row window of
   distinct words ordered by most-recent occurrence, current word LAST
-  (bottom row) and gold (EN+ZH+xn). Under each gloss, a dots row shows
-  occurrence progress (filled gold = already spoken, hollow = left).
+  (bottom row) and gold (EN+ZH+xn) with a gold background bar (LBar)
+  centred on the current row's content. Under each gloss, a dots row
+  shows occurrence progress (filled gold = already spoken, hollow =
+  left). Panel geometry (v4, user-approved 2026-11-30): row pitch 144,
+  row 1 EN y=200; within a row ZH at y_en+48, dots at y_en+80.
 - Subtitles: centered on the FULL frame (x=960), fixed positions EN
-  (960,964) / ZH (960,1042) [tops 928/1012], one clause per card,
-  single line each — callers pre-split segments to fit (EN dwidth
-  ≤33.75, ZH ≤19.0); multi-line shift arithmetic is retired.
+  (960,964) / ZH (960,1042) [measured ink tops 939/1020, 13 px gap],
+  one clause per card, single line each — callers pre-split segments
+  to fit (EN dwidth ≤33.75, ZH ≤19.0); multi-line shift arithmetic is
+  retired. EN 96 / ZH 80 (v3, user-approved 2026-11-30): an EN line
+  whose libass-rendered width exceeds 1840 px gets a per-line {\fs}
+  (76-93, fs = 96*1840/width*0.98) so it still fits on one line.
 """
 LW, LH = 1920, 1080
 LPANEL_X = 1150            # panel column start; video area is 0..1150
 LPANEL_L = 1200            # panel text left edge
 LPANEL_R = 1870            # panel right edge (xn column)
-LROW_H = 150               # landscape panel row height (5 rows)
+LROW_H = 144               # landscape panel row height, v4 (was 150)
 LSUB_CX = 960              # subtitle center x = middle of full frame
-EN_POS, ZH_POS = 964, 1042  # subtitle centers: EN top 928, ZH top 1012
+EN_POS, ZH_POS = 964, 1042  # subtitle centers; measured ink tops 939/1020
+# --- v4 panel / {\fs} / LBar constants (user-approved 2026-11-30) ---
+LPANEL_ZH_OFF = 48         # gloss y = y_en + 48 (was 39)
+LPANEL_DOTS_OFF = 80       # dots y = y_en + 80 (was 69)
+LEN_LIMIT = 1840           # EN subtitle line width limit (px, libass)
+LEN_FS_MIN, LEN_FS_MAX = 76, 93
+LZH_LIMIT = 670            # panel gloss line width limit (px, libass)
+LBAR_X0_DRAW, LBAR_X1_DRAW = 1170, 1860  # LBar drawing x (renders +20)
+LBAR_OFF_X, LBAR_OFF_Y = 20, 10  # LBar style Alignment 7 + MarginL/V shift
+LBAR_PAD = 12              # bar extends 12 px beyond row content
+LBAR_T_CUR = {"LEC": 65, "LEPCur": 49}  # word ink top above y_en
+LBAR_DOTS_BOT = 75         # dots ink bottom = y_en + 75
+_LAND_FONT_BOLD = "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc"
+_LAND_FONT_REG = "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc"
+_LAND_FONTDIR = "/usr/share/fonts"
 
 _LAND_PANEL_STYLES = ("LHh", "LE", "LEC", "LEP", "LEPCur", "LZHn",
                       "LZHCur", "LCt", "LCtCur", "LDots")
@@ -2031,13 +2068,100 @@ def _dots_str(passed: int, total_n: int) -> str:
     return s
 
 
+# --- width measurement for per-line {\fs} (v3/v4, 2026-11-30) ---
+# Two-stage: PIL screen (libass renders ≈ 0.695x the PIL width for
+# Latin text; CJK/IPA gloss lines run 0.60-0.65, so PIL is only a
+# screen) then a batched libass probe for the flagged lines — the
+# {\fs} is always computed from the TRUE libass width. A 2026-12-01
+# bug find: the v3 script computed 74 EN {\fs} but its insertion
+# regex never matched (missing the leading "{" before \pos), so 0
+# were applied and 74 cards would have wrapped to two lines. The
+# insertion below matches "{\pos(...)}" WITH the brace.
+_land_pil_cache = {}
+
+
+def _land_pil_w(text: str, size: int, bold: bool = True) -> float:
+    """PIL text width (SC face) x 0.695 — screen estimate of the
+    libass-rendered width. Only a screen; never the {\fs} basis."""
+    key = (text, size, bold)
+    w = _land_pil_cache.get(key)
+    if w is None:
+        path = _LAND_FONT_BOLD if bold else _LAND_FONT_REG
+        f = _cjk_font(path, size)
+        b = f.getbbox(text)
+        w = (b[2] - b[0]) * 0.695
+        _land_pil_cache[key] = w
+    return w
+
+
+def _land_libass_widths(items, size: int, bold: bool = True) -> dict:
+    """True rendered widths (px) for tagged ASS texts at `size`.
+    items: list of (key, tagged_text) sharing one size/bold. Renders
+    them stacked in batched probe frames (black bg, libass via
+    ffmpeg subtitles filter) and measures each row's ink width."""
+    import tempfile
+    from PIL import Image
+    import numpy as np
+
+    out = {}
+    CH = 24
+    for ci in range(0, len(items), CH):
+        chunk = items[ci:ci + CH]
+        H = len(chunk) * 120
+        b = -1 if bold else 0
+        lines = ["[Script Info]", "ScriptType: v4.00+", "PlayResX: 3840",
+                 f"PlayResY: {H}", "WrapStyle: 0",
+                 "ScaledBorderAndShadow: yes", "", "[V4+ Styles]",
+                 "Format: Name, Fontname, Fontsize, PrimaryColour, "
+                 "SecondaryColour, OutlineColour, BackColour, Bold, "
+                 "Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, "
+                 "Angle, BorderStyle, Outline, Shadow, Alignment, "
+                 "MarginL, MarginR, MarginV, Encoding",
+                 f"Style: T,Noto Sans CJK SC,{size},&H00FFFFFF,"
+                 f"&H000019FF,&H00000000,&H80000000,{b},0,0,0,100,100,0,0,"
+                 "1,3,0,5,40,40,20,1", "", "[Events]",
+                 "Format: Layer, Start, End, Style, Name, MarginL, "
+                 "MarginR, MarginV, Effect, Text"]
+        for j, (key, text) in enumerate(chunk):
+            lines.append(f"Dialogue: 0,0:00:00.00,0:00:01.00,T,,0,0,0,,"
+                         f"{{\\pos(1920,{j * 120 + 60})}}{text}")
+        with tempfile.TemporaryDirectory() as td:
+            ap, pp = f"{td}/probe.ass", f"{td}/probe.png"
+            with open(ap, "w", encoding="utf-8") as f:
+                f.write("\n".join(lines) + "\n")
+            subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi",
+                            "-i", f"color=c=0x0000ff:s=3840x{H}:d=1",
+                            "-vf", f"subtitles={ap}:fontsdir={_LAND_FONTDIR}",
+                            "-frames:v", "1", pp], check=True)
+            a = np.array(Image.open(pp).convert("RGB")).astype(int)
+            bg = a[0, 0]
+            mask = np.max(np.abs(a - bg), axis=2) > 12
+            for j, (key, text) in enumerate(chunk):
+                band = mask[j * 120:(j + 1) * 120, :]
+                xs = np.where(band.any(axis=0))[0]
+                out[key] = int(xs.max() - xs.min() + 1) if len(xs) else 0
+    return out
+
+
+def _land_fs(size: int, limit: int, width: float) -> int:
+    """Per-line shrink size: fs = size*limit/width*0.98, truncated."""
+    return int(size * limit / width * 0.98)
+
+
 def build_ass_landscape(segments: list[dict], vocab: list[dict],
                         total: float, out_path: str,
                         traditional: bool = False):
     """Landscape ASS: EN/ZH subtitles over the video region + right
     vocab panel. Same event-chain semantics as build_ass (panel from
     the first frame, first word pre-selected, windows chain with no
-    gaps); geometry and window order follow SKILL.md §9L."""
+    gaps); geometry and window order follow SKILL.md §9L. v4 geometry
+    (2026-11-30): LEN 96 / LZH 80, panel pitch 144, ZH at y_en+48,
+    dots at y_en+80; over-wide EN lines (libass > 1840) and gloss
+    lines (libass > 670) get per-line {\\fs} from the true libass
+    width (PIL x0.695 is only the screen); one LBar event per window,
+    centred on the current row, merged over adjacent equal rects,
+    drawing coords minus the (20, 10) style offset. File order: LBar
+    events, subtitles, panel."""
     _fulltext = " ".join(s.get("text", "") for s in segments).lower()
     vocab_index = {}
     _forms = []
@@ -2064,52 +2188,79 @@ def build_ass_landscape(segments: list[dict], vocab: list[dict],
              "OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, "
              "ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, "
              "Alignment, MarginL, MarginR, MarginV, Encoding")
-    L.append(f"Style: LEN,{FONT},72,&H00FFFFFF,&H000019FF,&H00000000,&H80000000,"
+    L.append(f"Style: LEN,{FONT},96,&H00FFFFFF,&H000019FF,&H00000000,&H80000000,"
              "-1,0,0,0,100,100,0,0,1,3,0,5,40,40,20,1")
-    L.append(f"Style: LZH,{FONT},60,&H001AC6FF,&H000019FF,&H00000000,&H80000000,"
+    L.append(f"Style: LZH,{FONT},80,&H001AC6FF,&H000019FF,&H00000000,&H80000000,"
              "-1,0,0,0,100,100,0,0,1,3,0,5,40,40,20,1")
-    L.append(f"Style: LHh,{FONT},44,&H00FFFFFF,&H000019FF,&H00000000,&H80000000,"
+    L.append(f"Style: LHh,{FONT},66,&H00FFFFFF,&H000019FF,&H00000000,&H80000000,"
              "-1,0,0,0,100,100,0,0,1,2,0,7,20,20,10,1")
-    L.append(f"Style: LE,{FONT},48,&H008CC86E,&H000019FF,&H00000000,&H80000000,"
+    L.append(f"Style: LE,{FONT},72,&H008CC86E,&H000019FF,&H00000000,&H80000000,"
              "-1,0,0,0,100,100,0,0,1,2,0,1,20,20,10,1")
-    L.append(f"Style: LEC,{FONT},57,&H001AC6FF,&H000019FF,&H00000000,&H80000000,"
+    L.append(f"Style: LEC,{FONT},82,&H001AC6FF,&H000019FF,&H00000000,&H80000000,"
              "-1,0,0,0,100,100,0,0,1,2,0,1,20,20,10,1")
-    L.append(f"Style: LEP,{FONT},38,&H008CC86E,&H000019FF,&H00000000,&H80000000,"
+    L.append(f"Style: LEP,{FONT},57,&H008CC86E,&H000019FF,&H00000000,&H80000000,"
              "-1,0,0,0,100,100,0,0,1,2,0,1,20,20,10,1")
-    L.append(f"Style: LEPCur,{FONT},41,&H001AC6FF,&H000019FF,&H00000000,&H80000000,"
+    L.append(f"Style: LEPCur,{FONT},62,&H001AC6FF,&H000019FF,&H00000000,&H80000000,"
              "-1,0,0,0,100,100,0,0,1,2,0,1,20,20,10,1")
-    L.append(f"Style: LZHn,{FONT},42,&H00FFFFFF,&H000019FF,&H00000000,&H80000000,"
+    L.append(f"Style: LZHn,{FONT},64,&H00FFFFFF,&H000019FF,&H00000000,&H80000000,"
              "0,0,0,0,100,100,0,0,1,2,0,1,20,20,10,1")
-    L.append(f"Style: LZHCur,{FONT},48,&H001AC6FF,&H000019FF,&H00000000,&H80000000,"
+    L.append(f"Style: LZHCur,{FONT},70,&H001AC6FF,&H000019FF,&H00000000,&H80000000,"
              "-1,0,0,0,100,100,0,0,1,2,0,1,20,20,10,1")
-    L.append(f"Style: LCt,{FONT},38,&H00A0A0A0,&H000019FF,&H00000000,&H80000000,"
+    L.append(f"Style: LCt,{FONT},57,&H00A0A0A0,&H000019FF,&H00000000,&H80000000,"
              "0,0,0,0,100,100,0,0,1,2,0,3,20,20,10,1")
-    L.append(f"Style: LCtCur,{FONT},44,&H001AC6FF,&H000019FF,&H00000000,&H80000000,"
+    L.append(f"Style: LCtCur,{FONT},64,&H001AC6FF,&H000019FF,&H00000000,&H80000000,"
              "-1,0,0,0,100,100,0,0,1,2,0,3,20,20,10,1")
-    L.append(f"Style: LDots,{FONT},30,&H00FFFFFF,&H000019FF,&H00000000,&H80000000,"
+    L.append(f"Style: LDots,{FONT},42,&H00FFFFFF,&H000019FF,&H00000000,&H80000000,"
              "0,0,0,0,100,100,0,0,1,0,0,1,20,20,10,1")
+    # LBar: the current-row background bar. Alignment 7 + MarginL 20 /
+    # MarginV 10 shifts every \p1 drawing by (+20,+10) on render, so
+    # emitted drawing coords are the rendered target minus (20,10).
+    L.append(f"Style: LBar,{FONT},20,&HC01AC6FF,&H000019FF,&H00000000,&H80000000,"
+             "0,0,0,0,100,100,0,0,1,0,0,7,20,20,10,1")
     L.append("")
     L.append("[Events]")
     L.append("Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, "
              "Effect, Text")
 
-    # ---- subtitles over the video region ----
-    for s in segments:
+    # ---- subtitles over the video region (collected into S; the
+    # LBar events go first in the file, then S, then the panel) ----
+    # v3/v4 rule: one clause per card, single line each — segments must
+    # be pre-split by the caller to fit (EN dwidth <= 33.75,
+    # ZH <= 19.0); no wrapping, no multi-line shift here. An EN line
+    # wider than LEN_LIMIT at 96 gets a per-line {\fs} (clamped
+    # 76-93) so it still fits on one line: PIL screen (>1800) then
+    # libass-verify, {\fs} from the true libass width.
+    _S = []
+    _en_plain = {}
+    for _i, s in enumerate(segments):
         a, b = _ass_time(s["start"]), _ass_time(s["end"])
         en_plain = re.sub(r"\s+", " ", s["text"]).strip()
         zh_plain = re.sub(r"\s+", " ", s.get("zh", "")).strip()
-        # v6 rule: one clause per card, single line each — segments must
-        # be pre-split by the caller to fit (EN dwidth <= 33.75,
-        # ZH <= 19.0); no wrapping, no multi-line shift here.
         en_tagged = _highlight_vocab(en_plain, vocab_words)
         zh_tagged = zh_plain
-        L.append(f"Dialogue: 0,{a},{b},LEN,,0,0,0,,"
-                 f"{{\\pos({LSUB_CX},{EN_POS})}}{en_tagged}")
+        _en_plain[_i] = re.sub(r"\{[^}]*\}", "", en_tagged)
+        _S.append([a, b, en_tagged, zh_tagged])
+    _flagged = [(i, _S[i][2]) for i in range(len(_S))
+                if _land_pil_w(_en_plain[i], 96, bold=True) > 1800]
+    _fs = {}
+    if _flagged:
+        _lw = _land_libass_widths(
+            [(i, t) for i, t in _flagged], 96, bold=True)
+        for i, t in _flagged:
+            if _lw.get(i, 0) > LEN_LIMIT:
+                _fs[i] = max(LEN_FS_MIN, min(
+                    LEN_FS_MAX, _land_fs(96, LEN_LIMIT, _lw[i])))
+    _sub_lines = []
+    for _i, (a, b, en_tagged, zh_tagged) in enumerate(_S):
+        _tag = (f"{{\\fs{_fs[_i]}}}" if _i in _fs else "")
+        _sub_lines.append(f"Dialogue: 0,{a},{b},LEN,,0,0,0,,"
+                          f"{{\\pos({LSUB_CX},{EN_POS})}}{_tag}{en_tagged}")
         if zh_tagged:
-            L.append(f"Dialogue: 0,{a},{b},LZH,,0,0,0,,"
-                     f"{{\\pos({LSUB_CX},{ZH_POS})}}{zh_tagged}")
+            _sub_lines.append(f"Dialogue: 0,{a},{b},LZH,,0,0,0,,"
+                              f"{{\\pos({LSUB_CX},{ZH_POS})}}{zh_tagged}")
+    _S = _sub_lines
 
-    # ---- vocab panel (right column) ----
+    # ---- vocab panel (right column), collected into P ----
     occs = _occurrences(segments, vocab_index)
     n = len(vocab)
     hdr_txt = "本集生詞" if traditional else "本集生词"
@@ -2121,16 +2272,38 @@ def build_ass_landscape(segments: list[dict], vocab: list[dict],
     def passed(w, t):
         return sum(1 for st in starts_by_word.get(w, []) if st <= t + 1e-9)
 
+    # LBar windows are tracked here and emitted before the subtitles:
+    # one bar per window, centred on that window's CURRENT row
+    # (bar top = word ink top - 12, bottom = dots ink bottom + 12),
+    # adjacent windows with the same rect merge; drawing coords are
+    # the rendered target minus the LBar style offset (20, 10).
+    _P = []
+    _bar_windows = []  # (start, end, cur_style, cur_y_en)
+    _gloss_fs_cache = {}
+
+    def _gloss_fs(text, style, size, bold):
+        key = (text, style)
+        if key in _gloss_fs_cache:
+            return _gloss_fs_cache[key]
+        fs = None
+        if _land_pil_w(text, size, bold=bold) > LZH_LIMIT:
+            w = _land_libass_widths([(key, text)], size,
+                                    bold=bold).get(key, 0)
+            if w > LZH_LIMIT:
+                fs = _land_fs(size, LZH_LIMIT, w)
+        _gloss_fs_cache[key] = fs
+        return fs
+
     def emit_window(a, b, win, cur_word, t, seen_n):
-        L.append(f"Dialogue: 1,{a},{b},LHh,,0,0,0,,"
-                 f"{{\\pos({LPANEL_L},100)\\an1}}{hdr_txt} {n} {unit_txt}")
-        L.append(f"Dialogue: 1,{a},{b},LCtCur,,0,0,0,,"
-                 f"{{\\pos({LPANEL_R},100)\\an3}}{seen_n}/{n}")
+        _P.append(f"Dialogue: 1,{a},{b},LHh,,0,0,0,,"
+                  f"{{\\pos({LPANEL_L},100)\\an1}}{hdr_txt} {n} {unit_txt}")
+        _P.append(f"Dialogue: 1,{a},{b},LCtCur,,0,0,0,,"
+                  f"{{\\pos({LPANEL_R},100)\\an3}}{seen_n}/{n}")
         for j, w in enumerate(win):
             is_cur = (w["word"] == cur_word)
             y_en = 200 + j * LROW_H
-            y_zh = y_en + 39
-            y_dots = y_en + 69
+            y_zh = y_en + LPANEL_ZH_OFF
+            y_dots = y_en + LPANEL_DOTS_OFF
             word = w["word"]
             phon = w.get("phonetic", "")
             gloss = w.get("gloss", "")
@@ -2141,19 +2314,25 @@ def build_ass_landscape(segments: list[dict], vocab: list[dict],
                 st_en = "LEPCur" if long_word else "LEC"
             else:
                 st_en = "LEP" if long_word else "LE"
-            L.append(f"Dialogue: 1,{a},{b},{st_en},,0,0,0,,"
-                     f"{{\\pos({LPANEL_L},{y_en})\\an1}}{word}")
+            _P.append(f"Dialogue: 1,{a},{b},{st_en},,0,0,0,,"
+                      f"{{\\pos({LPANEL_L},{y_en})\\an1}}{word}")
+            if is_cur:
+                _bar_windows.append((a, b, st_en, y_en))
             st_ct = "LCtCur" if is_cur else "LCt"
-            L.append(f"Dialogue: 1,{a},{b},{st_ct},,0,0,0,,"
-                     f"{{\\pos({LPANEL_R},{y_en})\\an3}}×{count}")
+            _P.append(f"Dialogue: 1,{a},{b},{st_ct},,0,0,0,,"
+                      f"{{\\pos({LPANEL_R},{y_en})\\an3}}×{count}")
             phon_str = f" /{phon}/" if phon and not is_phrase else ""
             st_zh = "LZHCur" if is_cur else "LZHn"
-            L.append(f"Dialogue: 1,{a},{b},{st_zh},,0,0,0,,"
-                     f"{{\\pos({LPANEL_L},{y_zh})\\an1}}{gloss}{phon_str}")
+            _zh_size = 70 if is_cur else 64
+            _zh_text = f"{gloss}{phon_str}"
+            _gfs = _gloss_fs(_zh_text, st_zh, _zh_size, bold=is_cur)
+            _gtag = f"{{\\fs{_gfs}}}" if _gfs else ""
+            _P.append(f"Dialogue: 1,{a},{b},{st_zh},,0,0,0,,"
+                      f"{{\\pos({LPANEL_L},{y_zh})\\an1}}{_gtag}{_zh_text}")
             dots = _dots_str(passed(word, t), count)
             if dots:
-                L.append(f"Dialogue: 1,{a},{b},LDots,,0,0,0,,"
-                         f"{{\\pos({LPANEL_L},{y_dots})\\an1}}{dots}")
+                _P.append(f"Dialogue: 1,{a},{b},LDots,,0,0,0,,"
+                          f"{{\\pos({LPANEL_L},{y_dots})\\an1}}{dots}")
 
     if occs:
         if occs[0]["start"] > 0.01:
@@ -2181,11 +2360,32 @@ def build_ass_landscape(segments: list[dict], vocab: list[dict],
             win = [by_word[w] for w in win_words]
             emit_window(a, b, win, o["word"], o["start"], len(seen_total))
     else:
-        L.append(f"Dialogue: 1,{_ass_time(0)},{_ass_time(total)},LHh,,0,0,0,,"
-                 f"{{\\pos({LPANEL_L},100)\\an1}}{hdr_txt} {n} {unit_txt}")
+        _P.append(f"Dialogue: 1,{_ass_time(0)},{_ass_time(total)},LHh,,0,0,0,,"
+                  f"{{\\pos({LPANEL_L},100)\\an1}}{hdr_txt} {n} {unit_txt}")
+
+    # ---- LBar events (one per window, merged over adjacent windows
+    # with the same rect) + final file order: header, LBar, subtitles,
+    # panel — the same order the v1/v4 files were built in. ----
+    _bar_events = []
+    for (a, b, cur_style, y_en) in _bar_windows:
+        top = y_en - LBAR_T_CUR[cur_style] - LBAR_PAD
+        bot = y_en + LBAR_DOTS_BOT + LBAR_PAD
+        rect = (top, bot)
+        if (_bar_events and _bar_events[-1][2] == rect
+                and _bar_events[-1][1] == a):
+            _bar_events[-1] = (_bar_events[-1][0], b, rect)
+        else:
+            _bar_events.append((a, b, rect))
+    _bar_lines = []
+    for a, b, (top, bot) in _bar_events:
+        dt, db = top - LBAR_OFF_Y, bot - LBAR_OFF_Y
+        _bar_lines.append(
+            f"Dialogue: 0,{a},{b},LBar,,0,0,0,,{{\\p1}}m {LBAR_X0_DRAW} {dt} "
+            f"l {LBAR_X1_DRAW} {dt} l {LBAR_X1_DRAW} {db} l {LBAR_X0_DRAW} {db}"
+            f"{{\\p0}}")
 
     with open(out_path, "w", encoding="utf-8") as f:
-        f.write("\n".join(L) + "\n")
+        f.write("\n".join(L + _bar_lines + _S + _P) + "\n")
 
 
 def make_landscape_bg(out_path: str):
@@ -2273,12 +2473,12 @@ def make_outro_card_landscape(vocab_count: int, out_png: str, badge: str = "",
     d = ImageDraw.Draw(img)
     d.rounded_rectangle([810, 180, 1110, 360], radius=45, fill=(255, 200, 70))
     d.polygon([(890, 350), (860, 420), (980, 350)], fill=(255, 200, 70))
-    f = ImageFont.truetype(fb, 64)
+    f = _cjk_font(fb, 64)
     bb = d.textbbox((0, 0), "群", font=f)
     d.text(((W - (bb[2] - bb[0])) / 2, 232), "群", font=f, fill=(12, 18, 44))
 
     def tc(y, s, size, fill, fp=fb):
-        f2 = ImageFont.truetype(fp, size)
+        f2 = _cjk_font(fp, size)
         bb2 = d.textbbox((0, 0), s, font=f2)
         d.text(((W - (bb2[2] - bb2[0])) / 2, y), s, font=f2, fill=fill)
     if traditional:
@@ -2315,3 +2515,199 @@ def make_outro_landscape(vocab_count: int, out_mp4: str, badge: str = "",
          "-r", str(fps), "-c:a", "aac", "-shortest", out_mp4],
         check=True)
     return out_mp4
+
+# ======================================================================
+# SECTION: review outro (landscape interview, 2026-11-30 user rule)
+# Replaces the 4 s fan-group card (§14) for LANDSCAPE interview videos
+# only — vertical (§14) and the §18/§19/§21 new-line outros are unchanged.
+# One static page per 18 items (3 cols x 6 rows), 5 s per page, silent.
+# See SKILL.md §14 (review outro) and §14a for the duration rule.
+# All Chinese on these pages is SIMPLIFIED (the reference screenshot the
+# user sent is Traditional — layout reference only, never copied).
+# ======================================================================
+
+REVIEW_PER_PAGE = 18          # 3 columns x 6 rows
+REVIEW_PAGE_SECONDS = 5.0     # seconds shown per page
+REVIEW_COL_X = (72, 680, 1288)  # column left edges (col width 560)
+REVIEW_ROW_Y0 = 270           # first row word top
+REVIEW_ROW_PITCH = 132        # row pitch
+
+
+def _review_tier(word: str, is_phrase: bool = False) -> int:
+    """§7 tier for review ordering: 0 IELTS, 1 CET-4/6, 2 off-list.
+
+    Phrases are idioms outside the exam lists, so they rank as tier 2
+    and interleave with tier-2 words by frequency (same as the §7 panel).
+    """
+    if is_phrase:
+        return 2
+    lemma = _LEMMA.get(word.lower(), word.lower())
+    if lemma in _IELTS:
+        return 0
+    if lemma in _CET4 or lemma in _CET6:
+        return 1
+    return 2
+
+
+def review_order(vocab: list[dict], phrases: list[dict]) -> list[dict]:
+    """Combined review order: §7 tier, then frequency, words + phrases.
+
+    Returns [{word, pos, gloss, count, is_phrase}] sorted by
+    (tier, -count). Each entry's Chinese gloss must already be present;
+    `pos` comes from the vocab JSON's "pos" field (annotated at gloss
+    time from the word's actual use in the video; phrases use "phr.").
+    """
+    items = []
+    for v in vocab:
+        items.append({"word": v["word"], "pos": v.get("pos", ""),
+                      "gloss": v.get("gloss", ""), "count": v.get("count", 1),
+                      "is_phrase": False})
+    for p in phrases:
+        items.append({"word": p["word"], "pos": "phr.",
+                      "gloss": p.get("gloss", ""), "count": p.get("count", 1),
+                      "is_phrase": True})
+    items.sort(key=lambda it: (_review_tier(it["word"], it["is_phrase"]),
+                               -it["count"], it["word"]))
+    return items
+
+
+def make_review_card_landscape(items: list[dict], page_idx: int,
+                               total_pages: int, total_count: int,
+                               out_png: str, source_line: str = "") -> str:
+    """Render ONE review page (1920x1080 PNG) for the landscape outro.
+
+    items: up to 18 entries from review_order(). Layout (measured from
+    the user's reference screenshot, scaled x1.2 to 1920x1080):
+    title 总复习 68px bold white at (72, 56); subtitle 本集 N 个生词
+    34px gray at (72, 150); page 第 X / Y 页 34px light gray, right
+    edge x=1848, y=56. Each entry: word 44px bold white + POS 28px gray
+    + gold xN pill (only when count > 1) on line 1; gloss 34px gold
+    (245,214,123) on line 2. Background: §14 vertical gradient
+    (8,14,38)->(26,44,96). source_line (the §0 attribution) is drawn
+    small gray centered at the bottom of the LAST page only.
+    """
+    from PIL import Image, ImageDraw, ImageFont
+    fb = "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc"
+    fr = "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc"
+    W, H = LW, LH
+    img = Image.new("RGB", (W, H), (8, 14, 38))
+    d = ImageDraw.Draw(img)
+    for y in range(H):
+        r = int(8 + (26 - 8) * y / H); g = int(14 + (44 - 14) * y / H)
+        b = int(38 + (96 - 38) * y / H)
+        d.line([(0, y), (W, y)], fill=(r, g, b))
+    d = ImageDraw.Draw(img)
+
+    def _w(s, font):
+        bb = d.textbbox((0, 0), s, font=font)
+        return bb[2] - bb[0]
+
+    # Header. Title uses Serif CJK Bold SC, NOT Sans Bold: Sans Bold
+    # squashes 复 (its 日 goes flat like 曰, 夊 compressed — user
+    # spotted it 2026-11-30); Serif Bold keeps 总/复/习 in standard
+    # proportions. Same SC face rule (index=2) via _cjk_font.
+    f_title = _cjk_font("/usr/share/fonts/opentype/noto/NotoSerifCJK-Bold.ttc", 68)
+    d.text((72, 56), "总复习", font=f_title, fill=(255, 255, 255))
+    f_sub = _cjk_font(fr, 34)
+    d.text((72, 150), f"本集 {total_count} 个生词", font=f_sub,
+           fill=(165, 175, 190))
+    f_page = _cjk_font(fr, 34)
+    page_s = f"第 {page_idx + 1} / {total_pages} 页"
+    d.text((1848 - _w(page_s, f_page), 56), page_s, font=f_page,
+           fill=(200, 205, 215))
+
+    # Entries: 3 cols x 6 rows.
+    for i, it in enumerate(items[:REVIEW_PER_PAGE]):
+        col, row = divmod(i, 6)
+        x0 = REVIEW_COL_X[col]
+        y0 = REVIEW_ROW_Y0 + row * REVIEW_ROW_PITCH
+        word = it["word"]
+        pos = it.get("pos", "")
+        count = it.get("count", 1)
+        # Line 1: word (+ POS + xN pill), auto-fit to the 560 px column.
+        size = 44
+        while size > 32:
+            f_w = _cjk_font(fb, size)
+            f_p = _cjk_font(fr, 28)
+            total_w = _w(word, f_w) + (10 + _w(pos, f_p) if pos else 0)
+            if count > 1:
+                f_n = _cjk_font(fb, 26)
+                total_w += 12 + _w(f"×{count}", f_n) + 24
+            if total_w <= 560:
+                break
+            size -= 4
+        f_w = _cjk_font(fb, size)
+        f_p = _cjk_font(fr, 28)
+        d.text((x0, y0), word, font=f_w, fill=(255, 255, 255))
+        x = x0 + _w(word, f_w)
+        if pos:
+            d.text((x + 10, y0 + (size - 28) + 4), pos, font=f_p,
+                   fill=(150, 160, 175))
+            x += 10 + _w(pos, f_p)
+        if count > 1:
+            f_n = _cjk_font(fb, 26)
+            pill_s = f"×{count}"
+            pw = _w(pill_s, f_n) + 24
+            px = x + 12
+            d.rounded_rectangle([px, y0 + 4, px + pw, y0 + 40], radius=18,
+                                fill=(255, 200, 70))
+            d.text((px + 12, y0 + 8), pill_s, font=f_n, fill=(12, 18, 44))
+        # Line 2: Simplified Chinese gloss, gold.
+        gloss = it.get("gloss", "")
+        gsize = 34
+        while gsize > 28:
+            f_g = _cjk_font(fr, gsize)
+            if _w(gloss, f_g) <= 560:
+                break
+            gsize -= 2
+        f_g = _cjk_font(fr, gsize)
+        d.text((x0, y0 + 58), gloss, font=f_g, fill=(245, 214, 123))
+
+    # §0 attribution: last page only, small gray, bottom center.
+    if source_line and page_idx == total_pages - 1:
+        f_s = _cjk_font(fr, 24)
+        d.text(((W - _w(source_line, f_s)) / 2, 1042), source_line,
+               font=f_s, fill=(150, 160, 175))
+    img.save(out_png)
+    return out_png
+
+
+def make_outro_review_landscape(vocab: list[dict], phrases: list[dict],
+                                out_mp4: str, source_line: str = "",
+                                page_seconds: float = REVIEW_PAGE_SECONDS,
+                                fps: int = 30) -> tuple:
+    """Render the full landscape review outro to mp4 (silent audio).
+
+    Pages of 18 items in review_order(), each shown page_seconds (5 s).
+    Encode matches the §14 outro: libx264 veryfast crf20, yuv420p,
+    silent AAC, +faststart. Page PNGs are kept next to the mp4 in
+    <out_mp4>.pages/ for the sample check. Returns
+    (out_mp4, n_pages, total_seconds).
+    """
+    import math
+    import os as _os
+    ordered = review_order(vocab, phrases)
+    total = len(ordered)
+    n_pages = max(1, math.ceil(total / REVIEW_PER_PAGE))
+    pages_dir = out_mp4 + ".pages"
+    _os.makedirs(pages_dir, exist_ok=True)
+    parts = []
+    for p in range(n_pages):
+        png = _os.path.join(pages_dir, f"review_p{p + 1:02d}.png")
+        make_review_card_landscape(ordered[p * REVIEW_PER_PAGE:
+                                           (p + 1) * REVIEW_PER_PAGE],
+                                   p, n_pages, total, png,
+                                   source_line=source_line)
+        part = _os.path.join(pages_dir, f"review_p{p + 1:02d}.mp4")
+        subprocess.run(
+            ["ffmpeg", "-y", "-v", "error", "-loop", "1",
+             "-framerate", str(fps), "-i", png,
+             "-f", "lavfi", "-i", "anullsrc=r=44100:cl=stereo",
+             "-t", str(page_seconds), *_vcodec_args(20),
+             "-pix_fmt", "yuv420p", "-r", str(fps),
+             "-c:a", "aac", "-shortest",
+             "-movflags", "+faststart", part],
+            check=True)
+        parts.append(part)
+    concat_mp4s(parts, out_mp4)
+    return out_mp4, n_pages, n_pages * page_seconds

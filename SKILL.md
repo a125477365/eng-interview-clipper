@@ -99,18 +99,21 @@ into a build of the other. Three buckets only:
   and vocab panel x=1150..1920, BOTH full height y=0..1080; frosted
   panel background (36 px downscale, lutrgb 0.62/0.62/0.70) to
   y=1080; subtitles with NO background, centered on the FULL frame
-  (x=960), EN 72 px white bold top y=928, ZH 60 px gold top
-  y=1012, 12 px gap; vocab list NEVER enters the subtitle zone
-  (last-row dots bottom 908 vs subtitle EN top 928, ≥10 px clear).
+  (x=960), EN 96 px white bold (ink top 939), ZH 80 px gold (ink
+  top 1020), 13 px gap; vocab list NEVER enters the subtitle zone
+  (last-row dots bottom ~851 vs subtitle EN ink top 939, ~88 px
+  clear). Over-wide EN lines (libass > 1840) and gloss lines
+  (libass > 670) get per-line {\fs} from the true libass width.
 - Horizontal subtitle cards are ALWAYS 1 EN line + 1 ZH line —
   2-line blocks are forbidden (they push EN up into the panel
   dots). Any sentence that would wrap is split by clause, never
   wrapped to 2 lines. There is NO right-rail safe zone in
   landscape: the vertical x=180..900 rule does not apply here.
-- Horizontal vocab panel: 5 rows, pitch 150 px, EN 48 px green
-  #6EC88C / ZH 42 px white, current word gold, dots row, ×N
-  right-aligned x=1870. Size order frozen: subtitle EN 72 >
-  subtitle ZH 60 > vocab EN 48 > vocab ZH 42.
+- Horizontal vocab panel: 5 rows, pitch 144 px, EN 72 px green
+  #6EC88C / ZH 64 px white, current word gold with a gold
+  background bar centred on the row's content, dots row, ×N
+  right-aligned x=1870. Size order frozen (v4, 2026-11-30):
+  subtitle EN 96 > subtitle ZH 80 > vocab EN 72 > vocab ZH 64.
 - Person-zone iron rules (landscape only): aspect ratio never
   changed (cropping + uniform scaling only); strips same output
   size, each person centered in their own strip, equal displayed
@@ -940,9 +943,10 @@ overlay; and replaces the v5 1150x864 + bottom-band layout, retired
   TRANSPARENTLY over the person area AND the vocab-panel
   background across the bottom of the frame, centered on the FULL
   frame (center x=960), NOT confined to the person area. EN is the
-  BIG line: 72 px white bold, top y=928 (bottom ≈1000). ZH is the
-  second line: 60 px gold, top y=1012 (bottom ≈1072). EN/ZH gap
-  12 px, never touching.
+  BIG line: 96 px white bold, \pos y=964 (measured ink top 939).
+  ZH is the second line: 80 px gold, \pos y=1042 (measured ink top
+  1020). EN/ZH ink gap 13 px, never touching. (v3, user-approved
+  2026-11-30: 72/60 → 96/80; \pos anchors unchanged.)
   This retires the old bottom-band subtitle spec (EN 64 / ZH 52,
   tops y=872/968) and the old solid/frosted band entirely — there
   is no band anymore.
@@ -990,19 +994,27 @@ overlay; and replaces the v5 1150x864 + bottom-band layout, retired
   strip estimated from a small montage put the seam through a face).
   Shot classes:
   - CU (one speaker): one window per speaker, face-centered, sized
-    to the benchmark the user approved (Yahoo Finance host CU: head +
-    hair ≈ 630 px displayed — same absolute size as v5; the zone is
-    now 1080 tall so the head reads slightly smaller relative to
-    the zone, with more body/room visible; a 1020x958 crop of a
-    1080p source scaled to 1150x1080 lands there). Every speaker's
-    CU uses the SAME displayed size — a big-head-only framing was
-    rejected.
+    to the per-speaker benchmark the user approved (v5, 2026-12-01,
+    Claude interview — supersedes the old "every speaker the SAME
+    displayed size" rule, which was set when all heads were equal
+    in the source): Felix head 620 px displayed, head top 115;
+    Marina A head 630 px, head top 80; Marina B head 590 px, head
+    top 150. The zone is 1080 tall so the head reads slightly
+    smaller relative to the zone, with more body/room visible.
     Window x from the measured face center, y keeps the full hair
     (heads never cut — standing rule) — and the crop's bottom must
-    end above the segment's measured source-text band (see bottom
-    rules below): if the standard crop height cannot fit above the
-    band, narrow the crop (zoom in) or frost-fill the remainder —
-    never show the text.
+    end above the segment's measured MIC top, never mind the flag:
+    Felix window bottom ≤550 (mic top ~560), Marina A ≤536,
+    Marina B ≤583 (white mic top ~600), each checked per shot from
+    that shot's own face measurements. Known accepted exception:
+    Felix leans forward twice (~2019.6–2020.2 s and 2026.2–2026.7 s
+    in the Claude interview) and the hair top is cut ~19 px /
+    ~46–60 px there; the face stays complete — accepted under the
+    people-and-lines standard, not re-framed.
+    The crop's bottom must also end above the segment's measured
+    source-text band (see bottom rules below): if the standard crop
+    height cannot fit above the band, narrow the crop (zoom in) or
+    frost-fill the remainder — never show the text.
   - MED (1–2 people in one comfortable window): single window,
     face-centered — crop the source's left/right, keep the original
     scene （保留人物原场景）.
@@ -1042,6 +1054,29 @@ overlay; and replaces the v5 1150x864 + bottom-band layout, retired
     carry a systematic rightward bias (~20–50 px) in this workflow
     and misdiagnosed two consecutive fixes; trust the arithmetic
     and the rendered sample frame, not the box.
+- Dual-strip PUSH-OUT framing (v8, 2026-12-01 user-approved for the
+  Claude interview — supersedes rules (2)/(3) above for two-person
+  duals when the user asks for smaller, farther-apart people):
+  the two heads are pushed to the OUTER edges instead of the strip
+  centers (backs may touch the outer frame edges, faces stay fully
+  visible); the people get smaller by WIDENING the crop windows,
+  and the extra area is the original scene around each person
+  (chairs, wall, table, floor) — never a seam, blank, or wall
+  fill. Approved t=1960.50 s reference: Marina window
+  (380,113,470,883) scale 1.223, Felix window (1125,56,545,1024)
+  scale 1.055, equal half widths 575/575, no seam; displayed heads
+  Marina 156 / Felix 178 (source-proportional, NOT equalized —
+  source heads 127.5 vs 169), head tops level at 183, nose distance
+  643 px. The two mic flags ENTER the windows (Felix flag reads
+  "SILICON VALLEY GIRL") — accepted by the user 2026-12-01,
+  superseding the earlier flag-out-of-dual rule. PER-SHOT RULE:
+  dual windows are computed per shot from THAT shot's own head
+  measurements (never reuse the t=1960.50 windows); every one of
+  the 145 DUAL shots is verified against its flag/mic limits and
+  the other person's position — a mic/flag cut into a fragment at
+  a window edge or the seam fails, a mic/flag fully in or fully
+  out passes; over-limit shots are handled one by one (Felix's
+  two forward leans are checked shot by shot, not by class).
 - Broadcast logo / bug inside the person zone: FIRST choice is the
   window — frame it out （直接截取出视频外； dark vignettes / soft
   darkening over a logo are forbidden, user 2026-10-23). Where a
@@ -1053,7 +1088,12 @@ overlay; and replaces the v5 1150x864 + bottom-band layout, retired
   the frame edge ghosts through). Readable broadcaster text must
   never survive in the person zone — and since 2026-10-25 this
   extends to ALL source text (lower-thirds, tickers, captions),
-  not just logos: see the bottom rules. (This is the
+  not just logos: see the bottom rules. EXCEPTION (user 2026-12-01,
+  Claude interview only): the mic flags inside the DUAL windows
+  under the v8 push-out rule are accepted as-is (Felix flag reads
+  "SILICON VALLEY GIRL") — this does NOT extend to CU windows
+  (flags stay out, see the CU mic-top limits) or to lower-thirds /
+  tickers / captions, which are still always excluded. (This is the
   landscape-reframe application of §3/§9a; the vertical
   default-keep rule is unchanged.)
 - Production flow for the person zone: scene-detect shots → classify
@@ -1150,9 +1190,9 @@ overlay; and replaces the v5 1150x864 + bottom-band layout, retired
   also spot-check frames just after every internal join/seam.
 - Panel, exact geometry (all y are ASS bottom-anchored positions;
   user-confirmed by the approved Yahoo samples — landscape uses FIVE
-  rows because the panel column is taller): header `本集生词 N 个` 44 px at
+  rows because the panel column is taller): header `本集生词 N 个` 66 px at
   (x=1200, y=100), left-aligned with the row text; progress `i/N`
-  44 px gold at (x=1870, y=100), right-aligned. NO divider line is
+  64 px gold at (x=1870, y=100), right-aligned. NO divider line is
   drawn in the landscape chain (an earlier draft claimed one — the
   approved frames have none); the header-to-first-row gap does the
   separating: first row EN top ≈154, i.e. 54 px below the header
@@ -1174,41 +1214,55 @@ overlay; and replaces the v5 1150x864 + bottom-band layout, retired
   (2026-10-31 defect: the panel showed only the spoken word at that
   instant) — the first window persists with word 1 selected
   continuously until it is spoken, then advances without collapsing.
-  Row pitch 150 px (was 178 — tightened 2026-10-25 so the list
-  clears the subtitle zone); within a row (bottom-anchored): EN at
-  y_en, ZH gloss + phonetic at y_en+39, dots at y_en+69 — the v6
-  spacing (user 2026-11-09: ALL future interview horizontals use
-  v6; supersedes the old +56/+108). Measured ink gaps (v6): EN
+  Row pitch 144 px (v4, user-approved 2026-11-30; was 150, was 178 —
+  tightened so the list clears the subtitle zone); within a row
+  (bottom-anchored): EN at y_en, ZH gloss + phonetic at y_en+48,
+  dots at y_en+80 — the v4 spacing. Measured ink gaps (v4): EN
   bottom → ZH top ~12 px, ZH bottom → dots top ~11 px, dots
   bottom → next EN top ~46 px — within a row tight, between rows
   loose, so no two rows or row elements ever touch or overlap.
-  Row 1 EN y=200, row 5 EN y=800 (ZH 839, dots bottom 869).
+  Row 1 EN y=200, row 5 EN y=776 (ZH 824, dots 856, dots ink
+  bottom ~851).
   BOUNDARY RULE (user 2026-10-25): the panel BACKGROUND (frost)
   runs to y=1080, but the vocab LIST never enters the subtitle
-  zone — the last row's dots bottom (869) must clear the subtitle
-  EN top (928) by ≥10 px (here 59 px). Only background sits under
-  the subtitles, never list text. Verify by frame check: no row
-  element may touch or overlap any subtitle line.
+  zone — the last row's dots bottom (~851) must clear the subtitle
+  EN ink top (939) by ≥10 px (here ~88 px). Only background sits
+  under the subtitles, never list text. Verify by frame check: no
+  row element may touch or overlap any subtitle line.
+  Panel v4 (user-approved 2026-11-30, supersedes the v6 spacing
+  below for every new interview horizontal): ZH 64pt at y_en+48,
+  dots 42pt at y_en+80, pitch 144. The selected-row bar is
+  re-centred on that row's CONTENT (v4): bar top = word ink top −
+  12, bar bottom = dots ink bottom + 12 (word ink top = y_en − 65
+  for LEC 82 / y_en − 49 for LEPCur 62; dots ink bottom =
+  y_en + 75); the bar's \p1 drawing coords are the rendered
+  target minus the LBar style offset (+20,+10) — drawing x
+  1170–1860, rendered x 1190–1880 — with 10–12 px padding above
+  and below the row content. One LBar event per window, merged
+  over adjacent windows with the same rect. The old
+  selected-bar-bottom y_en+106 rule is retired.
   Dots spacing v6 (user-approved 2026-11-01, extended to ALL
-  interview horizontals by user 2026-11-09): ZH 42pt at y_en+39,
-  dots 30pt at y_en+69, pitch 150, selected-bar bottom y_en+106
-  unchanged (EN size stays per panel: 60pt on the 60pt panel,
-  48px on the 48pt panel). Measured ink gaps (black-background
+  interview horizontals by user 2026-11-09) is superseded by the
+  v4 spacing above for every new interview horizontal: ZH 42pt at
+  y_en+39, dots 30pt at y_en+69, pitch 150, selected-bar bottom
+  y_en+106 was the v6 rule. Measured ink gaps (black-background
   renders, 3 frames, 60pt panel): EN bottom → ZH top ~12 px mean
   (4–19), ZH bottom → dots top ~11 px mean (9–15), dots bottom →
   next EN top ~46 px mean (40–50); last-row dots ink bottom ~864
   vs subtitle EN ink top 946 (~82 px clear). The v2 offsets
   (+56/+108) measured dots bottom → next EN top ~1 px — that is
-  why v6 moved ZH and dots up 17 px together. This v6 spacing is
-  now the standard for every interview horizontal panel; the old
-  +56/+108 must not be used for any new interview horizontal.
-- Each row: EN word (48 px, pale #C7D8C7; current word 57 px gold
-  bold; phrases / words over 14 chars render smaller: 38 px,
-  current 41 px gold) — ZH gloss + phonetic below it (42 px white;
-  current 48 px gold), phonetic in a SINGLE slash pair AFTER the
-  gloss — ×N right-aligned at x=1870 (38 px gray; current 44 px
-  gold). ×N is a fixed right-aligned column at x=1870.
-- Dots row under each gloss (30 px): one dot per occurrence (capped
+  why v6 moved ZH and dots up 17 px together.
+- Each row: EN word (72 px, pale #C7D8C7; current word 82 px gold
+  bold; phrases / words over 14 chars render smaller: 57 px,
+  current 62 px gold) — ZH gloss + phonetic below it (64 px white;
+  current 70 px gold), phonetic in a SINGLE slash pair AFTER the
+  gloss — ×N right-aligned at x=1870 (57 px gray; current 64 px
+  gold). ×N is a fixed right-aligned column at x=1870. Over-wide
+  gloss lines (libass > 670 px) get a per-line {\fs} from the true
+  libass width (fs = size×670/width×0.98; PIL ×0.695 is only the
+  screen — CJK/IPA gloss lines run 0.60–0.65, so a PIL-only rule
+  over-shrinks them).
+- Dots row under each gloss (42 px): one dot per occurrence (capped
   at 14, scaled proportionally) — filled gold = already occurred
   (for the current word this includes the ongoing occurrence),
   hollow gray = remaining. The ×N number stays authoritative.
@@ -1216,11 +1270,17 @@ overlay; and replaces the v5 1150x864 + bottom-band layout, retired
   corrected the same day — see color/size order below): centered
   on the FULL frame (x=960), NO background — the lines float
   transparently over the person area and the vocab-panel
-  background. EN 72 px white bold, top at y=928 (bottom ≈1000);
-  ZH 60 px gold, top at y=1012 (bottom ≈1072); EN/ZH gap 12 px,
+  background. EN 96 px white bold, \pos (960,964), measured ink
+  top 939 (bottom ≈1007); ZH 80 px gold, \pos (960,1042),
+  measured ink top 1020 (bottom ≈1070); EN/ZH ink gap 13 px,
   never touching. One clause per card; EN 1 line + ZH 1 line per
   card, always (see the card rule below — 2-line blocks are
   forbidden: they push the EN line up into the panel dots).
+  Over-wide EN lines: an EN line whose libass-rendered width at 96
+  exceeds 1840 px gets a per-line {\fs} (76–93,
+  fs = 96×1840/width×0.98, from the TRUE libass width — PIL ×0.695
+  is only the screen) so it still fits on one line; the same rule
+  shrinks over-wide panel gloss lines to ≤670 px (see panel rows).
   Vocab words in the subtitle are highlighted yellow-bold;
   wrap-never-truncate: a clause that would wrap is split into
   more cards instead (EN wraps within the frame width, centered
@@ -1240,18 +1300,28 @@ overlay; and replaces the v5 1150x864 + bottom-band layout, retired
   as gold on frost, where the earlier pale gold #F5D67B washed out
   to near-white). The current-word highlight uses the same gold.
   Note, as in the reference: vocab ZH and subtitle EN are both
-  white by design — told apart by size (42 vs 72) and weight
+  white by design — told apart by size (64 vs 96) and weight
   (regular vs bold). Size order, largest to smallest: subtitle EN
-  72 > subtitle ZH 60 > vocab EN 48 > vocab ZH 42. (The subtitle
+  96 > subtitle ZH 80 > vocab EN 72 > vocab ZH 64. (The subtitle
   ZH is deliberately LARGER than the vocab EN here — the earlier
   v6 demo had it inverted, 42 vs 56, and the hierarchy read
   backwards against the reference.)
 - Subtitle center is the FULL frame (x=960). Code-sync note
-  (RESOLVED 2026-10-30): clipper.py's build_ass_landscape constants
-  were synced to the frozen values in this section (LEN 72, LZH 60
-  #FFC61A, LE 48 #6EC88C, LEC 57, LSUB_CX=960, panel pitch 150,
-  row 1 EN y=200, subtitle centers EN (960,964) / ZH (960,1042))
-  and verified by a test run emitting exactly these values.
+  (RESOLVED 2026-10-30, re-synced to v4 2026-12-01):
+  clipper.py's build_ass_landscape constants were synced to the
+  v4 values in this section (LEN 96, LZH 80 #FFC61A, LHh 66,
+  LE 72 #6EC88C, LEC 82, LEP 57, LEPCur 62, LZHn 64, LZHCur 70,
+  LCt 57, LCtCur 64, LDots 42, LSUB_CX=960, panel pitch 144,
+  row offsets ZH +48 / dots +80, row 1 EN y=200, subtitle centers
+  EN (960,964) / ZH (960,1042), LBar per-window geometry with the
+  (20,10) drawing offset) and verified by a test run regenerating
+  the approved v4 ASS byte-for-byte from clipper.py.
+  2026-12-01 bug fix folded in: the v3 EN {\fs} script computed 74
+  {\fs} but its insertion regex never matched (missing the leading
+  "{" before \pos), so 0 were applied — the {\fs} rule now lives
+  in build_ass_landscape with the brace matched, PIL screen then
+  libass-verify, and the corrected v4 ASS carries 72 EN {\fs}
+  (77–93) + 6 gloss {\fs}, all libass-verified ≤ limit.
   Dots filled #F5D67B was verified already matching the delivered
   v6d file (shared _dots_str) and left unchanged. The frozen values
   in this section are canonical.
@@ -1318,6 +1388,9 @@ overlay; and replaces the v5 1150x864 + bottom-band layout, retired
 - Outro: `make_outro_landscape()` renders the same 4 s fan-group card
   at 1920x1080 (same texts/brand); append with `concat_mp4s()` exactly
   like vertical (§14a). The 4 s does not count toward the §12 cap.
+  (2026-11-30 user rule: new landscape interview videos use the vocab
+  review outro instead — §14c; the 4 s card stays only for
+  re-assembling already-made videos.)
   Plus the §0 attribution line in small gray text beneath the fixed
   card copy (via the `source_line` parameter):
   `原视频：{频道名}《{原标题}》` — mandatory on every video, the fixed
@@ -1394,7 +1467,9 @@ Do NOT use tight per-speaker crops — they don't suit vertical display
   copy minimal. Gold on covers is #FFD700.
 - Each cover carries: kicker line, the two-line headline, the
   subtitle line (高中 · 四六级 · 雅思 + 生词数 + 集数）, and the account
-  badge. Title text must be large, centered, high contrast.
+  badge. Title text must be large, centered, high contrast. 4:3
+  与 3:4 元素必须一致：副标题白色、底部带账号徽章（2026-11-30
+  用户指出两版不一样后修正，旧 4:3 副标题金色、无徽章）。
 - Cover heads must be real photos of real people — never AI-generated
   or spliced heads (2026-10-17 user rule).
 - Cover rework rule (2026-10-17 user rule): when the user asks to change
@@ -1493,6 +1568,9 @@ stub of a few minutes at the end.
   Regular at y=970; source line 28px gray (150,160,175) Regular at
   y=1022. Same texts/brand as the vertical card, same 4 s silent
   segment encode.
+  NOTE (2026-11-30 user rule): new landscape interview videos use the
+  vocab review outro (§14c) instead of this fan-group card; this
+  function stays only for re-assembling already-made videos.
 - Landscape variant (1920x1080, used by the §18/§19/§21 outros;
   parameters from the verified listening EP1 build, 2026-10-30):
   vertical gradient (8,14,38)→(26,44,96); gold glow ellipse
@@ -1515,6 +1593,8 @@ stub of a few minutes at the end.
   `clipper.concat_mp4s([main_mp4, outro_mp4], final_mp4)`.
 - Total must stay under the platform limit (§12). If main + 4 s exceeds
   1 h, split into episodes FIRST (§12), then assemble each episode.
+- 横屏采访复习片尾（§14c）总时长 = 页数 × 5 秒，不计入 59 分钟
+  内容上限，但内容 + 片尾仍须 < 1 小时。
 
 ### 14b. Traditional Chinese version (for TikTok)
 
@@ -1529,20 +1609,73 @@ stub of a few minutes at the end.
 - Titles/descriptions/tags should also be in Traditional for TikTok.
 - 2026-11-01 扩展：简繁双版现适用于 4 种视频，见 §24a；本条仍为采访线繁体版的实现方法（convert BEFORE composing）。
 
+### 14c. 横屏采访生词复习片尾（2026-11-30 用户令）
+
+- 横屏采访视频的片尾自 2026-11-30 起改为生词复习屏，替代原来的
+  4 秒引客入群卡（`make_outro_landscape` 的横屏采访版不再用于新
+  制作的横屏采访视频）。竖屏 4 秒引客入群卡（§14）与 §18/§19/§21
+  新线片尾一律不动。
+- 内容：本集全部生词 + 短语，按 §7 分级与频次顺序排列（短语按
+  tier 2 与 tier 2 生词按频次交错），分页展示。
+- 版式（1920x1080，实测值，函数 `clipper.make_review_card_landscape`）：
+  深色近黑底，§14 品牌渐变 (8,14,38)→(26,44,96)；左上标题“总复习”
+  68px 粗体白 (72,56)——标题字体用 Noto Serif CJK Bold（SC），不
+  用 Sans Bold：Sans Bold 会把“复”压扁（日扁成曰状、夊被压缩，
+  2026-11-30 用户两次指出），Serif Bold 的总/复/习比例才标准；
+  副标题“本集 N 个生词”34px 灰 (72,150)，
+  N = 生词数 + 短语数；右上页码“第 X / Y 页”34px 浅灰，右缘
+  x=1848；3 列 × 6 行 = 每页 18 条，列 x=72/680/1288（列宽 560），
+  首行 y=270，行距 132；每条：词/短语 44px 粗体白（超宽自动缩至
+  32px）+ 词性小字 28px 灰（v./n./adj./phr. 等，释义步骤按片中实际
+  用法逐词标注，短语统一 phr.）+ 简体中文释义 34px 金
+  (245,214,123) + 出现次数金 pill ×N（仅次数 >1 时显示）；§0 来源行
+  只在末页底部小灰字 24px 居中。
+- 简体字硬要求：用户发的参考截图为繁体，仅作版式参考；渲染出的
+  每一页必须全是简体中文（标题、副标题、释义、来源行逐字核对，
+  總→总、複→复、個→个、攝→摄、壓→压、開啟→开启、機會→机会等）。
+- 字体硬要求（2026-11-30 修正，用户指出“复习”二字变形）：Noto
+  Sans CJK 的 .ttc 是字体集合，index 0 = JP、1 = KR、2 = SC、
+  3 = TC、4 = HK。PIL 不指定 index 默认取 0（日文字形），复/习
+  等字在中文读者看来就是变形的。`clipper.py` 所有 PIL 文字一律
+  经 `_cjk_font(path, size)` 取 SC（index=2），不许直接调
+  `ImageFont.truetype`；ffmpeg drawtext 不许用 fontfile 指 TTC，
+  改用 fontconfig 写法 `font='Noto Sans CJK SC'`；ASS 字幕的
+  fontname 本来就是 `Noto Sans CJK SC`，不受影响。同类问题举一
+  反三：封面（`_cover_text`）、竖屏/横屏引客入群卡
+  （`make_outro_card` / `make_outro_card_landscape`）用的同一批
+  字体调用，已一并改成 SC。
+- 每页 5 秒，静音；编码与 §14 片尾一致：libx264 veryfast crf20，
+  yuv420p，静音 AAC，+faststart（函数
+  `clipper.make_outro_review_landscape`；样张 PNG 留在
+  `<out_mp4>.pages/`，首页/中间页/末页须目视验收）。
+- 总时长 = 页数 × 5 秒（见 §14a）。
+
 ### 15. Publish
 
 - Upload the FULL-QUALITY master (the final composed mp4) to the
   platforms — NEVER a recompressed preview. Heavily
   compressed uploads (e.g. crf 28) soften subtitle/vocab text edges;
   platforms re-encode anyway, so give their encoder the best source.
-  Compressed copies are for review links only.
+  Compressed copies are for review links only. HIGH-DEF RULE
+  (2026-12-01 user order, highest priority, supersedes the
+  1080p crf28 upload-copy workaround used for the Claude
+  interview's first publish): a Douyin video MUST be high-def —
+  never compress it for upload. Upload the MASTER FILE itself
+  (1080p crf20), never a transcoded lower-quality copy. When the
+  platform's web uploader cannot take the master directly (Douyin
+  web single-file limit ~100 MB), relay it through Google Drive:
+  upload the master to Drive, download it in the browser, then
+  upload that file to Douyin — the file that reaches Douyin is
+  still the master, byte-identical, never recompressed.
 - Douyin creator platform: upload the mp4, title = conclusion
   sentence naming the speaker (§16), visibility 公开, publish time
   per the user's slot (interview line fixed 18:20; a user-selected
   time is never changed).
-- Account: Douyin tanjian89, display name RealTalk英语精选 — the
-  account mark text on Simplified new-line videos (§18/§19/§21);
-  Traditional versions carry EK英語 (§24a).
+- Account: Douyin ID RealtalkEnglish, display name RealTalk英语精选
+  (user-confirmed 2026-11-29 — this is the correct account,
+  supersedes the old tanjian89 handle) — the account mark text on
+  Simplified new-line videos (§18/§19/§21); Traditional versions
+  carry EK英語 (§24a).
 - Topic tags: platform cap is 5 tags. Add the interview's tag group
   (up to 5); verify each tag actually landed — the platform
   sometimes drops tags, and adding a tag requires clicking the tag
@@ -1659,7 +1792,7 @@ stub of a few minutes at the end.
 
 - **核实截图必须带字幕**：发布前的开始/中间/结束 3 张截图必须含字幕区+生词栏完整界面，无字幕用户无法审批布局
 - **插图可放生词界面左侧**：独立于裁剪方案的长期要求
-- **不压制画质**：成片在 1GB 上限内用原画质直接发布，不为上传压缩（2026-10-17 用户否决压缩提议）
+- **不压制画质**：成片在 1GB 上限内用原画质直接发布，不为上传压缩（2026-10-17 用户否决压缩提议；2026-12-01 用户重申为最高优先级：发布抖音的视频一定要高清，直接传母版原文件，取消一切压制版上传副本；浏览器直传走不通时经 Google Drive 中转，见 §15）
 - **发后不删改重传**：标题、描述、封面、标签发布前一次弄对，发出去就别动——同一视频删掉原样重传会被平台去重机制判"重复/搬运"压推荐，已跑起来的版本删掉等于浪费推荐 momentum（2026-10-18 v13 教训）
 - **生词栏标题**（"本集生词 N 个"）：与生词列表左对齐并拉开距离，不得重叠
 - **面板位置**【竖】：y=180，接近灵动岛但不被覆盖（v13 定版）
@@ -2452,11 +2585,18 @@ a number.
    subtitle centers (960,964)/(960,1042)) and verified by a test
    run of build_ass_landscape. Dots filled #F5D67B was verified
    already matching the delivered v6d file (shared _dots_str) and
-   left unchanged. Remaining: clipper.py's compose_landscape video
-   assembly is still v4-era (whole frame + panel); the v6
-   strips/CU assembly lives in the per-episode v6 builders, not in
-   clipper.py — migrate it before any agent builds a landscape
-   video from clipper.py alone.
+   left unchanged. Re-synced to v4 2026-12-01 (LEN 96, LZH 80,
+   LHh 66, LE 72, LEC 82, LEP 57, LEPCur 62, LZHn 64, LZHCur 70,
+   LCt 57, LCtCur 64, LDots 42, pitch 144, ZH +48 / dots +80, LBar
+   per-window geometry with the (20,10) drawing offset, EN/gloss
+   {\fs} from true libass widths); verified by regenerating the
+   approved v4 ASS byte-for-byte from clipper.py. The 2026-12-01
+   EN {\fs} bug (the v3 script computed 74 {\fs} but applied 0)
+   is fixed in build_ass_landscape. Remaining: clipper.py's
+   compose_landscape video assembly is still v4-era (whole frame
+   + panel); the v6 strips/CU assembly lives in the per-episode v6
+   builders, not in clipper.py — migrate it before any agent builds
+   a landscape video from clipper.py alone.
 3. Listening key-word selection rule: EP1 sentences.json `key` field is
    the reference pattern (focal action word / phrase). Write the
    selection rule when EP2 is built; until then follow the EP1 pattern.
@@ -2801,7 +2941,10 @@ a number.
   样例后写入 §9L——中文 y_en+39、圆点 y_en+69、行距 150、选中条
   底 y_en+106 不动；实测条内空英文→中文约 12px、中文→圆点约
   11px，条间空约 46px，末行圆点底 864、离字幕区 82px。v3 全量
-  重渲即按此值。
+  重渲即按此值。（v4 取代，2026-11-30 用户批：中文 y_en+48、
+  圆点 y_en+80、行距 144、选中条按当前行内容居中（条顶=词墨顶
+  −12、条底=圆点底+12）、末行圆点底 ~851、离字幕 EN 墨顶 939
+  约 88px；§9L 与 clipper.py 已同步，v4 全量重渲即按此值。）
 
 ### §24f 开头标题：7 秒覆盖文字（2026-11-08 用户令，取代 2026-11-01 无开头卡规则）
 
