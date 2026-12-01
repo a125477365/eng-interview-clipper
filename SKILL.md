@@ -2273,6 +2273,17 @@ proprietary content.
   or logical reasons is a HARD REJECT (regenerate, do not approve);
   trees should sway MORE than grass in the wind (tall trees catch
   the wind, low grass barely moves).
+- Background scenery style (2026-12-01 user decision, applies from
+  EP10 on): backgrounds are Chinese real-world scenery — riverside,
+  seaside, countryside, village roads, lakeside, small-town streets
+  and the like. The reference mood is a quiet Chinese night: a small
+  seaside shop with a warm light, the moon, a street lamp, palm
+  trees, the sea, distant city lights — peaceful, warm, real, not
+  fantasy and not Western-looking. Night scenes stay night; the
+  scenery must look like somewhere in China, not a generic postcard.
+  Generate in landscape 1920x1080 per the format above even when the
+  user sends a vertical reference image (the vertical is an example
+  of the mood only, not the framing).
   Tech: output is fixed 1248x704, 10 s, 24 fps — the model makes
   ONLY ~10 s clips, there is no duration control, so a full
   50–60 s paragraph can NEVER be generated in one shot; looping
