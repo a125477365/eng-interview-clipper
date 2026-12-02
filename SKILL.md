@@ -2281,6 +2281,15 @@ proprietary content.
   trees, the sea, distant city lights — peaceful, warm, real, not
   fantasy and not Western-looking. Night scenes stay night; the
   scenery must look like somewhere in China, not a generic postcard.
+  MODERN Chinese countryside, not ancient times (2026-12-02 user
+  decision, EP10 rework): village backgrounds must be MODERN China —
+  concrete/brick houses, paved cement roads, electric poles and
+  wires, solar street lights, solar water heaters on roofs,
+  air-conditioner outdoor units, parked motorcycles/cars, modern
+  metal gates, electric lamps. NO ancient elements: no thatched
+  roofs, no dirt roads, no wooden bridges, no ancient wells, no
+  temples, no oil lamps, no wooden doors, no paper lanterns. The
+  countryside must look like China today, not a period drama.
   Generate in landscape 1920x1080 per the format above even when the
   user sends a vertical reference image (the vertical is an example
   of the mood only, not the framing).
