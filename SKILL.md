@@ -2290,6 +2290,21 @@ proprietary content.
   roofs, no dirt roads, no wooden bridges, no ancient wells, no
   temples, no oil lamps, no wooden doors, no paper lanterns. The
   countryside must look like China today, not a period drama.
+  DAYTIME Chinese countryside from the next episode on (2026-12-02
+  user decision, applies after EP10): bedtime backgrounds switch
+  from night to DAYTIME Chinese rural scenes. Reference: three
+  daytime village photos the user sent 2026-12-02 — children
+  playing marbles in a stone courtyard in front of white-walled
+  houses; a village stone lane with a man weaving bamboo and a
+  woman washing vegetables, chickens, red lanterns; a farmer
+  transplanting rice seedlings in a green paddy with the village
+  behind. Bright daylight, real lived-in villages, people doing
+  everyday things — not dark, not moody, not empty. The "quiet
+  Chinese night" mood and "Night scenes stay night" above are
+  superseded for new episodes; EP10 stays night (it is a
+  night-walk episode, already published). The MODERN rule still
+  applies — the scenes must look like China today, not a period
+  drama.
   Generate in landscape 1920x1080 per the format above even when the
   user sends a vertical reference image (the vertical is an example
   of the mood only, not the framing).
