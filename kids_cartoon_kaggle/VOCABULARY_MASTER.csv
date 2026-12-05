@@ -1,0 +1,508 @@
+﻿word_id,english_term,chinese_meaning_to_finalize,category,first_teaching_episode,review_episodes,story_dialogue_coverage,review_dialogue_coverage,status
+VOC-0001,alarm clock,正式剧本写作时核对,按所在场景归类,EP001,EP014;EP026;EP050,待正式剧本写入,待复习剧本写入,planned
+VOC-0002,blanket,正式剧本写作时核对,按所在场景归类,EP001,EP014;EP026;EP050,待正式剧本写入,待复习剧本写入,planned
+VOC-0003,pillow,正式剧本写作时核对,按所在场景归类,EP001,EP014;EP026;EP050,待正式剧本写入,待复习剧本写入,planned
+VOC-0004,bed,正式剧本写作时核对,按所在场景归类,EP002,EP015;EP027;EP051,待正式剧本写入,待复习剧本写入,planned
+VOC-0005,bedside table,正式剧本写作时核对,按所在场景归类,EP002,EP015;EP027;EP051,待正式剧本写入,待复习剧本写入,planned
+VOC-0006,slippers,正式剧本写作时核对,按所在场景归类,EP002,EP015;EP027;EP051,待正式剧本写入,待复习剧本写入,planned
+VOC-0007,toothbrush,正式剧本写作时核对,按所在场景归类,EP003,EP016;EP028;EP052,待正式剧本写入,待复习剧本写入,planned
+VOC-0008,toothpaste,正式剧本写作时核对,按所在场景归类,EP003,EP016;EP028;EP052,待正式剧本写入,待复习剧本写入,planned
+VOC-0009,faucet,正式剧本写作时核对,按所在场景归类,EP003,EP016;EP028;EP052,待正式剧本写入,待复习剧本写入,planned
+VOC-0010,school uniform,正式剧本写作时核对,按所在场景归类,EP004,EP017;EP029;EP053,待正式剧本写入,待复习剧本写入,planned
+VOC-0011,hanger,正式剧本写作时核对,按所在场景归类,EP004,EP017;EP029;EP053,待正式剧本写入,待复习剧本写入,planned
+VOC-0012,socks,正式剧本写作时核对,按所在场景归类,EP004,EP017;EP029;EP053,待正式剧本写入,待复习剧本写入,planned
+VOC-0013,bowl,正式剧本写作时核对,按所在场景归类,EP005,EP018;EP030;EP054,待正式剧本写入,待复习剧本写入,planned
+VOC-0014,cereal,正式剧本写作时核对,按所在场景归类,EP005,EP018;EP030;EP054,待正式剧本写入,待复习剧本写入,planned
+VOC-0015,milk,正式剧本写作时核对,按所在场景归类,EP005,EP018;EP030;EP054,待正式剧本写入,待复习剧本写入,planned
+VOC-0016,backpack,正式剧本写作时核对,按所在场景归类,EP006,EP019;EP031;EP055,待正式剧本写入,待复习剧本写入,planned
+VOC-0017,notebook,正式剧本写作时核对,按所在场景归类,EP006,EP019;EP031;EP055,待正式剧本写入,待复习剧本写入,planned
+VOC-0018,pencil case,正式剧本写作时核对,按所在场景归类,EP006,EP019;EP031;EP055,待正式剧本写入,待复习剧本写入,planned
+VOC-0019,bus stop,正式剧本写作时核对,按所在场景归类,EP007,EP020;EP032;EP056,待正式剧本写入,待复习剧本写入,planned
+VOC-0020,bus route,正式剧本写作时核对,按所在场景归类,EP007,EP020;EP032;EP056,待正式剧本写入,待复习剧本写入,planned
+VOC-0021,traffic light,正式剧本写作时核对,按所在场景归类,EP007,EP020;EP032;EP056,待正式剧本写入,待复习剧本写入,planned
+VOC-0022,school entrance,正式剧本写作时核对,按所在场景归类,EP008,EP021;EP033;EP057,待正式剧本写入,待复习剧本写入,planned
+VOC-0023,hallway,正式剧本写作时核对,按所在场景归类,EP008,EP021;EP033;EP057,待正式剧本写入,待复习剧本写入,planned
+VOC-0024,locker,正式剧本写作时核对,按所在场景归类,EP008,EP021;EP033;EP057,待正式剧本写入,待复习剧本写入,planned
+VOC-0025,worksheet,正式剧本写作时核对,按所在场景归类,EP009,EP022;EP034;EP058,待正式剧本写入,待复习剧本写入,planned
+VOC-0026,pencil,正式剧本写作时核对,按所在场景归类,EP009,EP022;EP034;EP058,待正式剧本写入,待复习剧本写入,planned
+VOC-0027,eraser,正式剧本写作时核对,按所在场景归类,EP009,EP022;EP034;EP058,待正式剧本写入,待复习剧本写入,planned
+VOC-0028,playground,正式剧本写作时核对,按所在场景归类,EP010,EP023;EP035;EP059,待正式剧本写入,待复习剧本写入,planned
+VOC-0029,jump rope,正式剧本写作时核对,按所在场景归类,EP010,EP023;EP035;EP059,待正式剧本写入,待复习剧本写入,planned
+VOC-0030,ball,正式剧本写作时核对,按所在场景归类,EP010,EP023;EP035;EP059,待正式剧本写入,待复习剧本写入,planned
+VOC-0031,lunch tray,正式剧本写作时核对,按所在场景归类,EP011,EP024;EP036;EP060,待正式剧本写入,待复习剧本写入,planned
+VOC-0032,menu,正式剧本写作时核对,按所在场景归类,EP011,EP024;EP036;EP060,待正式剧本写入,待复习剧本写入,planned
+VOC-0033,sandwich,正式剧本写作时核对,按所在场景归类,EP011,EP024;EP036;EP060,待正式剧本写入,待复习剧本写入,planned
+VOC-0034,homework folder,正式剧本写作时核对,按所在场景归类,EP012,EP025;EP037;EP061,待正式剧本写入,待复习剧本写入,planned
+VOC-0035,calculator,正式剧本写作时核对,按所在场景归类,EP012,EP025;EP037;EP061,待正式剧本写入,待复习剧本写入,planned
+VOC-0036,deadline,正式剧本写作时核对,按所在场景归类,EP012,EP025;EP037;EP061,待正式剧本写入,待复习剧本写入,planned
+VOC-0037,pajamas,正式剧本写作时核对,按所在场景归类,EP013,EP025;EP037;EP061,待正式剧本写入,待复习剧本写入,planned
+VOC-0038,charger,正式剧本写作时核对,按所在场景归类,EP013,EP025;EP037;EP061,待正式剧本写入,待复习剧本写入,planned
+VOC-0039,bedside lamp,正式剧本写作时核对,按所在场景归类,EP013,EP025;EP037;EP061,待正式剧本写入,待复习剧本写入,planned
+VOC-0040,curtains,正式剧本写作时核对,按所在场景归类,EP014,EP026;EP038;EP062,待正式剧本写入,待复习剧本写入,planned
+VOC-0041,window,正式剧本写作时核对,按所在场景归类,EP014,EP026;EP038;EP062,待正式剧本写入,待复习剧本写入,planned
+VOC-0042,raincoat,正式剧本写作时核对,按所在场景归类,EP014,EP026;EP038;EP062,待正式剧本写入,待复习剧本写入,planned
+VOC-0043,soap dispenser,正式剧本写作时核对,按所在场景归类,EP015,EP027;EP039;EP063,待正式剧本写入,待复习剧本写入,planned
+VOC-0044,towel rack,正式剧本写作时核对,按所在场景归类,EP015,EP027;EP039;EP063,待正式剧本写入,待复习剧本写入,planned
+VOC-0045,bath mat,正式剧本写作时核对,按所在场景归类,EP015,EP027;EP039;EP063,待正式剧本写入,待复习剧本写入,planned
+VOC-0046,umbrella,正式剧本写作时核对,按所在场景归类,EP016,EP028;EP040;EP064,待正式剧本写入,待复习剧本写入,planned
+VOC-0047,rain boots,正式剧本写作时核对,按所在场景归类,EP016,EP028;EP040;EP064,待正式剧本写入,待复习剧本写入,planned
+VOC-0048,zipper,正式剧本写作时核对,按所在场景归类,EP016,EP028;EP040;EP064,待正式剧本写入,待复习剧本写入,planned
+VOC-0049,toaster,正式剧本写作时核对,按所在场景归类,EP017,EP029;EP041;EP065,待正式剧本写入,待复习剧本写入,planned
+VOC-0050,toast,正式剧本写作时核对,按所在场景归类,EP017,EP029;EP041;EP065,待正式剧本写入,待复习剧本写入,planned
+VOC-0051,jam,正式剧本写作时核对,按所在场景归类,EP017,EP029;EP041;EP065,待正式剧本写入,待复习剧本写入,planned
+VOC-0052,curb,正式剧本写作时核对,按所在场景归类,EP018,EP030;EP042;EP066,待正式剧本写入,待复习剧本写入,planned
+VOC-0053,crosswalk,正式剧本写作时核对,按所在场景归类,EP018,EP030;EP042;EP066,待正式剧本写入,待复习剧本写入,planned
+VOC-0054,pedestrian signal,正式剧本写作时核对,按所在场景归类,EP018,EP030;EP042;EP066,待正式剧本写入,待复习剧本写入,planned
+VOC-0055,transit card,正式剧本写作时核对,按所在场景归类,EP019,EP031;EP043;EP067,待正式剧本写入,待复习剧本写入,planned
+VOC-0056,fare,正式剧本写作时核对,按所在场景归类,EP019,EP031;EP043;EP067,待正式剧本写入,待复习剧本写入,planned
+VOC-0057,transfer,正式剧本写作时核对,按所在场景归类,EP019,EP031;EP043;EP067,待正式剧本写入,待复习剧本写入,planned
+VOC-0058,whiteboard,正式剧本写作时核对,按所在场景归类,EP020,EP032;EP044;EP068,待正式剧本写入,待复习剧本写入,planned
+VOC-0059,marker,正式剧本写作时核对,按所在场景归类,EP020,EP032;EP044;EP068,待正式剧本写入,待复习剧本写入,planned
+VOC-0060,attendance sheet,正式剧本写作时核对,按所在场景归类,EP020,EP032;EP044;EP068,待正式剧本写入,待复习剧本写入,planned
+VOC-0061,ruler,正式剧本写作时核对,按所在场景归类,EP021,EP033;EP045;EP069,待正式剧本写入,待复习剧本写入,planned
+VOC-0062,protractor,正式剧本写作时核对,按所在场景归类,EP021,EP033;EP045;EP069,待正式剧本写入,待复习剧本写入,planned
+VOC-0063,compass,正式剧本写作时核对,按所在场景归类,EP021,EP033;EP045;EP069,待正式剧本写入,待复习剧本写入,planned
+VOC-0064,teammate,正式剧本写作时核对,按所在场景归类,EP022,EP034;EP046;EP070,待正式剧本写入,待复习剧本写入,planned
+VOC-0065,scoreboard,正式剧本写作时核对,按所在场景归类,EP022,EP034;EP046;EP070,待正式剧本写入,待复习剧本写入,planned
+VOC-0066,whistle,正式剧本写作时核对,按所在场景归类,EP022,EP034;EP046;EP070,待正式剧本写入,待复习剧本写入,planned
+VOC-0067,napkin,正式剧本写作时核对,按所在场景归类,EP023,EP035;EP047;EP071,待正式剧本写入,待复习剧本写入,planned
+VOC-0068,water bottle,正式剧本写作时核对,按所在场景归类,EP023,EP035;EP047;EP071,待正式剧本写入,待复习剧本写入,planned
+VOC-0069,fruit cup,正式剧本写作时核对,按所在场景归类,EP023,EP035;EP047;EP071,待正式剧本写入,待复习剧本写入,planned
+VOC-0070,assignment,正式剧本写作时核对,按所在场景归类,EP024,EP036;EP048;EP072,待正式剧本写入,待复习剧本写入,planned
+VOC-0071,draft,正式剧本写作时核对,按所在场景归类,EP024,EP036;EP048;EP072,待正式剧本写入,待复习剧本写入,planned
+VOC-0072,correction tape,正式剧本写作时核对,按所在场景归类,EP024,EP036;EP048;EP072,待正式剧本写入,待复习剧本写入,planned
+VOC-0073,sleep mask,正式剧本写作时核对,按所在场景归类,EP025,EP037;EP049;EP073,待正式剧本写入,待复习剧本写入,planned
+VOC-0074,earplugs,正式剧本写作时核对,按所在场景归类,EP025,EP037;EP049;EP073,待正式剧本写入,待复习剧本写入,planned
+VOC-0075,nightlight,正式剧本写作时核对,按所在场景归类,EP025,EP037;EP049;EP073,待正式剧本写入,待复习剧本写入,planned
+VOC-0076,showerhead,正式剧本写作时核对,按所在场景归类,EP026,EP038;EP050;EP074,待正式剧本写入,待复习剧本写入,planned
+VOC-0077,drain,正式剧本写作时核对,按所在场景归类,EP026,EP038;EP050;EP074,待正式剧本写入,待复习剧本写入,planned
+VOC-0078,bathrobe,正式剧本写作时核对,按所在场景归类,EP026,EP038;EP050;EP074,待正式剧本写入,待复习剧本写入,planned
+VOC-0079,shampoo,正式剧本写作时核对,按所在场景归类,EP027,EP039;EP051;EP075,待正式剧本写入,待复习剧本写入,planned
+VOC-0080,conditioner,正式剧本写作时核对,按所在场景归类,EP027,EP039;EP051;EP075,待正式剧本写入,待复习剧本写入,planned
+VOC-0081,hair dryer,正式剧本写作时核对,按所在场景归类,EP027,EP039;EP051;EP075,待正式剧本写入,待复习剧本写入,planned
+VOC-0082,hoodie,正式剧本写作时核对,按所在场景归类,EP028,EP040;EP052;EP076,待正式剧本写入,待复习剧本写入,planned
+VOC-0083,jeans,正式剧本写作时核对,按所在场景归类,EP028,EP040;EP052;EP076,待正式剧本写入,待复习剧本写入,planned
+VOC-0084,belt,正式剧本写作时核对,按所在场景归类,EP028,EP040;EP052;EP076,待正式剧本写入,待复习剧本写入,planned
+VOC-0085,frying pan,正式剧本写作时核对,按所在场景归类,EP029,EP041;EP053;EP077,待正式剧本写入,待复习剧本写入,planned
+VOC-0086,spatula,正式剧本写作时核对,按所在场景归类,EP029,EP041;EP053;EP077,待正式剧本写入,待复习剧本写入,planned
+VOC-0087,stove,正式剧本写作时核对,按所在场景归类,EP029,EP041;EP053;EP077,待正式剧本写入,待复习剧本写入,planned
+VOC-0088,keychain,正式剧本写作时核对,按所在场景归类,EP030,EP042;EP054;EP078,待正式剧本写入,待复习剧本写入,planned
+VOC-0089,doorbell,正式剧本写作时核对,按所在场景归类,EP030,EP042;EP054;EP078,待正式剧本写入,待复习剧本写入,planned
+VOC-0090,doormat,正式剧本写作时核对,按所在场景归类,EP030,EP042;EP054;EP078,待正式剧本写入,待复习剧本写入,planned
+VOC-0091,platform,正式剧本写作时核对,按所在场景归类,EP031,EP043;EP055;EP079,待正式剧本写入,待复习剧本写入,planned
+VOC-0092,timetable,正式剧本写作时核对,按所在场景归类,EP031,EP043;EP055;EP079,待正式剧本写入,待复习剧本写入,planned
+VOC-0093,ticket machine,正式剧本写作时核对,按所在场景归类,EP031,EP043;EP055;EP079,待正式剧本写入,待复习剧本写入,planned
+VOC-0094,lab coat,正式剧本写作时核对,按所在场景归类,EP032,EP044;EP056;EP080,待正式剧本写入,待复习剧本写入,planned
+VOC-0095,microscope,正式剧本写作时核对,按所在场景归类,EP032,EP044;EP056;EP080,待正式剧本写入,待复习剧本写入,planned
+VOC-0096,slide,正式剧本写作时核对,按所在场景归类,EP032,EP044;EP056;EP080,待正式剧本写入,待复习剧本写入,planned
+VOC-0097,beaker,正式剧本写作时核对,按所在场景归类,EP033,EP045;EP057;EP081,待正式剧本写入,待复习剧本写入,planned
+VOC-0098,test tube,正式剧本写作时核对,按所在场景归类,EP033,EP045;EP057;EP081,待正式剧本写入,待复习剧本写入,planned
+VOC-0099,safety goggles,正式剧本写作时核对,按所在场景归类,EP033,EP045;EP057;EP081,待正式剧本写入,待复习剧本写入,planned
+VOC-0100,poster board,正式剧本写作时核对,按所在场景归类,EP034,EP046;EP058;EP082,待正式剧本写入,待复习剧本写入,planned
+VOC-0101,glue stick,正式剧本写作时核对,按所在场景归类,EP034,EP046;EP058;EP082,待正式剧本写入,待复习剧本写入,planned
+VOC-0102,scissors,正式剧本写作时核对,按所在场景归类,EP034,EP046;EP058;EP082,待正式剧本写入,待复习剧本写入,planned
+VOC-0103,apple sauce,正式剧本写作时核对,按所在场景归类,EP035,EP047;EP059;EP083,待正式剧本写入,待复习剧本写入,planned
+VOC-0104,granola bar,正式剧本写作时核对,按所在场景归类,EP035,EP047;EP059;EP083,待正式剧本写入,待复习剧本写入,planned
+VOC-0105,cheese stick,正式剧本写作时核对,按所在场景归类,EP035,EP047;EP059;EP083,待正式剧本写入,待复习剧本写入,planned
+VOC-0106,library shelf,正式剧本写作时核对,按所在场景归类,EP036,EP048;EP060;EP084,待正式剧本写入,待复习剧本写入,planned
+VOC-0107,reference book,正式剧本写作时核对,按所在场景归类,EP036,EP048;EP060;EP084,待正式剧本写入,待复习剧本写入,planned
+VOC-0108,index card,正式剧本写作时核对,按所在场景归类,EP036,EP048;EP060;EP084,待正式剧本写入,待复习剧本写入,planned
+VOC-0109,journal,正式剧本写作时核对,按所在场景归类,EP037,EP049;EP061;EP085,待正式剧本写入,待复习剧本写入,planned
+VOC-0110,bookmark,正式剧本写作时核对,按所在场景归类,EP037,EP049;EP061;EP085,待正式剧本写入,待复习剧本写入,planned
+VOC-0111,reading lamp,正式剧本写作时核对,按所在场景归类,EP037,EP049;EP061;EP085,待正式剧本写入,待复习剧本写入,planned
+VOC-0112,dental floss,正式剧本写作时核对,按所在场景归类,EP038,EP050;EP062;EP086,待正式剧本写入,待复习剧本写入,planned
+VOC-0113,mouthwash,正式剧本写作时核对,按所在场景归类,EP038,EP050;EP062;EP086,待正式剧本写入,待复习剧本写入,planned
+VOC-0114,tongue scraper,正式剧本写作时核对,按所在场景归类,EP038,EP050;EP062;EP086,待正式剧本写入,待复习剧本写入,planned
+VOC-0115,comb,正式剧本写作时核对,按所在场景归类,EP039,EP051;EP063;EP087,待正式剧本写入,待复习剧本写入,planned
+VOC-0116,hair tie,正式剧本写作时核对,按所在场景归类,EP039,EP051;EP063;EP087,待正式剧本写入,待复习剧本写入,planned
+VOC-0117,hair clip,正式剧本写作时核对,按所在场景归类,EP039,EP051;EP063;EP087,待正式剧本写入,待复习剧本写入,planned
+VOC-0118,windbreaker,正式剧本写作时核对,按所在场景归类,EP040,EP052;EP064;EP088,待正式剧本写入,待复习剧本写入,planned
+VOC-0119,scarf,正式剧本写作时核对,按所在场景归类,EP040,EP052;EP064;EP088,待正式剧本写入,待复习剧本写入,planned
+VOC-0120,gloves,正式剧本写作时核对,按所在场景归类,EP040,EP052;EP064;EP088,待正式剧本写入,待复习剧本写入,planned
+VOC-0121,pancake,正式剧本写作时核对,按所在场景归类,EP041,EP053;EP065;EP089,待正式剧本写入,待复习剧本写入,planned
+VOC-0122,syrup,正式剧本写作时核对,按所在场景归类,EP041,EP053;EP065;EP089,待正式剧本写入,待复习剧本写入,planned
+VOC-0123,blueberry,正式剧本写作时核对,按所在场景归类,EP041,EP053;EP065;EP089,待正式剧本写入,待复习剧本写入,planned
+VOC-0124,bike rack,正式剧本写作时核对,按所在场景归类,EP042,EP054;EP066;EP090,待正式剧本写入,待复习剧本写入,planned
+VOC-0125,helmet,正式剧本写作时核对,按所在场景归类,EP042,EP054;EP066;EP090,待正式剧本写入,待复习剧本写入,planned
+VOC-0126,reflective vest,正式剧本写作时核对,按所在场景归类,EP042,EP054;EP066;EP090,待正式剧本写入,待复习剧本写入,planned
+VOC-0127,book spine,正式剧本写作时核对,按所在场景归类,EP043,EP055;EP067;EP091,待正式剧本写入,待复习剧本写入,planned
+VOC-0128,call number,正式剧本写作时核对,按所在场景归类,EP043,EP055;EP067;EP091,待正式剧本写入,待复习剧本写入,planned
+VOC-0129,reading list,正式剧本写作时核对,按所在场景归类,EP043,EP055;EP067;EP091,待正式剧本写入,待复习剧本写入,planned
+VOC-0130,highlighter,正式剧本写作时核对,按所在场景归类,EP044,EP056;EP068;EP092,待正式剧本写入,待复习剧本写入,planned
+VOC-0131,sticky note,正式剧本写作时核对,按所在场景归类,EP044,EP056;EP068;EP092,待正式剧本写入,待复习剧本写入,planned
+VOC-0132,binder,正式剧本写作时核对,按所在场景归类,EP044,EP056;EP068;EP092,待正式剧本写入,待复习剧本写入,planned
+VOC-0133,sketchbook,正式剧本写作时核对,按所在场景归类,EP045,EP057;EP069;EP093,待正式剧本写入,待复习剧本写入,planned
+VOC-0134,watercolor,正式剧本写作时核对,按所在场景归类,EP045,EP057;EP069;EP093,待正式剧本写入,待复习剧本写入,planned
+VOC-0135,paintbrush,正式剧本写作时核对,按所在场景归类,EP045,EP057;EP069;EP093,待正式剧本写入,待复习剧本写入,planned
+VOC-0136,palette,正式剧本写作时核对,按所在场景归类,EP046,EP058;EP070;EP094,待正式剧本写入,待复习剧本写入,planned
+VOC-0137,easel,正式剧本写作时核对,按所在场景归类,EP046,EP058;EP070;EP094,待正式剧本写入,待复习剧本写入,planned
+VOC-0138,canvas,正式剧本写作时核对,按所在场景归类,EP046,EP058;EP070;EP094,待正式剧本写入,待复习剧本写入,planned
+VOC-0139,shopping basket,正式剧本写作时核对,按所在场景归类,EP047,EP059;EP071;EP095,待正式剧本写入,待复习剧本写入,planned
+VOC-0140,price tag,正式剧本写作时核对,按所在场景归类,EP047,EP059;EP071;EP095,待正式剧本写入,待复习剧本写入,planned
+VOC-0141,barcode,正式剧本写作时核对,按所在场景归类,EP047,EP059;EP071;EP095,待正式剧本写入,待复习剧本写入,planned
+VOC-0142,washing machine,正式剧本写作时核对,按所在场景归类,EP048,EP060;EP072;EP096,待正式剧本写入,待复习剧本写入,planned
+VOC-0143,detergent,正式剧本写作时核对,按所在场景归类,EP048,EP060;EP072;EP096,待正式剧本写入,待复习剧本写入,planned
+VOC-0144,laundry basket,正式剧本写作时核对,按所在场景归类,EP048,EP060;EP072;EP096,待正式剧本写入,待复习剧本写入,planned
+VOC-0145,humidifier,正式剧本写作时核对,按所在场景归类,EP049,EP061;EP073;EP097,待正式剧本写入,待复习剧本写入,planned
+VOC-0146,fan,正式剧本写作时核对,按所在场景归类,EP049,EP061;EP073;EP097,待正式剧本写入,待复习剧本写入,planned
+VOC-0147,thermostat,正式剧本写作时核对,按所在场景归类,EP049,EP061;EP073;EP097,待正式剧本写入,待复习剧本写入,planned
+VOC-0148,thermometer,正式剧本写作时核对,按所在场景归类,EP050,EP062;EP074;EP098,待正式剧本写入,待复习剧本写入,planned
+VOC-0149,tissue box,正式剧本写作时核对,按所在场景归类,EP050,EP062;EP074;EP098,待正式剧本写入,待复习剧本写入,planned
+VOC-0150,cough drop,正式剧本写作时核对,按所在场景归类,EP050,EP062;EP074;EP098,待正式剧本写入,待复习剧本写入,planned
+VOC-0151,mouthguard,正式剧本写作时核对,按所在场景归类,EP051,EP063;EP075;EP099,待正式剧本写入,待复习剧本写入,planned
+VOC-0152,retainer,正式剧本写作时核对,按所在场景归类,EP051,EP063;EP075;EP099,待正式剧本写入,待复习剧本写入,planned
+VOC-0153,braces,正式剧本写作时核对,按所在场景归类,EP051,EP063;EP075;EP099,待正式剧本写入,待复习剧本写入,planned
+VOC-0154,button,正式剧本写作时核对,按所在场景归类,EP052,EP064;EP076;EP100,待正式剧本写入,待复习剧本写入,planned
+VOC-0155,collar,正式剧本写作时核对,按所在场景归类,EP052,EP064;EP076;EP100,待正式剧本写入,待复习剧本写入,planned
+VOC-0156,cuff,正式剧本写作时核对,按所在场景归类,EP052,EP064;EP076;EP100,待正式剧本写入,待复习剧本写入,planned
+VOC-0157,oatmeal,正式剧本写作时核对,按所在场景归类,EP053,EP065;EP077;EP101,待正式剧本写入,待复习剧本写入,planned
+VOC-0158,honey,正式剧本写作时核对,按所在场景归类,EP053,EP065;EP077;EP101,待正式剧本写入,待复习剧本写入,planned
+VOC-0159,banana,正式剧本写作时核对,按所在场景归类,EP053,EP065;EP077;EP101,待正式剧本写入,待复习剧本写入,planned
+VOC-0160,subway map,正式剧本写作时核对,按所在场景归类,EP054,EP066;EP078;EP102,待正式剧本写入,待复习剧本写入,planned
+VOC-0161,station,正式剧本写作时核对,按所在场景归类,EP054,EP066;EP078;EP102,待正式剧本写入,待复习剧本写入,planned
+VOC-0162,turnstile,正式剧本写作时核对,按所在场景归类,EP054,EP066;EP078;EP102,待正式剧本写入,待复习剧本写入,planned
+VOC-0163,bell schedule,正式剧本写作时核对,按所在场景归类,EP055,EP067;EP079;EP103,待正式剧本写入,待复习剧本写入,planned
+VOC-0164,announcement,正式剧本写作时核对,按所在场景归类,EP055,EP067;EP079;EP103,待正式剧本写入,待复习剧本写入,planned
+VOC-0165,homeroom,正式剧本写作时核对,按所在场景归类,EP055,EP067;EP079;EP103,待正式剧本写入,待复习剧本写入,planned
+VOC-0166,equation,正式剧本写作时核对,按所在场景归类,EP056,EP068;EP080;EP104,待正式剧本写入,待复习剧本写入,planned
+VOC-0167,fraction,正式剧本写作时核对,按所在场景归类,EP056,EP068;EP080;EP104,待正式剧本写入,待复习剧本写入,planned
+VOC-0168,decimal,正式剧本写作时核对,按所在场景归类,EP056,EP068;EP080;EP104,待正式剧本写入,待复习剧本写入,planned
+VOC-0169,dictionary,正式剧本写作时核对,按所在场景归类,EP057,EP069;EP081;EP105,待正式剧本写入,待复习剧本写入,planned
+VOC-0170,glossary,正式剧本写作时核对,按所在场景归类,EP057,EP069;EP081;EP105,待正式剧本写入,待复习剧本写入,planned
+VOC-0171,entry,正式剧本写作时核对,按所在场景归类,EP057,EP069;EP081;EP105,待正式剧本写入,待复习剧本写入,planned
+VOC-0172,lab notebook,正式剧本写作时核对,按所在场景归类,EP058,EP070;EP082;EP106,待正式剧本写入,待复习剧本写入,planned
+VOC-0173,data table,正式剧本写作时核对,按所在场景归类,EP058,EP070;EP082;EP106,待正式剧本写入,待复习剧本写入,planned
+VOC-0174,graph,正式剧本写作时核对,按所在场景归类,EP058,EP070;EP082;EP106,待正式剧本写入,待复习剧本写入,planned
+VOC-0175,rubric,正式剧本写作时核对,按所在场景归类,EP059,EP071;EP083;EP107,待正式剧本写入,待复习剧本写入,planned
+VOC-0176,gradebook,正式剧本写作时核对,按所在场景归类,EP059,EP071;EP083;EP107,待正式剧本写入,待复习剧本写入,planned
+VOC-0177,feedback,正式剧本写作时核对,按所在场景归类,EP059,EP071;EP083;EP107,待正式剧本写入,待复习剧本写入,planned
+VOC-0178,keyboard,正式剧本写作时核对,按所在场景归类,EP060,EP072;EP084;EP108,待正式剧本写入,待复习剧本写入,planned
+VOC-0179,mouse,正式剧本写作时核对,按所在场景归类,EP060,EP072;EP084;EP108,待正式剧本写入,待复习剧本写入,planned
+VOC-0180,monitor,正式剧本写作时核对,按所在场景归类,EP060,EP072;EP084;EP108,待正式剧本写入,待复习剧本写入,planned
+VOC-0181,calendar alert,正式剧本写作时核对,按所在场景归类,EP061,EP073;EP085;EP109,待正式剧本写入,待复习剧本写入,planned
+VOC-0182,charging cable,正式剧本写作时核对,按所在场景归类,EP061,EP073;EP085;EP109,待正式剧本写入,待复习剧本写入,planned
+VOC-0183,power outlet,正式剧本写作时核对,按所在场景归类,EP061,EP073;EP085;EP109,待正式剧本写入,待复习剧本写入,planned
+VOC-0184,hair gel,正式剧本写作时核对,按所在场景归类,EP062,EP074;EP086;EP110,待正式剧本写入,待复习剧本写入,planned
+VOC-0185,spray bottle,正式剧本写作时核对,按所在场景归类,EP062,EP074;EP086;EP110,待正式剧本写入,待复习剧本写入,planned
+VOC-0186,washcloth,正式剧本写作时核对,按所在场景归类,EP062,EP074;EP086;EP110,待正式剧本写入,待复习剧本写入,planned
+VOC-0187,nail clippers,正式剧本写作时核对,按所在场景归类,EP063,EP075;EP087;EP111,待正式剧本写入,待复习剧本写入,planned
+VOC-0188,cotton swab,正式剧本写作时核对,按所在场景归类,EP063,EP075;EP087;EP111,待正式剧本写入,待复习剧本写入,planned
+VOC-0189,adhesive bandage,正式剧本写作时核对,按所在场景归类,EP063,EP075;EP087;EP111,待正式剧本写入,待复习剧本写入,planned
+VOC-0190,sweatpants,正式剧本写作时核对,按所在场景归类,EP064,EP076;EP088;EP112,待正式剧本写入,待复习剧本写入,planned
+VOC-0191,tank top,正式剧本写作时核对,按所在场景归类,EP064,EP076;EP088;EP112,待正式剧本写入,待复习剧本写入,planned
+VOC-0192,baseball cap,正式剧本写作时核对,按所在场景归类,EP064,EP076;EP088;EP112,待正式剧本写入,待复习剧本写入,planned
+VOC-0193,waffle,正式剧本写作时核对,按所在场景归类,EP065,EP077;EP089;EP113,待正式剧本写入,待复习剧本写入,planned
+VOC-0194,peanut butter,正式剧本写作时核对,按所在场景归类,EP065,EP077;EP089;EP113,待正式剧本写入,待复习剧本写入,planned
+VOC-0195,strawberry,正式剧本写作时核对,按所在场景归类,EP065,EP077;EP089;EP113,待正式剧本写入,待复习剧本写入,planned
+VOC-0196,parking lot,正式剧本写作时核对,按所在场景归类,EP066,EP078;EP090;EP114,待正式剧本写入,待复习剧本写入,planned
+VOC-0197,license plate,正式剧本写作时核对,按所在场景归类,EP066,EP078;EP090;EP114,待正式剧本写入,待复习剧本写入,planned
+VOC-0198,driveway,正式剧本写作时核对,按所在场景归类,EP066,EP078;EP090;EP114,待正式剧本写入,待复习剧本写入,planned
+VOC-0199,stage,正式剧本写作时核对,按所在场景归类,EP067,EP079;EP091;EP115,待正式剧本写入,待复习剧本写入,planned
+VOC-0200,microphone,正式剧本写作时核对,按所在场景归类,EP067,EP079;EP091;EP115,待正式剧本写入,待复习剧本写入,planned
+VOC-0201,spotlight,正式剧本写作时核对,按所在场景归类,EP067,EP079;EP091;EP115,待正式剧本写入,待复习剧本写入,planned
+VOC-0202,ticket stub,正式剧本写作时核对,按所在场景归类,EP068,EP080;EP092;EP116,待正式剧本写入,待复习剧本写入,planned
+VOC-0203,wristband,正式剧本写作时核对,按所在场景归类,EP068,EP080;EP092;EP116,待正式剧本写入,待复习剧本写入,planned
+VOC-0204,booth,正式剧本写作时核对,按所在场景归类,EP068,EP080;EP092;EP116,待正式剧本写入,待复习剧本写入,planned
+VOC-0205,banner,正式剧本写作时核对,按所在场景归类,EP069,EP081;EP093;EP117,待正式剧本写入,待复习剧本写入,planned
+VOC-0206,sign-up sheet,正式剧本写作时核对,按所在场景归类,EP069,EP081;EP093;EP117,待正式剧本写入,待复习剧本写入,planned
+VOC-0207,display board,正式剧本写作时核对,按所在场景归类,EP069,EP081;EP093;EP117,待正式剧本写入,待复习剧本写入,planned
+VOC-0208,relay baton,正式剧本写作时核对,按所在场景归类,EP070,EP082;EP094;EP118,待正式剧本写入,待复习剧本写入,planned
+VOC-0209,starting line,正式剧本写作时核对,按所在场景归类,EP070,EP082;EP094;EP118,待正式剧本写入,待复习剧本写入,planned
+VOC-0210,finish line,正式剧本写作时核对,按所在场景归类,EP070,EP082;EP094;EP118,待正式剧本写入,待复习剧本写入,planned
+VOC-0211,popcorn,正式剧本写作时核对,按所在场景归类,EP071,EP083;EP095;EP119,待正式剧本写入,待复习剧本写入,planned
+VOC-0212,paper cup,正式剧本写作时核对,按所在场景归类,EP071,EP083;EP095;EP119,待正式剧本写入,待复习剧本写入,planned
+VOC-0213,lemonade,正式剧本写作时核对,按所在场景归类,EP071,EP083;EP095;EP119,待正式剧本写入,待复习剧本写入,planned
+VOC-0214,photo booth,正式剧本写作时核对,按所在场景归类,EP072,EP084;EP096;EP120,待正式剧本写入,待复习剧本写入,planned
+VOC-0215,backdrop,正式剧本写作时核对,按所在场景归类,EP072,EP084;EP096;EP120,待正式剧本写入,待复习剧本写入,planned
+VOC-0216,prop,正式剧本写作时核对,按所在场景归类,EP072,EP084;EP096;EP120,待正式剧本写入,待复习剧本写入,planned
+VOC-0217,sleeping bag,正式剧本写作时核对,按所在场景归类,EP073,EP085;EP097;EP121,待正式剧本写入,待复习剧本写入,planned
+VOC-0218,tent,正式剧本写作时核对,按所在场景归类,EP073,EP085;EP097;EP121,待正式剧本写入,待复习剧本写入,planned
+VOC-0219,flashlight,正式剧本写作时核对,按所在场景归类,EP073,EP085;EP097;EP121,待正式剧本写入,待复习剧本写入,planned
+VOC-0220,clothespin,正式剧本写作时核对,按所在场景归类,EP074,EP086;EP098;EP122,待正式剧本写入,待复习剧本写入,planned
+VOC-0221,clothesline,正式剧本写作时核对,按所在场景归类,EP074,EP086;EP098;EP122,待正式剧本写入,待复习剧本写入,planned
+VOC-0222,drying rack,正式剧本写作时核对,按所在场景归类,EP074,EP086;EP098;EP122,待正式剧本写入,待复习剧本写入,planned
+VOC-0223,scrub brush,正式剧本写作时核对,按所在场景归类,EP075,EP087;EP099;EP123,待正式剧本写入,待复习剧本写入,planned
+VOC-0224,sponge,正式剧本写作时核对,按所在场景归类,EP075,EP087;EP099;EP123,待正式剧本写入,待复习剧本写入,planned
+VOC-0225,bucket,正式剧本写作时核对,按所在场景归类,EP075,EP087;EP099;EP123,待正式剧本写入,待复习剧本写入,planned
+VOC-0226,vacuum cleaner,正式剧本写作时核对,按所在场景归类,EP076,EP088;EP100;EP124,待正式剧本写入,待复习剧本写入,planned
+VOC-0227,dustpan,正式剧本写作时核对,按所在场景归类,EP076,EP088;EP100;EP124,待正式剧本写入,待复习剧本写入,planned
+VOC-0228,broom,正式剧本写作时核对,按所在场景归类,EP076,EP088;EP100;EP124,待正式剧本写入,待复习剧本写入,planned
+VOC-0229,refrigerator,正式剧本写作时核对,按所在场景归类,EP077,EP089;EP101;EP125,待正式剧本写入,待复习剧本写入,planned
+VOC-0230,freezer,正式剧本写作时核对,按所在场景归类,EP077,EP089;EP101;EP125,待正式剧本写入,待复习剧本写入,planned
+VOC-0231,ice cube tray,正式剧本写作时核对,按所在场景归类,EP077,EP089;EP101;EP125,待正式剧本写入,待复习剧本写入,planned
+VOC-0232,pantry,正式剧本写作时核对,按所在场景归类,EP078,EP090;EP102;EP126,待正式剧本写入,待复习剧本写入,planned
+VOC-0233,canister,正式剧本写作时核对,按所在场景归类,EP078,EP090;EP102;EP126,待正式剧本写入,待复习剧本写入,planned
+VOC-0234,measuring cup,正式剧本写作时核对,按所在场景归类,EP078,EP090;EP102;EP126,待正式剧本写入,待复习剧本写入,planned
+VOC-0235,compost bin,正式剧本写作时核对,按所在场景归类,EP079,EP091;EP103;EP127,待正式剧本写入,待复习剧本写入,planned
+VOC-0236,recycling bin,正式剧本写作时核对,按所在场景归类,EP079,EP091;EP103;EP127,待正式剧本写入,待复习剧本写入,planned
+VOC-0237,trash bag,正式剧本写作时核对,按所在场景归类,EP079,EP091;EP103;EP127,待正式剧本写入,待复习剧本写入,planned
+VOC-0238,pet leash,正式剧本写作时核对,按所在场景归类,EP080,EP092;EP104;EP128,待正式剧本写入,待复习剧本写入,planned
+VOC-0239,pet collar,正式剧本写作时核对,按所在场景归类,EP080,EP092;EP104;EP128,待正式剧本写入,待复习剧本写入,planned
+VOC-0240,food bowl,正式剧本写作时核对,按所在场景归类,EP080,EP092;EP104;EP128,待正式剧本写入,待复习剧本写入,planned
+VOC-0241,litter box,正式剧本写作时核对,按所在场景归类,EP081,EP093;EP105;EP129,待正式剧本写入,待复习剧本写入,planned
+VOC-0242,pet carrier,正式剧本写作时核对,按所在场景归类,EP081,EP093;EP105;EP129,待正式剧本写入,待复习剧本写入,planned
+VOC-0243,scratching post,正式剧本写作时核对,按所在场景归类,EP081,EP093;EP105;EP129,待正式剧本写入,待复习剧本写入,planned
+VOC-0244,flower pot,正式剧本写作时核对,按所在场景归类,EP082,EP094;EP106;EP130,待正式剧本写入,待复习剧本写入,planned
+VOC-0245,watering can,正式剧本写作时核对,按所在场景归类,EP082,EP094;EP106;EP130,待正式剧本写入,待复习剧本写入,planned
+VOC-0246,potting soil,正式剧本写作时核对,按所在场景归类,EP082,EP094;EP106;EP130,待正式剧本写入,待复习剧本写入,planned
+VOC-0247,toolbox,正式剧本写作时核对,按所在场景归类,EP083,EP095;EP107;EP131,待正式剧本写入,待复习剧本写入,planned
+VOC-0248,screwdriver,正式剧本写作时核对,按所在场景归类,EP083,EP095;EP107;EP131,待正式剧本写入,待复习剧本写入,planned
+VOC-0249,battery,正式剧本写作时核对,按所在场景归类,EP083,EP095;EP107;EP131,待正式剧本写入,待复习剧本写入,planned
+VOC-0250,grocery list,正式剧本写作时核对,按所在场景归类,EP084,EP096;EP108;EP132,待正式剧本写入,待复习剧本写入,planned
+VOC-0251,reusable bag,正式剧本写作时核对,按所在场景归类,EP084,EP096;EP108;EP132,待正式剧本写入,待复习剧本写入,planned
+VOC-0252,shopping cart,正式剧本写作时核对,按所在场景归类,EP084,EP096;EP108;EP132,待正式剧本写入,待复习剧本写入,planned
+VOC-0253,recipe,正式剧本写作时核对,按所在场景归类,EP085,EP097;EP109;EP133,待正式剧本写入,待复习剧本写入,planned
+VOC-0254,oven mitt,正式剧本写作时核对,按所在场景归类,EP085,EP097;EP109;EP133,待正式剧本写入,待复习剧本写入,planned
+VOC-0255,baking sheet,正式剧本写作时核对,按所在场景归类,EP085,EP097;EP109;EP133,待正式剧本写入,待复习剧本写入,planned
+VOC-0256,fitting room,正式剧本写作时核对,按所在场景归类,EP086,EP098;EP110;EP134,待正式剧本写入,待复习剧本写入,planned
+VOC-0257,size chart,正式剧本写作时核对,按所在场景归类,EP086,EP098;EP110;EP134,待正式剧本写入,待复习剧本写入,planned
+VOC-0258,clothing rack,正式剧本写作时核对,按所在场景归类,EP086,EP098;EP110;EP134,待正式剧本写入,待复习剧本写入,planned
+VOC-0259,hem,正式剧本写作时核对,按所在场景归类,EP087,EP099;EP111;EP135,待正式剧本写入,待复习剧本写入,planned
+VOC-0260,sleeve,正式剧本写作时核对,按所在场景归类,EP087,EP099;EP111;EP135,待正式剧本写入,待复习剧本写入,planned
+VOC-0261,fabric,正式剧本写作时核对,按所在场景归类,EP087,EP099;EP111;EP135,待正式剧本写入,待复习剧本写入,planned
+VOC-0262,checkout counter,正式剧本写作时核对,按所在场景归类,EP088,EP100;EP112;EP136,待正式剧本写入,待复习剧本写入,planned
+VOC-0263,debit card,正式剧本写作时核对,按所在场景归类,EP088,EP100;EP112;EP136,待正式剧本写入,待复习剧本写入,planned
+VOC-0264,PIN pad,正式剧本写作时核对,按所在场景归类,EP088,EP100;EP112;EP136,待正式剧本写入,待复习剧本写入,planned
+VOC-0265,coupon,正式剧本写作时核对,按所在场景归类,EP089,EP101;EP113;EP137,待正式剧本写入,待复习剧本写入,planned
+VOC-0266,discount,正式剧本写作时核对,按所在场景归类,EP089,EP101;EP113;EP137,待正式剧本写入,待复习剧本写入,planned
+VOC-0267,sale tag,正式剧本写作时核对,按所在场景归类,EP089,EP101;EP113;EP137,待正式剧本写入,待复习剧本写入,planned
+VOC-0268,pharmacy,正式剧本写作时核对,按所在场景归类,EP090,EP102;EP114;EP138,待正式剧本写入,待复习剧本写入,planned
+VOC-0269,prescription,正式剧本写作时核对,按所在场景归类,EP090,EP102;EP114;EP138,待正式剧本写入,待复习剧本写入,planned
+VOC-0270,dosage,正式剧本写作时核对,按所在场景归类,EP090,EP102;EP114;EP138,待正式剧本写入,待复习剧本写入,planned
+VOC-0271,frozen food aisle,正式剧本写作时核对,按所在场景归类,EP091,EP103;EP115;EP139,待正式剧本写入,待复习剧本写入,planned
+VOC-0272,carton,正式剧本写作时核对,按所在场景归类,EP091,EP103;EP115;EP139,待正式剧本写入,待复习剧本写入,planned
+VOC-0273,jar,正式剧本写作时核对,按所在场景归类,EP091,EP103;EP115;EP139,待正式剧本写入,待复习剧本写入,planned
+VOC-0274,bakery,正式剧本写作时核对,按所在场景归类,EP092,EP104;EP116;EP140,待正式剧本写入,待复习剧本写入,planned
+VOC-0275,loaf,正式剧本写作时核对,按所在场景归类,EP092,EP104;EP116;EP140,待正式剧本写入,待复习剧本写入,planned
+VOC-0276,muffin,正式剧本写作时核对,按所在场景归类,EP092,EP104;EP116;EP140,待正式剧本写入,待复习剧本写入,planned
+VOC-0277,butcher counter,正式剧本写作时核对,按所在场景归类,EP093,EP105;EP117;EP141,待正式剧本写入,待复习剧本写入,planned
+VOC-0278,package,正式剧本写作时核对,按所在场景归类,EP093,EP105;EP117;EP141,待正式剧本写入,待复习剧本写入,planned
+VOC-0279,label,正式剧本写作时核对,按所在场景归类,EP093,EP105;EP117;EP141,待正式剧本写入,待复习剧本写入,planned
+VOC-0280,post office,正式剧本写作时核对,按所在场景归类,EP094,EP106;EP118;EP142,待正式剧本写入,待复习剧本写入,planned
+VOC-0281,envelope,正式剧本写作时核对,按所在场景归类,EP094,EP106;EP118;EP142,待正式剧本写入,待复习剧本写入,planned
+VOC-0282,stamp,正式剧本写作时核对,按所在场景归类,EP094,EP106;EP118;EP142,待正式剧本写入,待复习剧本写入,planned
+VOC-0283,parcel locker,正式剧本写作时核对,按所在场景归类,EP095,EP107;EP119;EP143,待正式剧本写入,待复习剧本写入,planned
+VOC-0284,tracking number,正式剧本写作时核对,按所在场景归类,EP095,EP107;EP119;EP143,待正式剧本写入,待复习剧本写入,planned
+VOC-0285,delivery notice,正式剧本写作时核对,按所在场景归类,EP095,EP107;EP119;EP143,待正式剧本写入,待复习剧本写入,planned
+VOC-0286,phone screen,正式剧本写作时核对,按所在场景归类,EP096,EP108;EP120;EP144,待正式剧本写入,待复习剧本写入,planned
+VOC-0287,notification,正式剧本写作时核对,按所在场景归类,EP096,EP108;EP120;EP144,待正式剧本写入,待复习剧本写入,planned
+VOC-0288,screenshot,正式剧本写作时核对,按所在场景归类,EP096,EP108;EP120;EP144,待正式剧本写入,待复习剧本写入,planned
+VOC-0289,power bank,正式剧本写作时核对,按所在场景归类,EP097,EP109;EP121;EP145,待正式剧本写入,待复习剧本写入,planned
+VOC-0290,headphones,正式剧本写作时核对,按所在场景归类,EP097,EP109;EP121;EP145,待正式剧本写入,待复习剧本写入,planned
+VOC-0291,earbuds,正式剧本写作时核对,按所在场景归类,EP097,EP109;EP121;EP145,待正式剧本写入,待复习剧本写入,planned
+VOC-0292,invitation,正式剧本写作时核对,按所在场景归类,EP098,EP110;EP122;EP146,待正式剧本写入,待复习剧本写入,planned
+VOC-0293,gift bag,正式剧本写作时核对,按所在场景归类,EP098,EP110;EP122;EP146,待正式剧本写入,待复习剧本写入,planned
+VOC-0294,ribbon,正式剧本写作时核对,按所在场景归类,EP098,EP110;EP122;EP146,待正式剧本写入,待复习剧本写入,planned
+VOC-0295,birthday cake,正式剧本写作时核对,按所在场景归类,EP099,EP111;EP123;EP147,待正式剧本写入,待复习剧本写入,planned
+VOC-0296,candle,正式剧本写作时核对,按所在场景归类,EP099,EP111;EP123;EP147,待正式剧本写入,待复习剧本写入,planned
+VOC-0297,frosting,正式剧本写作时核对,按所在场景归类,EP099,EP111;EP123;EP147,待正式剧本写入,待复习剧本写入,planned
+VOC-0298,party hat,正式剧本写作时核对,按所在场景归类,EP100,EP112;EP124;EP148,待正式剧本写入,待复习剧本写入,planned
+VOC-0299,confetti,正式剧本写作时核对,按所在场景归类,EP100,EP112;EP124;EP148,待正式剧本写入,待复习剧本写入,planned
+VOC-0300,balloon,正式剧本写作时核对,按所在场景归类,EP100,EP112;EP124;EP148,待正式剧本写入,待复习剧本写入,planned
+VOC-0301,guest list,正式剧本写作时核对,按所在场景归类,EP101,EP113;EP125;EP149,待正式剧本写入,待复习剧本写入,planned
+VOC-0302,place card,正式剧本写作时核对,按所在场景归类,EP101,EP113;EP125;EP149,待正式剧本写入,待复习剧本写入,planned
+VOC-0303,centerpiece,正式剧本写作时核对,按所在场景归类,EP101,EP113;EP125;EP149,待正式剧本写入,待复习剧本写入,planned
+VOC-0304,playlist,正式剧本写作时核对,按所在场景归类,EP102,EP114;EP126;EP150,待正式剧本写入,待复习剧本写入,planned
+VOC-0305,speaker,正式剧本写作时核对,按所在场景归类,EP102,EP114;EP126;EP150,待正式剧本写入,待复习剧本写入,planned
+VOC-0306,volume knob,正式剧本写作时核对,按所在场景归类,EP102,EP114;EP126;EP150,待正式剧本写入,待复习剧本写入,planned
+VOC-0307,board game,正式剧本写作时核对,按所在场景归类,EP103,EP115;EP127;EP151,待正式剧本写入,待复习剧本写入,planned
+VOC-0308,playing card,正式剧本写作时核对,按所在场景归类,EP103,EP115;EP127;EP151,待正式剧本写入,待复习剧本写入,planned
+VOC-0309,dice,正式剧本写作时核对,按所在场景归类,EP103,EP115;EP127;EP151,待正式剧本写入,待复习剧本写入,planned
+VOC-0310,puzzle piece,正式剧本写作时核对,按所在场景归类,EP104,EP116;EP128;EP152,待正式剧本写入,待复习剧本写入,planned
+VOC-0311,timer,正式剧本写作时核对,按所在场景归类,EP104,EP116;EP128;EP152,待正式剧本写入,待复习剧本写入,planned
+VOC-0312,score sheet,正式剧本写作时核对,按所在场景归类,EP104,EP116;EP128;EP152,待正式剧本写入,待复习剧本写入,planned
+VOC-0313,photo album,正式剧本写作时核对,按所在场景归类,EP105,EP117;EP129;EP153,待正式剧本写入,待复习剧本写入,planned
+VOC-0314,snapshot,正式剧本写作时核对,按所在场景归类,EP105,EP117;EP129;EP153,待正式剧本写入,待复习剧本写入,planned
+VOC-0315,frame,正式剧本写作时核对,按所在场景归类,EP105,EP117;EP129;EP153,待正式剧本写入,待复习剧本写入,planned
+VOC-0316,compliment,正式剧本写作时核对,按所在场景归类,EP106,EP118;EP130;EP154,待正式剧本写入,待复习剧本写入,planned
+VOC-0317,joke,正式剧本写作时核对,按所在场景归类,EP106,EP118;EP130;EP154,待正式剧本写入,待复习剧本写入,planned
+VOC-0318,nickname,正式剧本写作时核对,按所在场景归类,EP106,EP118;EP130;EP154,待正式剧本写入,待复习剧本写入,planned
+VOC-0319,apology,正式剧本写作时核对,按所在场景归类,EP107,EP119;EP131;EP155,待正式剧本写入,待复习剧本写入,planned
+VOC-0320,misunderstanding,正式剧本写作时核对,按所在场景归类,EP107,EP119;EP131;EP155,待正式剧本写入,待复习剧本写入,planned
+VOC-0321,promise,正式剧本写作时核对,按所在场景归类,EP107,EP119;EP131;EP155,待正式剧本写入,待复习剧本写入,planned
+VOC-0322,group chat,正式剧本写作时核对,按所在场景归类,EP108,EP120;EP132;EP156,待正式剧本写入,待复习剧本写入,planned
+VOC-0323,emoji,正式剧本写作时核对,按所在场景归类,EP108,EP120;EP132;EP156,待正式剧本写入,待复习剧本写入,planned
+VOC-0324,voice message,正式剧本写作时核对,按所在场景归类,EP108,EP120;EP132;EP156,待正式剧本写入,待复习剧本写入,planned
+VOC-0325,overnight bag,正式剧本写作时核对,按所在场景归类,EP109,EP121;EP133;EP157,待正式剧本写入,待复习剧本写入,planned
+VOC-0326,guest room,正式剧本写作时核对,按所在场景归类,EP109,EP121;EP133;EP157,待正式剧本写入,待复习剧本写入,planned
+VOC-0327,toothbrush case,正式剧本写作时核对,按所在场景归类,EP109,EP121;EP133;EP157,待正式剧本写入,待复习剧本写入,planned
+VOC-0328,clinic,正式剧本写作时核对,按所在场景归类,EP110,EP122;EP134;EP158,待正式剧本写入,待复习剧本写入,planned
+VOC-0329,waiting room,正式剧本写作时核对,按所在场景归类,EP110,EP122;EP134;EP158,待正式剧本写入,待复习剧本写入,planned
+VOC-0330,appointment card,正式剧本写作时核对,按所在场景归类,EP110,EP122;EP134;EP158,待正式剧本写入,待复习剧本写入,planned
+VOC-0331,blood pressure cuff,正式剧本写作时核对,按所在场景归类,EP111,EP123;EP135;EP159,待正式剧本写入,待复习剧本写入,planned
+VOC-0332,stethoscope,正式剧本写作时核对,按所在场景归类,EP111,EP123;EP135;EP159,待正式剧本写入,待复习剧本写入,planned
+VOC-0333,examination table,正式剧本写作时核对,按所在场景归类,EP111,EP123;EP135;EP159,待正式剧本写入,待复习剧本写入,planned
+VOC-0334,gauze pad,正式剧本写作时核对,按所在场景归类,EP112,EP124;EP136;EP160,待正式剧本写入,待复习剧本写入,planned
+VOC-0335,antiseptic,正式剧本写作时核对,按所在场景归类,EP112,EP124;EP136;EP160,待正式剧本写入,待复习剧本写入,planned
+VOC-0336,first-aid kit,正式剧本写作时核对,按所在场景归类,EP112,EP124;EP136;EP160,待正式剧本写入,待复习剧本写入,planned
+VOC-0337,allergy,正式剧本写作时核对,按所在场景归类,EP113,EP125;EP137;EP161,待正式剧本写入,待复习剧本写入,planned
+VOC-0338,rash,正式剧本写作时核对,按所在场景归类,EP113,EP125;EP137;EP161,待正式剧本写入,待复习剧本写入,planned
+VOC-0339,sneeze,正式剧本写作时核对,按所在场景归类,EP113,EP125;EP137;EP161,待正式剧本写入,待复习剧本写入,planned
+VOC-0340,pharmacist,正式剧本写作时核对,按所在场景归类,EP114,EP126;EP138;EP162,待正式剧本写入,待复习剧本写入,planned
+VOC-0341,dosage label,正式剧本写作时核对,按所在场景归类,EP114,EP126;EP138;EP162,待正式剧本写入,待复习剧本写入,planned
+VOC-0342,medicine dropper,正式剧本写作时核对,按所在场景归类,EP114,EP126;EP138;EP162,待正式剧本写入,待复习剧本写入,planned
+VOC-0343,eye chart,正式剧本写作时核对,按所在场景归类,EP115,EP127;EP139;EP163,待正式剧本写入,待复习剧本写入,planned
+VOC-0344,contact lens case,正式剧本写作时核对,按所在场景归类,EP115,EP127;EP139;EP163,待正式剧本写入,待复习剧本写入,planned
+VOC-0345,glasses case,正式剧本写作时核对,按所在场景归类,EP115,EP127;EP139;EP163,待正式剧本写入,待复习剧本写入,planned
+VOC-0346,inhaler,正式剧本写作时核对,按所在场景归类,EP116,EP128;EP140;EP164,待正式剧本写入,待复习剧本写入,planned
+VOC-0347,spacer,正式剧本写作时核对,按所在场景归类,EP116,EP128;EP140;EP164,待正式剧本写入,待复习剧本写入,planned
+VOC-0348,refill,正式剧本写作时核对,按所在场景归类,EP116,EP128;EP140;EP164,待正式剧本写入,待复习剧本写入,planned
+VOC-0349,emergency contact,正式剧本写作时核对,按所在场景归类,EP117,EP129;EP141;EP165,待正式剧本写入,待复习剧本写入,planned
+VOC-0350,emergency exit,正式剧本写作时核对,按所在场景归类,EP117,EP129;EP141;EP165,待正式剧本写入,待复习剧本写入,planned
+VOC-0351,fire extinguisher,正式剧本写作时核对,按所在场景归类,EP117,EP129;EP141;EP165,待正式剧本写入,待复习剧本写入,planned
+VOC-0352,seat belt,正式剧本写作时核对,按所在场景归类,EP118,EP130;EP142;EP166,待正式剧本写入,待复习剧本写入,planned
+VOC-0353,headrest,正式剧本写作时核对,按所在场景归类,EP118,EP130;EP142;EP166,待正式剧本写入,待复习剧本写入,planned
+VOC-0354,airbag,正式剧本写作时核对,按所在场景归类,EP118,EP130;EP142;EP166,待正式剧本写入,待复习剧本写入,planned
+VOC-0355,sun hat,正式剧本写作时核对,按所在场景归类,EP119,EP131;EP143;EP167,待正式剧本写入,待复习剧本写入,planned
+VOC-0356,shade,正式剧本写作时核对,按所在场景归类,EP119,EP131;EP143;EP167,待正式剧本写入,待复习剧本写入,planned
+VOC-0357,cooling towel,正式剧本写作时核对,按所在场景归类,EP119,EP131;EP143;EP167,待正式剧本写入,待复习剧本写入,planned
+VOC-0358,stress,正式剧本写作时核对,按所在场景归类,EP120,EP132;EP144;EP168,待正式剧本写入,待复习剧本写入,planned
+VOC-0359,worried,正式剧本写作时核对,按所在场景归类,EP120,EP132;EP144;EP168,待正式剧本写入,待复习剧本写入,planned
+VOC-0360,overwhelmed,正式剧本写作时核对,按所在场景归类,EP120,EP132;EP144;EP168,待正式剧本写入,待复习剧本写入,planned
+VOC-0361,recovery,正式剧本写作时核对,按所在场景归类,EP121,EP133;EP145;EP169,待正式剧本写入,待复习剧本写入,planned
+VOC-0362,rest day,正式剧本写作时核对,按所在场景归类,EP121,EP133;EP145;EP169,待正式剧本写入,待复习剧本写入,planned
+VOC-0363,follow-up visit,正式剧本写作时核对,按所在场景归类,EP121,EP133;EP145;EP169,待正式剧本写入,待复习剧本写入,planned
+VOC-0364,suitcase,正式剧本写作时核对,按所在场景归类,EP122,EP134;EP146;EP170,待正式剧本写入,待复习剧本写入,planned
+VOC-0365,luggage tag,正式剧本写作时核对,按所在场景归类,EP122,EP134;EP146;EP170,待正式剧本写入,待复习剧本写入,planned
+VOC-0366,passport,正式剧本写作时核对,按所在场景归类,EP122,EP134;EP146;EP170,待正式剧本写入,待复习剧本写入,planned
+VOC-0367,boarding pass,正式剧本写作时核对,按所在场景归类,EP123,EP135;EP147;EP171,待正式剧本写入,待复习剧本写入,planned
+VOC-0368,check-in counter,正式剧本写作时核对,按所在场景归类,EP123,EP135;EP147;EP171,待正式剧本写入,待复习剧本写入,planned
+VOC-0369,security tray,正式剧本写作时核对,按所在场景归类,EP123,EP135;EP147;EP171,待正式剧本写入,待复习剧本写入,planned
+VOC-0370,departure board,正式剧本写作时核对,按所在场景归类,EP124,EP136;EP148;EP172,待正式剧本写入,待复习剧本写入,planned
+VOC-0371,gate number,正式剧本写作时核对,按所在场景归类,EP124,EP136;EP148;EP172,待正式剧本写入,待复习剧本写入,planned
+VOC-0372,carry-on bag,正式剧本写作时核对,按所在场景归类,EP124,EP136;EP148;EP172,待正式剧本写入,待复习剧本写入,planned
+VOC-0373,trail marker,正式剧本写作时核对,按所在场景归类,EP125,EP137;EP149;EP173,待正式剧本写入,待复习剧本写入,planned
+VOC-0374,hiking boots,正式剧本写作时核对,按所在场景归类,EP125,EP137;EP149;EP173,待正式剧本写入,待复习剧本写入,planned
+VOC-0375,walking stick,正式剧本写作时核对,按所在场景归类,EP125,EP137;EP149;EP173,待正式剧本写入,待复习剧本写入,planned
+VOC-0376,museum exhibit,正式剧本写作时核对,按所在场景归类,EP126,EP138;EP150;EP174,待正式剧本写入,待复习剧本写入,planned
+VOC-0377,audio guide,正式剧本写作时核对,按所在场景归类,EP126,EP138;EP150;EP174,待正式剧本写入,待复习剧本写入,planned
+VOC-0378,ticket kiosk,正式剧本写作时核对,按所在场景归类,EP126,EP138;EP150;EP174,待正式剧本写入,待复习剧本写入,planned
+VOC-0379,aquarium,正式剧本写作时核对,按所在场景归类,EP127,EP139;EP151;EP175,待正式剧本写入,待复习剧本写入,planned
+VOC-0380,tank,正式剧本写作时核对,按所在场景归类,EP127,EP139;EP151;EP175,待正式剧本写入,待复习剧本写入,planned
+VOC-0381,jellyfish,正式剧本写作时核对,按所在场景归类,EP127,EP139;EP151;EP175,待正式剧本写入,待复习剧本写入,planned
+VOC-0382,zoo enclosure,正式剧本写作时核对,按所在场景归类,EP128,EP140;EP152;EP176,待正式剧本写入,待复习剧本写入,planned
+VOC-0383,feeding schedule,正式剧本写作时核对,按所在场景归类,EP128,EP140;EP152;EP176,待正式剧本写入,待复习剧本写入,planned
+VOC-0384,binoculars,正式剧本写作时核对,按所在场景归类,EP128,EP140;EP152;EP176,待正式剧本写入,待复习剧本写入,planned
+VOC-0385,ferry,正式剧本写作时核对,按所在场景归类,EP129,EP141;EP153;EP177,待正式剧本写入,待复习剧本写入,planned
+VOC-0386,dock,正式剧本写作时核对,按所在场景归类,EP129,EP141;EP153;EP177,待正式剧本写入,待复习剧本写入,planned
+VOC-0387,life jacket,正式剧本写作时核对,按所在场景归类,EP129,EP141;EP153;EP177,待正式剧本写入,待复习剧本写入,planned
+VOC-0388,campsite,正式剧本写作时核对,按所在场景归类,EP130,EP142;EP154;EP178,待正式剧本写入,待复习剧本写入,planned
+VOC-0389,camp stove,正式剧本写作时核对,按所在场景归类,EP130,EP142;EP154;EP178,待正式剧本写入,待复习剧本写入,planned
+VOC-0390,marshmallow,正式剧本写作时核对,按所在场景归类,EP130,EP142;EP154;EP178,待正式剧本写入,待复习剧本写入,planned
+VOC-0391,picnic basket,正式剧本写作时核对,按所在场景归类,EP131,EP143;EP155;EP179,待正式剧本写入,待复习剧本写入,planned
+VOC-0392,cooler,正式剧本写作时核对,按所在场景归类,EP131,EP143;EP155;EP179,待正式剧本写入,待复习剧本写入,planned
+VOC-0393,paper plate,正式剧本写作时核对,按所在场景归类,EP131,EP143;EP155;EP179,待正式剧本写入,待复习剧本写入,planned
+VOC-0394,souvenir shop,正式剧本写作时核对,按所在场景归类,EP132,EP144;EP156;EP180,待正式剧本写入,待复习剧本写入,planned
+VOC-0395,postcard,正式剧本写作时核对,按所在场景归类,EP132,EP144;EP156;EP180,待正式剧本写入,待复习剧本写入,planned
+VOC-0396,magnet,正式剧本写作时核对,按所在场景归类,EP132,EP144;EP156;EP180,待正式剧本写入,待复习剧本写入,planned
+VOC-0397,hotel reservation,正式剧本写作时核对,按所在场景归类,EP133,EP145;EP157;EP181,待正式剧本写入,待复习剧本写入,planned
+VOC-0398,key card,正式剧本写作时核对,按所在场景归类,EP133,EP145;EP157;EP181,待正式剧本写入,待复习剧本写入,planned
+VOC-0399,luggage cart,正式剧本写作时核对,按所在场景归类,EP133,EP145;EP157;EP181,待正式剧本写入,待复习剧本写入,planned
+VOC-0400,password manager,正式剧本写作时核对,按所在场景归类,EP134,EP146;EP158;EP182,待正式剧本写入,待复习剧本写入,planned
+VOC-0401,privacy setting,正式剧本写作时核对,按所在场景归类,EP134,EP146;EP158;EP182,待正式剧本写入,待复习剧本写入,planned
+VOC-0402,profile,正式剧本写作时核对,按所在场景归类,EP134,EP146;EP158;EP182,待正式剧本写入,待复习剧本写入,planned
+VOC-0403,browser tab,正式剧本写作时核对,按所在场景归类,EP135,EP147;EP159;EP183,待正式剧本写入,待复习剧本写入,planned
+VOC-0404,search bar,正式剧本写作时核对,按所在场景归类,EP135,EP147;EP159;EP183,待正式剧本写入,待复习剧本写入,planned
+VOC-0405,download button,正式剧本写作时核对,按所在场景归类,EP135,EP147;EP159;EP183,待正式剧本写入,待复习剧本写入,planned
+VOC-0406,attachment,正式剧本写作时核对,按所在场景归类,EP136,EP148;EP160;EP184,待正式剧本写入,待复习剧本写入,planned
+VOC-0407,inbox,正式剧本写作时核对,按所在场景归类,EP136,EP148;EP160;EP184,待正式剧本写入,待复习剧本写入,planned
+VOC-0408,subject line,正式剧本写作时核对,按所在场景归类,EP136,EP148;EP160;EP184,待正式剧本写入,待复习剧本写入,planned
+VOC-0409,video call,正式剧本写作时核对,按所在场景归类,EP137,EP149;EP161;EP185,待正式剧本写入,待复习剧本写入,planned
+VOC-0410,mute button,正式剧本写作时核对,按所在场景归类,EP137,EP149;EP161;EP185,待正式剧本写入,待复习剧本写入,planned
+VOC-0411,camera,正式剧本写作时核对,按所在场景归类,EP137,EP149;EP161;EP185,待正式剧本写入,待复习剧本写入,planned
+VOC-0412,shared document,正式剧本写作时核对,按所在场景归类,EP138,EP150;EP162;EP186,待正式剧本写入,待复习剧本写入,planned
+VOC-0413,edit history,正式剧本写作时核对,按所在场景归类,EP138,EP150;EP162;EP186,待正式剧本写入,待复习剧本写入,planned
+VOC-0414,comment box,正式剧本写作时核对,按所在场景归类,EP138,EP150;EP162;EP186,待正式剧本写入,待复习剧本写入,planned
+VOC-0415,charging port,正式剧本写作时核对,按所在场景归类,EP139,EP151;EP163;EP187,待正式剧本写入,待复习剧本写入,planned
+VOC-0416,power strip,正式剧本写作时核对,按所在场景归类,EP139,EP151;EP163;EP187,待正式剧本写入,待复习剧本写入,planned
+VOC-0417,adapter,正式剧本写作时核对,按所在场景归类,EP139,EP151;EP163;EP187,待正式剧本写入,待复习剧本写入,planned
+VOC-0418,game controller,正式剧本写作时核对,按所在场景归类,EP140,EP152;EP164;EP188,待正式剧本写入,待复习剧本写入,planned
+VOC-0419,console,正式剧本写作时核对,按所在场景归类,EP140,EP152;EP164;EP188,待正式剧本写入,待复习剧本写入,planned
+VOC-0420,headset,正式剧本写作时核对,按所在场景归类,EP140,EP152;EP164;EP188,待正式剧本写入,待复习剧本写入,planned
+VOC-0421,settings menu,正式剧本写作时核对,按所在场景归类,EP141,EP153;EP165;EP189,待正式剧本写入,待复习剧本写入,planned
+VOC-0422,volume slider,正式剧本写作时核对,按所在场景归类,EP141,EP153;EP165;EP189,待正式剧本写入,待复习剧本写入,planned
+VOC-0423,software update,正式剧本写作时核对,按所在场景归类,EP141,EP153;EP165;EP189,待正式剧本写入,待复习剧本写入,planned
+VOC-0424,location sharing,正式剧本写作时核对,按所在场景归类,EP142,EP154;EP166;EP190,待正式剧本写入,待复习剧本写入,planned
+VOC-0425,emergency button,正式剧本写作时核对,按所在场景归类,EP142,EP154;EP166;EP190,待正式剧本写入,待复习剧本写入,planned
+VOC-0426,contact list,正式剧本写作时核对,按所在场景归类,EP142,EP154;EP166;EP190,待正式剧本写入,待复习剧本写入,planned
+VOC-0427,scam message,正式剧本写作时核对,按所在场景归类,EP143,EP155;EP167;EP191,待正式剧本写入,待复习剧本写入,planned
+VOC-0428,suspicious link,正式剧本写作时核对,按所在场景归类,EP143,EP155;EP167;EP191,待正式剧本写入,待复习剧本写入,planned
+VOC-0429,verification code,正式剧本写作时核对,按所在场景归类,EP143,EP155;EP167;EP191,待正式剧本写入,待复习剧本写入,planned
+VOC-0430,calendar invite,正式剧本写作时核对,按所在场景归类,EP144,EP156;EP168;EP192,待正式剧本写入,待复习剧本写入,planned
+VOC-0431,reminder,正式剧本写作时核对,按所在场景归类,EP144,EP156;EP168;EP192,待正式剧本写入,待复习剧本写入,planned
+VOC-0432,do not disturb,正式剧本写作时核对,按所在场景归类,EP144,EP156;EP168;EP192,待正式剧本写入,待复习剧本写入,planned
+VOC-0433,sleep timer,正式剧本写作时核对,按所在场景归类,EP145,EP157;EP169;EP193,待正式剧本写入,待复习剧本写入,planned
+VOC-0434,alarm setting,正式剧本写作时核对,按所在场景归类,EP145,EP157;EP169;EP193,待正式剧本写入,待复习剧本写入,planned
+VOC-0435,dream journal,正式剧本写作时核对,按所在场景归类,EP145,EP157;EP169;EP193,待正式剧本写入,待复习剧本写入,planned
+VOC-0436,serving platter,正式剧本写作时核对,按所在场景归类,EP146,EP158;EP170;EP194,待正式剧本写入,待复习剧本写入,planned
+VOC-0437,picture frame,正式剧本写作时核对,按所在场景归类,EP146,EP158;EP170;EP194,待正式剧本写入,待复习剧本写入,planned
+VOC-0438,drawing,正式剧本写作时核对,按所在场景归类,EP146,EP158;EP170;EP194,待正式剧本写入,待复习剧本写入,planned
+VOC-0439,agenda,正式剧本写作时核对,按所在场景归类,EP147,EP159;EP171;EP195,待正式剧本写入,待复习剧本写入,planned
+VOC-0440,motion,正式剧本写作时核对,按所在场景归类,EP147,EP159;EP171;EP195,待正式剧本写入,待复习剧本写入,planned
+VOC-0441,vote,正式剧本写作时核对,按所在场景归类,EP147,EP159;EP171;EP195,待正式剧本写入,待复习剧本写入,planned
+VOC-0442,judging panel,正式剧本写作时核对,按所在场景归类,EP148,EP160;EP172;EP196,待正式剧本写入,待复习剧本写入,planned
+VOC-0443,prototype,正式剧本写作时核对,按所在场景归类,EP148,EP160;EP172;EP196,待正式剧本写入,待复习剧本写入,planned
+VOC-0444,caption,正式剧本写作时核对,按所在场景归类,EP148,EP160;EP172;EP196,待正式剧本写入,待复习剧本写入,planned
+VOC-0445,point of view,正式剧本写作时核对,按所在场景归类,EP149,EP161;EP173;EP197,待正式剧本写入,待复习剧本写入,planned
+VOC-0446,boundary,正式剧本写作时核对,按所在场景归类,EP149,EP161;EP173;EP197,待正式剧本写入,待复习剧本写入,planned
+VOC-0447,compromise,正式剧本写作时核对,按所在场景归类,EP149,EP161;EP173;EP197,待正式剧本写入,待复习剧本写入,planned
+VOC-0448,stuffed bunny,正式剧本写作时核对,按所在场景归类,EP150,EP162;EP174;EP198,待正式剧本写入,待复习剧本写入,planned
+VOC-0449,stuffed duck,正式剧本写作时核对,按所在场景归类,EP150,EP162;EP174;EP198,待正式剧本写入,待复习剧本写入,planned
+VOC-0450,stuffed starfish,正式剧本写作时核对,按所在场景归类,EP150,EP162;EP174;EP198,待正式剧本写入,待复习剧本写入,planned
+VOC-0451,bookshelf,正式剧本写作时核对,按所在场景归类,EP151,EP163;EP175;EP199,待正式剧本写入,待复习剧本写入,planned
+VOC-0452,book,正式剧本写作时核对,按所在场景归类,EP151,EP163;EP175;EP199,待正式剧本写入,待复习剧本写入,planned
+VOC-0453,rug,正式剧本写作时核对,按所在场景归类,EP151,EP163;EP175;EP199,待正式剧本写入,待复习剧本写入,planned
+VOC-0454,return label,正式剧本写作时核对,按所在场景归类,EP152,EP164;EP176;EP200,待正式剧本写入,待复习剧本写入,planned
+VOC-0455,refund,正式剧本写作时核对,按所在场景归类,EP152,EP164;EP176;EP200,待正式剧本写入,待复习剧本写入,planned
+VOC-0456,exchange,正式剧本写作时核对,按所在场景归类,EP152,EP164;EP176;EP200,待正式剧本写入,待复习剧本写入,planned
+VOC-0457,bank counter,正式剧本写作时核对,按所在场景归类,EP153,EP165;EP177;EP201,待正式剧本写入,待复习剧本写入,planned
+VOC-0458,deposit slip,正式剧本写作时核对,按所在场景归类,EP153,EP165;EP177;EP201,待正式剧本写入,待复习剧本写入,planned
+VOC-0459,queue number,正式剧本写作时核对,按所在场景归类,EP153,EP165;EP177;EP201,待正式剧本写入,待复习剧本写入,planned
+VOC-0460,missed connection,正式剧本写作时核对,按所在场景归类,EP154,EP166;EP178;EP202,待正式剧本写入,待复习剧本写入,planned
+VOC-0461,departure time,正式剧本写作时核对,按所在场景归类,EP154,EP166;EP178;EP202,待正式剧本写入,待复习剧本写入,planned
+VOC-0462,information desk,正式剧本写作时核对,按所在场景归类,EP154,EP166;EP178;EP202,待正式剧本写入,待复习剧本写入,planned
+VOC-0463,throbbing,正式剧本写作时核对,按所在场景归类,EP155,EP167;EP179;EP203,待正式剧本写入,待复习剧本写入,planned
+VOC-0464,stiffness,正式剧本写作时核对,按所在场景归类,EP155,EP167;EP179;EP203,待正式剧本写入,待复习剧本写入,planned
+VOC-0465,swelling,正式剧本写作时核对,按所在场景归类,EP155,EP167;EP179;EP203,待正式剧本写入,待复习剧本写入,planned
+VOC-0466,referee,正式剧本写作时核对,按所在场景归类,EP156,EP168;EP180;EP204,待正式剧本写入,待复习剧本写入,planned
+VOC-0467,penalty,正式剧本写作时核对,按所在场景归类,EP156,EP168;EP180;EP204,待正式剧本写入,待复习剧本写入,planned
+VOC-0468,substitute,正式剧本写作时核对,按所在场景归类,EP156,EP168;EP180;EP204,待正式剧本写入,待复习剧本写入,planned
+VOC-0469,craft paper,正式剧本写作时核对,按所在场景归类,EP157,EP169;EP181;EP205,待正式剧本写入,待复习剧本写入,planned
+VOC-0470,glitter,正式剧本写作时核对,按所在场景归类,EP157,EP169;EP181;EP205,待正式剧本写入,待复习剧本写入,planned
+VOC-0471,tape dispenser,正式剧本写作时核对,按所在场景归类,EP157,EP169;EP181;EP205,待正式剧本写入,待复习剧本写入,planned
+VOC-0472,thunderstorm,正式剧本写作时核对,按所在场景归类,EP158,EP170;EP182;EP206,待正式剧本写入,待复习剧本写入,planned
+VOC-0473,weather alert,正式剧本写作时核对,按所在场景归类,EP158,EP170;EP182;EP206,待正式剧本写入,待复习剧本写入,planned
+VOC-0474,shelter,正式剧本写作时核对,按所在场景归类,EP158,EP170;EP182;EP206,待正式剧本写入,待复习剧本写入,planned
+VOC-0475,power outage,正式剧本写作时核对,按所在场景归类,EP159,EP171;EP183;EP207,待正式剧本写入,待复习剧本写入,planned
+VOC-0476,circuit breaker,正式剧本写作时核对,按所在场景归类,EP159,EP171;EP183;EP207,待正式剧本写入,待复习剧本写入,planned
+VOC-0477,backup battery,正式剧本写作时核对,按所在场景归类,EP159,EP171;EP183;EP207,待正式剧本写入,待复习剧本写入,planned
+VOC-0478,availability,正式剧本写作时核对,按所在场景归类,EP160,EP172;EP184;EP208,待正式剧本写入,待复习剧本写入,planned
+VOC-0479,reservation,正式剧本写作时核对,按所在场景归类,EP160,EP172;EP184;EP208,待正式剧本写入,待复习剧本写入,planned
+VOC-0480,confirmation,正式剧本写作时核对,按所在场景归类,EP160,EP172;EP184;EP208,待正式剧本写入,待复习剧本写入,planned
+VOC-0481,outline,正式剧本写作时核对,按所在场景归类,EP161,EP173;EP185;EP209,待正式剧本写入,待复习剧本写入,planned
+VOC-0482,opening statement,正式剧本写作时核对,按所在场景归类,EP161,EP173;EP185;EP209,待正式剧本写入,待复习剧本写入,planned
+VOC-0483,conclusion,正式剧本写作时核对,按所在场景归类,EP161,EP173;EP185;EP209,待正式剧本写入,待复习剧本写入,planned
+VOC-0484,probably,正式剧本写作时核对,按所在场景归类,EP162,EP174;EP186;EP210,待正式剧本写入,待复习剧本写入,planned
+VOC-0485,perhaps,正式剧本写作时核对,按所在场景归类,EP162,EP174;EP186;EP210,待正式剧本写入,待复习剧本写入,planned
+VOC-0486,unlikely,正式剧本写作时核对,按所在场景归类,EP162,EP174;EP186;EP210,待正式剧本写入,待复习剧本写入,planned
+VOC-0487,opposite,正式剧本写作时核对,按所在场景归类,EP163,EP175;EP187;EP211,待正式剧本写入,待复习剧本写入,planned
+VOC-0488,between,正式剧本写作时核对,按所在场景归类,EP163,EP175;EP187;EP211,待正式剧本写入,待复习剧本写入,planned
+VOC-0489,diagonal,正式剧本写作时核对,按所在场景归类,EP163,EP175;EP187;EP211,待正式剧本写入,待复习剧本写入,planned
+VOC-0490,cloud storage,正式剧本写作时核对,按所在场景归类,EP164,EP176;EP188;EP212,待正式剧本写入,待复习剧本写入,planned
+VOC-0491,sync,正式剧本写作时核对,按所在场景归类,EP164,EP176;EP188;EP212,待正式剧本写入,待复习剧本写入,planned
+VOC-0492,version history,正式剧本写作时核对,按所在场景归类,EP164,EP176;EP188;EP212,待正式剧本写入,待复习剧本写入,planned
+VOC-0493,source,正式剧本写作时核对,按所在场景归类,EP165,EP177;EP189;EP213,待正式剧本写入,待复习剧本写入,planned
+VOC-0494,evidence,正式剧本写作时核对,按所在场景归类,EP165,EP177;EP189;EP213,待正式剧本写入,待复习剧本写入,planned
+VOC-0495,reliable,正式剧本写作时核对,按所在场景归类,EP165,EP177;EP189;EP213,待正式剧本写入,待复习剧本写入,planned
+VOC-0496,appreciate,正式剧本写作时核对,按所在场景归类,EP166,EP178;EP190;EP214,待正式剧本写入,待复习剧本写入,planned
+VOC-0497,thoughtful,正式剧本写作时核对,按所在场景归类,EP166,EP178;EP190;EP214,待正式剧本写入,待复习剧本写入,planned
+VOC-0498,generous,正式剧本写作时核对,按所在场景归类,EP166,EP178;EP190;EP214,待正式剧本写入,待复习剧本写入,planned
+VOC-0499,respectfully,正式剧本写作时核对,按所在场景归类,EP167,EP179;EP191;EP215,待正式剧本写入,待复习剧本写入,planned
+VOC-0500,alternative,正式剧本写作时核对,按所在场景归类,EP167,EP179;EP191;EP215,待正式剧本写入,待复习剧本写入,planned
+VOC-0501,consider,正式剧本写作时核对,按所在场景归类,EP167,EP179;EP191;EP215,待正式剧本写入,待复习剧本写入,planned
+VOC-0502,leak,正式剧本写作时核对,按所在场景归类,EP168,EP180;EP192;EP216,待正式剧本写入,待复习剧本写入,planned
+VOC-0503,reservation number,正式剧本写作时核对,按所在场景归类,EP168,EP180;EP192;EP216,待正式剧本写入,待复习剧本写入,planned
+VOC-0504,maintenance,正式剧本写作时核对,按所在场景归类,EP168,EP180;EP192;EP216,待正式剧本写入,待复习剧本写入,planned
+VOC-0505,lesson learned,正式剧本写作时核对,按所在场景归类,EP169,EP181;EP193;EP217,待正式剧本写入,待复习剧本写入,planned
+VOC-0506,next step,正式剧本写作时核对,按所在场景归类,EP169,EP181;EP193;EP217,待正式剧本写入,待复习剧本写入,planned
+VOC-0507,plan B,正式剧本写作时核对,按所在场景归类,EP169,EP181;EP193;EP217,待正式剧本写入,待复习剧本写入,planned

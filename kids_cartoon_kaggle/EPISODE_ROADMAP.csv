@@ -1,0 +1,170 @@
+﻿episode_id,day_arc,day_theme,time_slot,time_of_day,title,plot,new_target_1,new_target_2,new_target_3,review_episodes,script_status,video_status
+EP001,Day 1,普通上学日：第一次完整体验灰灰的校园生活,1,早晨·起床,闹钟响了，再睡一分钟,早晨卧室；闹钟响起，灰灰舍不得被子和枕头，最后坐起来。,alarm clock,blanket,pillow,EP014;EP026;EP050,not_scripted,not_generated
+EP002,Day 1,普通上学日：第一次完整体验灰灰的校园生活,2,早晨·床边,离开床铺，找到拖鞋,灰灰从床上坐起后准备下床，却发现拖鞋不在脚边；他查看床边和床头柜附近，最后找到拖鞋并穿好。故事从EP001灰灰坐起的状态连续开始。,bed,bedside table,slippers,EP015;EP027;EP051,not_scripted,not_generated
+EP003,Day 1,普通上学日：第一次完整体验灰灰的校园生活,3,早晨·洗漱,刷牙时水龙头一直滴水,洗手间；灰灰刷牙时发现水龙头滴水，向妈妈询问怎么处理。,toothbrush,toothpaste,faucet,EP016;EP028;EP052,not_scripted,not_generated
+EP004,Day 1,普通上学日：第一次完整体验灰灰的校园生活,4,早晨·穿衣,校服到底挂在哪里,卧室衣柜；灰灰找校服，发现衣架和袜子放错位置。,school uniform,hanger,socks,EP017;EP029;EP053,not_scripted,not_generated
+EP005,Day 1,普通上学日：第一次完整体验灰灰的校园生活,5,早晨·早餐,早餐差点洒出来,厨房餐桌；灰灰自己倒早餐，差点把牛奶洒到碗外。,bowl,cereal,milk,EP018;EP030;EP054,not_scripted,not_generated
+EP006,Day 1,普通上学日：第一次完整体验灰灰的校园生活,6,早晨·书包准备,书包里少了一样东西,书桌前；灰灰按课程安排检查书包和文具。,backpack,notebook,pencil case,EP019;EP031;EP055,not_scripted,not_generated
+EP007,Day 1,普通上学日：第一次完整体验灰灰的校园生活,7,上午·通勤,公交车快到了,公交站；灰灰确认线路和交通灯，赶上正确的车。,bus stop,bus route,traffic light,EP020;EP032;EP056,not_scripted,not_generated
+EP008,Day 1,普通上学日：第一次完整体验灰灰的校园生活,8,上午·到校,新同学找不到教室,学校入口；灰灰带新同学穿过走廊找到储物柜。,school entrance,hallway,locker,EP021;EP033;EP057,not_scripted,not_generated
+EP009,Day 1,普通上学日：第一次完整体验灰灰的校园生活,9,上午·课堂,老师发下课堂练习,教室；灰灰拿到练习单，发现橡皮不在笔袋里。,worksheet,pencil,eraser,EP022;EP034;EP058,not_scripted,not_generated
+EP010,Day 1,普通上学日：第一次完整体验灰灰的校园生活,10,上午·课间,课间游戏缺一名队员,操场；灰灰邀请朋友加入跳绳和传球游戏。,playground,jump rope,ball,EP023;EP035;EP059,not_scripted,not_generated
+EP011,Day 1,普通上学日：第一次完整体验灰灰的校园生活,11,中午·午餐,食堂午餐怎么选,学校食堂；灰灰看菜单、拿餐盘并和朋友选三明治。,lunch tray,menu,sandwich,EP024;EP036;EP060,not_scripted,not_generated
+EP012,Day 1,普通上学日：第一次完整体验灰灰的校园生活,12,下午·作业,作业必须按时交,放学后书桌；灰灰整理作业文件夹，用计算器检查答案并确认截止时间。,homework folder,calculator,deadline,EP025;EP037;EP061,not_scripted,not_generated
+EP013,Day 1,普通上学日：第一次完整体验灰灰的校园生活,13,晚上·睡前,睡前准备明天上学,晚上卧室；灰灰换睡衣、给设备充电、打开床头灯后准备睡觉。,pajamas,charger,bedside lamp,EP025;EP037;EP061,not_scripted,not_generated
+EP014,Day 2,雨天上学日：天气变化带来新的小麻烦,1,早晨·起床,雨天起床，拉开窗帘看天气,早晨雨声把灰灰吵醒；他拉开窗帘看见窗外正在下雨，妈妈提醒他找出雨衣。窗户和窗帘在画面中清楚可见，角色在对白中说出名称。,curtains,window,raincoat,EP026;EP038;EP062,not_scripted,not_generated
+EP015,Day 2,雨天上学日：天气变化带来新的小麻烦,2,早晨·洗漱,浴室地上湿漉漉的,洗手间；灰灰发现地面湿滑，使用洗手液并整理毛巾。,soap dispenser,towel rack,bath mat,EP027;EP039;EP063,not_scripted,not_generated
+EP016,Day 2,雨天上学日：天气变化带来新的小麻烦,3,早晨·早餐/出门准备,出门前检查雨具和外套,灰灰发现外面还在下雨，检查雨伞、雨靴和雨衣拉链；他穿好雨靴、拿起雨伞，确认拉链已经拉好。,umbrella,rain boots,zipper,EP028;EP040;EP064,not_scripted,not_generated
+EP017,Day 2,雨天上学日：天气变化带来新的小麻烦,4,上午·通勤,自己准备一份简单早餐,厨房；灰灰用烤面包机准备吐司，搭配果酱。,toaster,toast,jam,EP029;EP041;EP065,not_scripted,not_generated
+EP018,Day 2,雨天上学日：天气变化带来新的小麻烦,5,上午·到校/到达,雨天过马路要小心,街道；灰灰在人行横道前等待行人信号，注意路沿。,curb,crosswalk,pedestrian signal,EP030;EP042;EP066,not_scripted,not_generated
+EP019,Day 2,雨天上学日：天气变化带来新的小麻烦,6,上午·课堂/主要活动,公交卡余额不足,公交车上；灰灰查看交通卡余额，询问票价和换乘方式。,transit card,fare,transfer,EP031;EP043;EP067,not_scripted,not_generated
+EP020,Day 2,雨天上学日：天气变化带来新的小麻烦,7,上午/中午·社交/课间,老师临时换了教室,学校；灰灰根据白板上的通知和点名表找到新教室。,whiteboard,marker,attendance sheet,EP032;EP044;EP068,not_scripted,not_generated
+EP021,Day 2,雨天上学日：天气变化带来新的小麻烦,8,中午·午餐,数学课需要准确测量,数学教室；小组使用量角器、圆规和直尺完成测量。,ruler,protractor,compass,EP033;EP045;EP069,not_scripted,not_generated
+EP022,Day 2,雨天上学日：天气变化带来新的小麻烦,9,下午·课程/活动,操场接力赛开始了,体育场；灰灰和队友看记分牌，听哨声开始比赛。,teammate,scoreboard,whistle,EP034;EP046;EP070,not_scripted,not_generated
+EP023,Day 2,雨天上学日：天气变化带来新的小麻烦,10,放学后·返程/办事,午餐忘记带餐巾,食堂；灰灰向朋友借餐巾，拿出水瓶和水果杯。,napkin,water bottle,fruit cup,EP035;EP047;EP071,not_scripted,not_generated
+EP024,Day 2,雨天上学日：天气变化带来新的小麻烦,11,傍晚·家庭/作业,作业改完再交,放学后；灰灰检查作业草稿，用修正带改正错误。,assignment,draft,correction tape,EP036;EP048;EP072,not_scripted,not_generated
+EP025,Day 2,雨天上学日：天气变化带来新的小麻烦,12,晚上·睡前,雨天睡前想安静一会儿,晚上卧室；灰灰戴上眼罩和耳塞，打开小夜灯。,sleep mask,earplugs,nightlight,EP037;EP049;EP073,not_scripted,not_generated
+EP026,Day 3,科学项目日：观察、实验和合作,1,早晨·起床,洗澡时排水变慢了,浴室；灰灰发现淋浴排水不畅，穿上浴袍去叫妈妈。,showerhead,drain,bathrobe,EP038;EP050;EP074,not_scripted,not_generated
+EP027,Day 3,科学项目日：观察、实验和合作,2,早晨·洗漱,洗头后怎么整理头发,浴室；灰灰使用洗发水、护发素和吹风机。,shampoo,conditioner,hair dryer,EP039;EP051;EP075,not_scripted,not_generated
+EP028,Day 3,科学项目日：观察、实验和合作,3,早晨·早餐/出门准备,今天可以穿便服,卧室；灰灰选择连帽衫、牛仔裤和腰带。,hoodie,jeans,belt,EP040;EP052;EP076,not_scripted,not_generated
+EP029,Day 3,科学项目日：观察、实验和合作,4,上午·通勤,厨房里煎鸡蛋,厨房；灰灰在妈妈指导下使用平底锅、锅铲和炉灶。,frying pan,spatula,stove,EP041;EP053;EP077,not_scripted,not_generated
+EP030,Day 3,科学项目日：观察、实验和合作,5,上午·到校/到达,出门前钥匙不见了,家门口；灰灰找到钥匙扣，听见门铃并查看门垫附近。,keychain,doorbell,doormat,EP042;EP054;EP078,not_scripted,not_generated
+EP031,Day 3,科学项目日：观察、实验和合作,6,上午·课堂/主要活动,坐火车去参加科学活动,火车站；灰灰查看站台时刻表并使用售票机。,platform,timetable,ticket machine,EP043;EP055;EP079,not_scripted,not_generated
+EP032,Day 3,科学项目日：观察、实验和合作,7,上午/中午·社交/课间,科学课观察微小样本,实验室；老师示范实验服、显微镜和载玻片。,lab coat,microscope,slide,EP044;EP056;EP080,not_scripted,not_generated
+EP033,Day 3,科学项目日：观察、实验和合作,8,中午·午餐,实验器材要正确使用,实验室；灰灰辨认烧杯、试管和护目镜。,beaker,test tube,safety goggles,EP045;EP057;EP081,not_scripted,not_generated
+EP034,Day 3,科学项目日：观察、实验和合作,9,下午·课程/活动,小组一起制作科学海报,学校项目区；同学分工使用海报板、胶棒和剪刀。,poster board,glue stick,scissors,EP046;EP058;EP082,not_scripted,not_generated
+EP035,Day 3,科学项目日：观察、实验和合作,10,放学后·返程/办事,午餐后分享小零食,食堂；朋友分享苹果酱、燕麦棒和奶酪条。,apple sauce,granola bar,cheese stick,EP047;EP059;EP083,not_scripted,not_generated
+EP036,Day 3,科学项目日：观察、实验和合作,11,傍晚·家庭/作业,去图书馆查科学资料,图书馆；灰灰找参考书并使用索引卡记录资料。,library shelf,reference book,index card,EP048;EP060;EP084,not_scripted,not_generated
+EP037,Day 3,科学项目日：观察、实验和合作,12,晚上·睡前,睡前记录实验想法,卧室；灰灰把想法写进日记，夹好书签并打开阅读灯。,journal,bookmark,reading lamp,EP049;EP061;EP085,not_scripted,not_generated
+EP038,Day 4,阅读与艺术日：表达喜好和描述作品,1,早晨·起床,刷牙后还要做口腔护理,浴室；灰灰学习牙线、漱口水和舌苔清洁器的用途。,dental floss,mouthwash,tongue scraper,EP050;EP062;EP086,not_scripted,not_generated
+EP039,Day 4,阅读与艺术日：表达喜好和描述作品,2,早晨·洗漱,整理头发的小工具,镜子前；灰灰用梳子、发圈和发夹整理头发。,comb,hair tie,hair clip,EP051;EP063;EP087,not_scripted,not_generated
+EP040,Day 4,阅读与艺术日：表达喜好和描述作品,3,早晨·早餐/出门准备,天气变冷，出门添衣服,衣柜前；灰灰选择防风夹克、围巾和手套。,windbreaker,scarf,gloves,EP052;EP064;EP088,not_scripted,not_generated
+EP041,Day 4,阅读与艺术日：表达喜好和描述作品,4,上午·通勤,早餐做松饼,厨房；灰灰和家人做松饼，淋糖浆并加蓝莓。,pancake,syrup,blueberry,EP053;EP065;EP089,not_scripted,not_generated
+EP042,Day 4,阅读与艺术日：表达喜好和描述作品,5,上午·到校/到达,骑自行车去学校,学校外；灰灰把车停在自行车架，戴好头盔和反光背心。,bike rack,helmet,reflective vest,EP054;EP066;EP090,not_scripted,not_generated
+EP043,Day 4,阅读与艺术日：表达喜好和描述作品,6,上午·课堂/主要活动,图书馆找书要看编号,图书馆；灰灰根据书脊、索书号和阅读清单找书。,book spine,call number,reading list,EP055;EP067;EP091,not_scripted,not_generated
+EP044,Day 4,阅读与艺术日：表达喜好和描述作品,7,上午/中午·社交/课间,做课堂笔记更清楚,教室；灰灰使用荧光笔、便利贴和活页夹整理笔记。,highlighter,sticky note,binder,EP056;EP068;EP092,not_scripted,not_generated
+EP045,Day 4,阅读与艺术日：表达喜好和描述作品,8,中午·午餐,美术课画水彩画,美术教室；灰灰拿出素描本、水彩颜料和画笔。,sketchbook,watercolor,paintbrush,EP057;EP069;EP093,not_scripted,not_generated
+EP046,Day 4,阅读与艺术日：表达喜好和描述作品,9,下午·课程/活动,把画作展示给同学,美术展示区；灰灰摆好调色盘、画架和画布。,palette,easel,canvas,EP058;EP070;EP094,not_scripted,not_generated
+EP047,Day 4,阅读与艺术日：表达喜好和描述作品,10,放学后·返程/办事,放学后顺路买东西,商店；灰灰拿购物篮，查看价格标签和商品条码。,shopping basket,price tag,barcode,EP059;EP071;EP095,not_scripted,not_generated
+EP048,Day 4,阅读与艺术日：表达喜好和描述作品,11,傍晚·家庭/作业,帮忙洗衣服,家中洗衣区；灰灰把衣物放进洗衣机，加入洗涤剂和洗衣篮。,washing machine,detergent,laundry basket,EP060;EP072;EP096,not_scripted,not_generated
+EP049,Day 4,阅读与艺术日：表达喜好和描述作品,12,晚上·睡前,房间空气太干燥了,晚上卧室；家人查看加湿器、风扇和温控器。,humidifier,fan,thermostat,EP061;EP073;EP097,not_scripted,not_generated
+EP050,Day 5,测验与学习日：提问、解释和自我检查,1,早晨·起床,早晨身体有点不舒服,卧室；灰灰测量体温，拿纸巾并询问止咳糖。,thermometer,tissue box,cough drop,EP062;EP074;EP098,not_scripted,not_generated
+EP051,Day 5,测验与学习日：提问、解释和自我检查,2,早晨·洗漱,牙齿矫正后的清洁,浴室；灰灰询问牙套、保持器和运动护齿套怎么清洁。,mouthguard,retainer,braces,EP063;EP075;EP099,not_scripted,not_generated
+EP052,Day 5,测验与学习日：提问、解释和自我检查,3,早晨·早餐/出门准备,整理校服的小细节,衣柜前；灰灰检查纽扣、衣领和袖口。,button,collar,cuff,EP064;EP076;EP100,not_scripted,not_generated
+EP053,Day 5,测验与学习日：提问、解释和自我检查,4,上午·通勤,早餐吃燕麦,厨房；灰灰在燕麦里加入蜂蜜和香蕉。,oatmeal,honey,banana,EP065;EP077;EP101,not_scripted,not_generated
+EP054,Day 5,测验与学习日：提问、解释和自我检查,5,上午·到校/到达,坐地铁去学校,地铁站；灰灰看地铁线路图，通过闸机进站。,subway map,station,turnstile,EP066;EP078;EP102,not_scripted,not_generated
+EP055,Day 5,测验与学习日：提问、解释和自我检查,6,上午·课堂/主要活动,学校早会通知,学校；灰灰查看铃声课表、广播通知和班主任教室。,bell schedule,announcement,homeroom,EP067;EP079;EP103,not_scripted,not_generated
+EP056,Day 5,测验与学习日：提问、解释和自我检查,7,上午/中午·社交/课间,代数题看起来很难,数学课；灰灰讨论方程、分数和小数。,equation,fraction,decimal,EP068;EP080;EP104,not_scripted,not_generated
+EP057,Day 5,测验与学习日：提问、解释和自我检查,8,中午·午餐,查词典理解新词,英语课；灰灰查词典中的词条和词汇表。,dictionary,glossary,entry,EP069;EP081;EP105,not_scripted,not_generated
+EP058,Day 5,测验与学习日：提问、解释和自我检查,9,下午·课程/活动,科学课记录实验结果,实验室；灰灰在实验笔记本里填写数据表并画图。,lab notebook,data table,graph,EP070;EP082;EP106,not_scripted,not_generated
+EP059,Day 5,测验与学习日：提问、解释和自我检查,10,放学后·返程/办事,老师解释评分标准,教室；老师展示评分量规、成绩册和反馈意见。,rubric,gradebook,feedback,EP071;EP083;EP107,not_scripted,not_generated
+EP060,Day 5,测验与学习日：提问、解释和自我检查,11,傍晚·家庭/作业,电脑课输入资料,电脑教室；灰灰使用键盘、鼠标和显示器。,keyboard,mouse,monitor,EP072;EP084;EP108,not_scripted,not_generated
+EP061,Day 5,测验与学习日：提问、解释和自我检查,12,晚上·睡前,设置明天的提醒,晚上卧室；灰灰设置日历提醒，检查充电线和插座。,calendar alert,charging cable,power outlet,EP073;EP085;EP109,not_scripted,not_generated
+EP062,Day 6,校园活动日：表演、比赛和团队合作,1,早晨·起床,准备参加校园活动,浴室；灰灰整理发型，拿喷雾瓶和毛巾。,hair gel,spray bottle,washcloth,EP074;EP086;EP110,not_scripted,not_generated
+EP063,Day 6,校园活动日：表演、比赛和团队合作,2,早晨·洗漱,小擦伤怎么处理,家中；妈妈拿出指甲钳、棉签和创可贴。,nail clippers,cotton swab,adhesive bandage,EP075;EP087;EP111,not_scripted,not_generated
+EP064,Day 6,校园活动日：表演、比赛和团队合作,3,早晨·早餐/出门准备,换上运动服,卧室；灰灰换上运动裤、运动背心和棒球帽。,sweatpants,tank top,baseball cap,EP076;EP088;EP112,not_scripted,not_generated
+EP065,Day 6,校园活动日：表演、比赛和团队合作,4,上午·通勤,早餐做华夫饼,厨房；灰灰准备华夫饼，涂花生酱并放上草莓。,waffle,peanut butter,strawberry,EP077;EP089;EP113,not_scripted,not_generated
+EP066,Day 6,校园活动日：表演、比赛和团队合作,5,上午·到校/到达,家长来学校接人,学校外；灰灰在停车场认出车牌和车道位置。,parking lot,license plate,driveway,EP078;EP090;EP114,not_scripted,not_generated
+EP067,Day 6,校园活动日：表演、比赛和团队合作,6,上午·课堂/主要活动,才艺表演开始了,礼堂；灰灰走上舞台，拿起麦克风，灯光亮起。,stage,microphone,spotlight,EP079;EP091;EP115,not_scripted,not_generated
+EP068,Day 6,校园活动日：表演、比赛和团队合作,7,上午/中午·社交/课间,活动入场要出示什么,活动入口；灰灰出示票根和手环，找到摊位。,ticket stub,wristband,booth,EP080;EP092;EP116,not_scripted,not_generated
+EP069,Day 6,校园活动日：表演、比赛和团队合作,8,中午·午餐,布置活动现场,礼堂；同学挂横幅并填写报名表。,banner,sign-up sheet,display board,EP081;EP093;EP117,not_scripted,not_generated
+EP070,Day 6,校园活动日：表演、比赛和团队合作,9,下午·课程/活动,接力比赛开始,运动场；队员拿接力棒，在起跑线和终点线之间比赛。,relay baton,starting line,finish line,EP082;EP094;EP118,not_scripted,not_generated
+EP071,Day 6,校园活动日：表演、比赛和团队合作,10,放学后·返程/办事,演出中场买点喝的,礼堂外；灰灰买爆米花、纸杯饮料和柠檬水。,popcorn,paper cup,lemonade,EP083;EP095;EP119,not_scripted,not_generated
+EP072,Day 6,校园活动日：表演、比赛和团队合作,11,傍晚·家庭/作业,和朋友拍活动照片,拍照区；灰灰走进照相亭，选择背景和道具。,photo booth,backdrop,prop,EP084;EP096;EP120,not_scripted,not_generated
+EP073,Day 6,校园活动日：表演、比赛和团队合作,12,晚上·睡前,学校露营活动准备,晚上活动场地；灰灰铺好睡袋、搭帐篷并检查手电筒。,sleeping bag,tent,flashlight,EP085;EP097;EP121,not_scripted,not_generated
+EP074,Day 7,周末在家：家务、宠物和家庭合作,1,早晨·起床,早晨先把衣服晾起来,阳台；灰灰使用衣夹、晾衣绳和晾衣架。,clothespin,clothesline,drying rack,EP086;EP098;EP122,not_scripted,not_generated
+EP075,Day 7,周末在家：家务、宠物和家庭合作,2,早晨·洗漱,浴室清洁小任务,浴室；灰灰拿刷子、海绵和水桶。,scrub brush,sponge,bucket,EP087;EP099;EP123,not_scripted,not_generated
+EP076,Day 7,周末在家：家务、宠物和家庭合作,3,早晨·早餐/出门准备,把客厅地面打扫干净,客厅；灰灰使用吸尘器、簸箕和扫帚。,vacuum cleaner,dustpan,broom,EP088;EP100;EP124,not_scripted,not_generated
+EP077,Day 7,周末在家：家务、宠物和家庭合作,4,上午·通勤,一起整理冰箱,厨房；灰灰把食物放进冰箱、冷冻室和冰格。,refrigerator,freezer,ice cube tray,EP089;EP101;EP125,not_scripted,not_generated
+EP078,Day 7,周末在家：家务、宠物和家庭合作,5,上午·到校/到达,厨房储藏柜要补货,厨房；灰灰检查食品储藏柜、密封罐和量杯。,pantry,canister,measuring cup,EP090;EP102;EP126,not_scripted,not_generated
+EP079,Day 7,周末在家：家务、宠物和家庭合作,6,上午·课堂/主要活动,垃圾要分类,家中；灰灰分清堆肥桶、回收箱和垃圾袋。,compost bin,recycling bin,trash bag,EP091;EP103;EP127,not_scripted,not_generated
+EP080,Day 7,周末在家：家务、宠物和家庭合作,7,上午/中午·社交/课间,带宠物出去散步,小区；灰灰给宠物系牵引绳和项圈，带上食碗。,pet leash,pet collar,food bowl,EP092;EP104;EP128,not_scripted,not_generated
+EP081,Day 7,周末在家：家务、宠物和家庭合作,8,中午·午餐,宠物用品需要整理,家中；灰灰清理猫砂盆，准备宠物箱和猫抓柱。,litter box,pet carrier,scratching post,EP093;EP105;EP129,not_scripted,not_generated
+EP082,Day 7,周末在家：家务、宠物和家庭合作,9,下午·课程/活动,照顾阳台植物,阳台；灰灰给花盆浇水，补充盆栽土。,flower pot,watering can,potting soil,EP094;EP106;EP130,not_scripted,not_generated
+EP083,Day 7,周末在家：家务、宠物和家庭合作,10,放学后·返程/办事,修理松动的小东西,储物区；灰灰拿工具箱、螺丝刀和电池。,toolbox,screwdriver,battery,EP095;EP107;EP131,not_scripted,not_generated
+EP084,Day 7,周末在家：家务、宠物和家庭合作,11,傍晚·家庭/作业,去超市前列购物清单,餐桌；灰灰写购物清单，拿环保袋和购物车。,grocery list,reusable bag,shopping cart,EP096;EP108;EP132,not_scripted,not_generated
+EP085,Day 7,周末在家：家务、宠物和家庭合作,12,晚上·睡前,一起烤点心,厨房；灰灰看食谱，戴隔热手套并准备烤盘。,recipe,oven mitt,baking sheet,EP097;EP109;EP133,not_scripted,not_generated
+EP086,Day 8,购物办事日：在社区独立完成小任务,1,早晨·起床,在服装店试衣服,商场；灰灰找到试衣间，查看尺码表和衣架。,fitting room,size chart,clothing rack,EP098;EP110;EP134,not_scripted,not_generated
+EP087,Day 8,购物办事日：在社区独立完成小任务,2,早晨·洗漱,衣服的细节怎么描述,试衣间；灰灰说明袖口、衣袖和布料的感觉。,hem,sleeve,fabric,EP099;EP111;EP135,not_scripted,not_generated
+EP088,Day 8,购物办事日：在社区独立完成小任务,3,早晨·早餐/出门准备,结账时怎么付款,收银台；灰灰把商品放上收银台，使用借记卡和密码键盘。,checkout counter,debit card,PIN pad,EP100;EP112;EP136,not_scripted,not_generated
+EP089,Day 8,购物办事日：在社区独立完成小任务,4,上午·通勤,看看有没有优惠,商店；灰灰找到优惠券、折扣和促销标签。,coupon,discount,sale tag,EP101;EP113;EP137,not_scripted,not_generated
+EP090,Day 8,购物办事日：在社区独立完成小任务,5,上午·到校/到达,去药店取处方药,药店；灰灰和家长确认药房、处方和用量。,pharmacy,prescription,dosage,EP102;EP114;EP138,not_scripted,not_generated
+EP091,Day 8,购物办事日：在社区独立完成小任务,6,上午·课堂/主要活动,买冷冻食品,超市；灰灰找到冷冻食品区，比较纸盒和玻璃罐包装。,frozen food aisle,carton,jar,EP103;EP115;EP139,not_scripted,not_generated
+EP092,Day 8,购物办事日：在社区独立完成小任务,7,上午/中午·社交/课间,面包店买早餐,面包店；灰灰选择面包和松饼，询问出炉时间。,bakery,loaf,muffin,EP104;EP116;EP140,not_scripted,not_generated
+EP093,Day 8,购物办事日：在社区独立完成小任务,8,中午·午餐,买晚餐食材,食品店；灰灰在肉柜前查看包装和标签。,butcher counter,package,label,EP105;EP117;EP141,not_scripted,not_generated
+EP094,Day 8,购物办事日：在社区独立完成小任务,9,下午·课程/活动,寄一封信,邮局；灰灰准备信封和邮票，询问投递方式。,post office,envelope,stamp,EP106;EP118;EP142,not_scripted,not_generated
+EP095,Day 8,购物办事日：在社区独立完成小任务,10,放学后·返程/办事,取一个快递包裹,社区快递柜；灰灰核对取件码、物流单号和通知。,parcel locker,tracking number,delivery notice,EP107;EP119;EP143,not_scripted,not_generated
+EP096,Day 8,购物办事日：在社区独立完成小任务,11,傍晚·家庭/作业,手机上出现新提醒,回家路上；灰灰查看手机屏幕、通知和截图。,phone screen,notification,screenshot,EP108;EP120;EP144,not_scripted,not_generated
+EP097,Day 8,购物办事日：在社区独立完成小任务,12,晚上·睡前,出门前检查电子设备,晚上；灰灰拿移动电源、头戴耳机和无线耳塞。,power bank,headphones,earbuds,EP109;EP121;EP145,not_scripted,not_generated
+EP098,Day 9,朋友生日：邀请、礼貌交流与聚会,1,早晨·起床,收到生日邀请,早晨；灰灰读邀请函，准备礼品袋和丝带。,invitation,gift bag,ribbon,EP110;EP122;EP146,not_scripted,not_generated
+EP099,Day 9,朋友生日：邀请、礼貌交流与聚会,2,早晨·洗漱,帮忙准备生日蛋糕,厨房；灰灰装饰蛋糕，插蜡烛并抹糖霜。,birthday cake,candle,frosting,EP111;EP123;EP147,not_scripted,not_generated
+EP100,Day 9,朋友生日：邀请、礼貌交流与聚会,3,早晨·早餐/出门准备,挑选派对装饰,卧室；灰灰戴派对帽，准备彩纸和彩色气球。,party hat,confetti,balloon,EP112;EP124;EP148,not_scripted,not_generated
+EP101,Day 9,朋友生日：邀请、礼貌交流与聚会,4,上午·通勤,安排客人座位,客厅；灰灰核对宾客名单，摆好姓名卡和桌面装饰。,guest list,place card,centerpiece,EP113;EP125;EP149,not_scripted,not_generated
+EP102,Day 9,朋友生日：邀请、礼貌交流与聚会,5,上午·到校/到达,播放大家喜欢的音乐,聚会现场；朋友选播放列表，调节音箱音量。,playlist,speaker,volume knob,EP114;EP126;EP150,not_scripted,not_generated
+EP103,Day 9,朋友生日：邀请、礼貌交流与聚会,6,上午·课堂/主要活动,玩桌游时轮到谁,客厅；灰灰拿桌面游戏、扑克牌和骰子。,board game,playing card,dice,EP115;EP127;EP151,not_scripted,not_generated
+EP104,Day 9,朋友生日：邀请、礼貌交流与聚会,7,上午/中午·社交/课间,一起完成计时拼图,客厅；朋友找拼图块，设置计时器并记录成绩。,puzzle piece,timer,score sheet,EP116;EP128;EP152,not_scripted,not_generated
+EP105,Day 9,朋友生日：邀请、礼貌交流与聚会,8,中午·午餐,翻看以前的照片,家庭活动区；灰灰翻看相册、照片和相框。,photo album,snapshot,frame,EP117;EP129;EP153,not_scripted,not_generated
+EP106,Day 9,朋友生日：邀请、礼貌交流与聚会,9,下午·课程/活动,怎样夸奖朋友,聚会；灰灰夸朋友的创意，分享笑话和昵称。,compliment,joke,nickname,EP118;EP130;EP154,not_scripted,not_generated
+EP107,Day 9,朋友生日：邀请、礼貌交流与聚会,10,放学后·返程/办事,玩笑开过头了,聚会；灰灰发现误会，向朋友道歉并作出承诺。,apology,misunderstanding,promise,EP119;EP131;EP155,not_scripted,not_generated
+EP108,Day 9,朋友生日：邀请、礼貌交流与聚会,11,傍晚·家庭/作业,在群聊里确认集合时间,晚上；朋友发来表情符号和语音留言。,group chat,emoji,voice message,EP120;EP132;EP156,not_scripted,not_generated
+EP109,Day 9,朋友生日：邀请、礼貌交流与聚会,12,晚上·睡前,朋友留宿要准备什么,客房；灰灰整理过夜包、客房和备用牙刷盒。,overnight bag,guest room,toothbrush case,EP121;EP133;EP157,not_scripted,not_generated
+EP110,Day 10,健康与安全：描述情况并寻求帮助,1,早晨·起床,预约去诊所检查,早晨；家长带灰灰去诊所，确认候诊室和预约卡。,clinic,waiting room,appointment card,EP122;EP134;EP158,not_scripted,not_generated
+EP111,Day 10,健康与安全：描述情况并寻求帮助,2,早晨·洗漱,医生检查身体,诊室；医生使用血压袖带、听诊器和检查床。,blood pressure cuff,stethoscope,examination table,EP123;EP135;EP159,not_scripted,not_generated
+EP112,Day 10,健康与安全：描述情况并寻求帮助,3,早晨·早餐/出门准备,小伤口需要处理,诊所；护士使用纱布、消毒剂和急救箱。,gauze pad,antiseptic,first-aid kit,EP124;EP136;EP160,not_scripted,not_generated
+EP113,Day 10,健康与安全：描述情况并寻求帮助,4,上午·通勤,说明过敏反应,家中；灰灰描述过敏、皮疹和打喷嚏的情况。,allergy,rash,sneeze,EP125;EP137;EP161,not_scripted,not_generated
+EP114,Day 10,健康与安全：描述情况并寻求帮助,5,上午·到校/到达,询问药物标签,药店；家长向药剂师确认剂量标签和滴管用法。,pharmacist,dosage label,medicine dropper,EP126;EP138;EP162,not_scripted,not_generated
+EP115,Day 10,健康与安全：描述情况并寻求帮助,6,上午·课堂/主要活动,检查视力,眼科；灰灰看视力表，整理隐形眼镜盒和眼镜盒。,eye chart,contact lens case,glasses case,EP127;EP139;EP163,not_scripted,not_generated
+EP116,Day 10,健康与安全：描述情况并寻求帮助,7,上午/中午·社交/课间,运动时需要使用吸入器,家中；家长解释吸入器、储雾罐和续药安排。,inhaler,spacer,refill,EP128;EP140;EP164,not_scripted,not_generated
+EP117,Day 10,健康与安全：描述情况并寻求帮助,8,中午·午餐,家庭安全用品在哪里,家中；灰灰确认紧急联系人、紧急出口和灭火器位置。,emergency contact,emergency exit,fire extinguisher,EP129;EP141;EP165,not_scripted,not_generated
+EP118,Day 10,健康与安全：描述情况并寻求帮助,9,下午·课程/活动,乘车时系好安全带,汽车；灰灰检查安全带、头枕和安全气囊位置。,seat belt,headrest,airbag,EP130;EP142;EP166,not_scripted,not_generated
+EP119,Day 10,健康与安全：描述情况并寻求帮助,10,放学后·返程/办事,炎热天气如何保护自己,户外；灰灰戴遮阳帽，在阴凉处用降温毛巾。,sun hat,shade,cooling towel,EP131;EP143;EP167,not_scripted,not_generated
+EP120,Day 10,健康与安全：描述情况并寻求帮助,11,傍晚·家庭/作业,最近压力有点大,家中；灰灰向家长表达压力、担心和不知所措的感受。,stress,worried,overwhelmed,EP132;EP144;EP168,not_scripted,not_generated
+EP121,Day 10,健康与安全：描述情况并寻求帮助,12,晚上·睡前,休息后继续恢复,晚上；家人讨论恢复、休息日和复诊安排。,recovery,rest day,follow-up visit,EP133;EP145;EP169,not_scripted,not_generated
+EP122,Day 11,城市出行：车站、景点和户外活动,1,早晨·起床,整理旅行行李,早晨；灰灰整理行李箱、行李牌和护照。,suitcase,luggage tag,passport,EP134;EP146;EP170,not_scripted,not_generated
+EP123,Day 11,城市出行：车站、景点和户外活动,2,早晨·洗漱,机场办理登机手续,机场；灰灰拿登机牌，到值机柜台并放好安检托盘。,boarding pass,check-in counter,security tray,EP135;EP147;EP171,not_scripted,not_generated
+EP124,Day 11,城市出行：车站、景点和户外活动,3,早晨·早餐/出门准备,确认登机口,候机区；灰灰查看出发显示屏、登机口号码和随身行李。,departure board,gate number,carry-on bag,EP136;EP148;EP172,not_scripted,not_generated
+EP125,Day 11,城市出行：车站、景点和户外活动,4,上午·通勤,郊外徒步看路线,步道；灰灰寻找步道标记，穿好登山靴并拿起手杖。,trail marker,hiking boots,walking stick,EP137;EP149;EP173,not_scripted,not_generated
+EP126,Day 11,城市出行：车站、景点和户外活动,5,上午·到校/到达,博物馆里看展览,博物馆；灰灰参观展品，使用语音导览和售票机。,museum exhibit,audio guide,ticket kiosk,EP138;EP150;EP174,not_scripted,not_generated
+EP127,Day 11,城市出行：车站、景点和户外活动,6,上午·课堂/主要活动,水族馆里发现水母,水族馆；灰灰观察水族箱里的水母，听讲解员介绍。,aquarium,tank,jellyfish,EP139;EP151;EP175,not_scripted,not_generated
+EP128,Day 11,城市出行：车站、景点和户外活动,7,上午/中午·社交/课间,动物园观察动物,动物园；灰灰看动物围栏、喂食时间表并使用望远镜。,zoo enclosure,feeding schedule,binoculars,EP140;EP152;EP176,not_scripted,not_generated
+EP129,Day 11,城市出行：车站、景点和户外活动,8,中午·午餐,乘渡轮到对岸,码头；灰灰登上渡轮，经过码头并穿好救生衣。,ferry,dock,life jacket,EP141;EP153;EP177,not_scripted,not_generated
+EP130,Day 11,城市出行：车站、景点和户外活动,9,下午·课程/活动,露营时准备晚餐,营地；灰灰使用露营炉，烤棉花糖并整理营地用品。,campsite,camp stove,marshmallow,EP142;EP154;EP178,not_scripted,not_generated
+EP131,Day 11,城市出行：车站、景点和户外活动,10,放学后·返程/办事,野餐开始了,公园；灰灰打开野餐篮和冷藏箱，摆好纸盘。,picnic basket,cooler,paper plate,EP143;EP155;EP179,not_scripted,not_generated
+EP132,Day 11,城市出行：车站、景点和户外活动,11,傍晚·家庭/作业,买一件旅行纪念品,纪念品商店；灰灰挑选明信片和冰箱贴。,souvenir shop,postcard,magnet,EP144;EP156;EP180,not_scripted,not_generated
+EP133,Day 11,城市出行：车站、景点和户外活动,12,晚上·睡前,酒店办理入住,酒店；家长出示预订信息，灰灰看到房卡和行李推车。,hotel reservation,key card,luggage cart,EP145;EP157;EP181,not_scripted,not_generated
+EP134,Day 12,数字生活与社交：安全、合作和表达边界,1,早晨·起床,设置安全的账号资料,早晨；家长帮助灰灰使用密码管理器和隐私设置，检查个人资料。,password manager,privacy setting,profile,EP146;EP158;EP182,not_scripted,not_generated
+EP135,Day 12,数字生活与社交：安全、合作和表达边界,2,早晨·洗漱,搜索资料时找到可靠页面,电脑前；灰灰使用浏览器标签、搜索栏和下载按钮。,browser tab,search bar,download button,EP147;EP159;EP183,not_scripted,not_generated
+EP136,Day 12,数字生活与社交：安全、合作和表达边界,3,早晨·早餐/出门准备,给老师发送邮件附件,学习区；灰灰查看附件、收件箱和邮件主题。,attachment,inbox,subject line,EP148;EP160;EP184,not_scripted,not_generated
+EP137,Day 12,数字生活与社交：安全、合作和表达边界,4,上午·通勤,和同学视频通话,家中；灰灰打开视频通话，使用静音按钮和摄像头。,video call,mute button,camera,EP149;EP161;EP185,not_scripted,not_generated
+EP138,Day 12,数字生活与社交：安全、合作和表达边界,5,上午·到校/到达,共同编辑学习文件,电脑前；灰灰和同学查看共享文档、编辑记录和评论框。,shared document,edit history,comment box,EP150;EP162;EP186,not_scripted,not_generated
+EP139,Day 12,数字生活与社交：安全、合作和表达边界,6,上午·课堂/主要活动,设备接口不匹配,书桌前；灰灰寻找充电接口、电源排插和转换头。,charging port,power strip,adapter,EP151;EP163;EP187,not_scripted,not_generated
+EP140,Day 12,数字生活与社交：安全、合作和表达边界,7,上午/中午·社交/课间,和朋友玩电子游戏,客厅；灰灰拿游戏控制器、游戏主机和耳麦。,game controller,console,headset,EP152;EP164;EP188,not_scripted,not_generated
+EP141,Day 12,数字生活与社交：安全、合作和表达边界,8,中午·午餐,调整设备设置,电脑前；灰灰打开设置菜单、音量滑块并安装软件更新。,settings menu,volume slider,software update,EP153;EP165;EP189,not_scripted,not_generated
+EP142,Day 12,数字生活与社交：安全、合作和表达边界,9,下午·课程/活动,分享位置前先确认安全,家中；灰灰和家长讨论位置共享、紧急按钮和联系人列表。,location sharing,emergency button,contact list,EP154;EP166;EP190,not_scripted,not_generated
+EP143,Day 12,数字生活与社交：安全、合作和表达边界,10,放学后·返程/办事,收到可疑消息怎么办,手机前；灰灰发现诈骗消息、可疑链接和验证码请求。,scam message,suspicious link,verification code,EP155;EP167;EP191,not_scripted,not_generated
+EP144,Day 12,数字生活与社交：安全、合作和表达边界,11,傍晚·家庭/作业,管理日程提醒,学习区；灰灰接受日历邀请，查看提醒和勿扰模式。,calendar invite,reminder,do not disturb,EP156;EP168;EP192,not_scripted,not_generated
+EP145,Day 12,数字生活与社交：安全、合作和表达边界,12,晚上·睡前,睡前设置设备停止播放,卧室；灰灰设置睡眠定时器、闹钟设置并写梦境日记。,sleep timer,alarm setting,dream journal,EP157;EP169;EP193,not_scripted,not_generated
+EP146,扩展场景库,扩展·家庭,,扩展·家庭,家庭聚餐后整理照片和餐桌,家庭聚餐结束后，灰灰帮忙整理餐桌，并和家人把照片放进相框、把一幅画挂回墙上。,serving platter,picture frame,drawing,EP158;EP170;EP194,not_scripted,not_generated
+EP147,扩展场景库,扩展·学校,,扩展·学校,参加学生会讨论,扩展场景：参加学生会讨论。编写完整脚本时必须围绕真实交流目标构成完整微剧情。,agenda,motion,vote,EP159;EP171;EP195,not_scripted,not_generated
+EP148,扩展场景库,扩展·学校,,扩展·学校,参加科学展评审,扩展场景：参加科学展评审。编写完整脚本时必须围绕真实交流目标构成完整微剧情。,judging panel,prototype,caption,EP160;EP172;EP196,not_scripted,not_generated
+EP149,扩展场景库,扩展·社交,,扩展·社交,解决朋友之间的误会,扩展场景：解决朋友之间的误会。编写完整脚本时必须围绕真实交流目标构成完整微剧情。,point of view,boundary,compromise,EP161;EP173;EP197,not_scripted,not_generated
+EP150,扩展场景库,扩展·家庭,,扩展·家庭,整理卧室里的毛绒玩具和书架,灰灰和朋友一起整理原有卧室：把毛绒兔子、毛绒鸭子和毛绒海星放回合适位置，再把书架和玩具收纳箱整理好。每个目标物品都在对白中被准确说出。,stuffed bunny,stuffed duck,stuffed starfish,EP162;EP174;EP198,not_scripted,not_generated
+EP151,扩展场景库,扩展·家庭,,扩展·家庭,整理书架、地毯和墙上的画,灰灰发现书没有放回书架、地毯需要清理、墙上的画框也歪了；他和朋友一起收拾房间并把画挂正。,bookshelf,book,rug,EP163;EP175;EP199,not_scripted,not_generated
+EP152,扩展场景库,扩展·购物,,扩展·购物,网购后申请退换货,扩展场景：网购后申请退换货。编写完整脚本时必须围绕真实交流目标构成完整微剧情。,return label,refund,exchange,EP164;EP176;EP200,not_scripted,not_generated
+EP153,扩展场景库,扩展·城市,,扩展·城市,去银行办理简单事务,扩展场景：去银行办理简单事务。编写完整脚本时必须围绕真实交流目标构成完整微剧情。,bank counter,deposit slip,queue number,EP165;EP177;EP201,not_scripted,not_generated
+EP154,扩展场景库,扩展·交通,,扩展·交通,询问错过一班车怎么办,扩展场景：询问错过一班车怎么办。编写完整脚本时必须围绕真实交流目标构成完整微剧情。,missed connection,departure time,information desk,EP166;EP178;EP202,not_scripted,not_generated
+EP155,扩展场景库,扩展·健康,,扩展·健康,向医生准确描述疼痛,扩展场景：向医生准确描述疼痛。编写完整脚本时必须围绕真实交流目标构成完整微剧情。,throbbing,stiffness,swelling,EP167;EP179;EP203,not_scripted,not_generated
+EP156,扩展场景库,扩展·运动,,扩展·运动,学习新的运动规则,扩展场景：学习新的运动规则。编写完整脚本时必须围绕真实交流目标构成完整微剧情。,referee,penalty,substitute,EP168;EP180;EP204,not_scripted,not_generated
+EP157,扩展场景库,扩展·休闲,,扩展·休闲,参加手工活动,扩展场景：参加手工活动。编写完整脚本时必须围绕真实交流目标构成完整微剧情。,craft paper,glitter,tape dispenser,EP169;EP181;EP205,not_scripted,not_generated
+EP158,扩展场景库,扩展·天气,,扩展·天气,遇到大风和雷雨,扩展场景：遇到大风和雷雨。编写完整脚本时必须围绕真实交流目标构成完整微剧情。,thunderstorm,weather alert,shelter,EP170;EP182;EP206,not_scripted,not_generated
+EP159,扩展场景库,扩展·家庭,,扩展·家庭,家里临时停电,扩展场景：家里临时停电。编写完整脚本时必须围绕真实交流目标构成完整微剧情。,power outage,circuit breaker,backup battery,EP171;EP183;EP207,not_scripted,not_generated
+EP160,扩展场景库,扩展·社交,,扩展·社交,邀请朋友参加活动,扩展场景：邀请朋友参加活动。编写完整脚本时必须围绕真实交流目标构成完整微剧情。,availability,reservation,confirmation,EP172;EP184;EP208,not_scripted,not_generated
+EP161,扩展场景库,扩展·学校,,扩展·学校,为课堂展示准备讲稿,扩展场景：为课堂展示准备讲稿。编写完整脚本时必须围绕真实交流目标构成完整微剧情。,outline,opening statement,conclusion,EP173;EP185;EP209,not_scripted,not_generated
+EP162,扩展场景库,扩展·学习,,扩展·学习,如何表达不确定和推测,扩展场景：如何表达不确定和推测。编写完整脚本时必须围绕真实交流目标构成完整微剧情。,probably,perhaps,unlikely,EP174;EP186;EP210,not_scripted,not_generated
+EP163,扩展场景库,扩展·学习,,扩展·学习,描述物体位置和方向,扩展场景：描述物体位置和方向。编写完整脚本时必须围绕真实交流目标构成完整微剧情。,opposite,between,diagonal,EP175;EP187;EP211,not_scripted,not_generated
+EP164,扩展场景库,扩展·数码,,扩展·数码,管理云端文件,扩展场景：管理云端文件。编写完整脚本时必须围绕真实交流目标构成完整微剧情。,cloud storage,sync,version history,EP176;EP188;EP212,not_scripted,not_generated
+EP165,扩展场景库,扩展·数码,,扩展·数码,辨认网络信息来源,扩展场景：辨认网络信息来源。编写完整脚本时必须围绕真实交流目标构成完整微剧情。,source,evidence,reliable,EP177;EP189;EP213,not_scripted,not_generated
+EP166,扩展场景库,扩展·社交,,扩展·社交,表达感谢和赞赏,扩展场景：表达感谢和赞赏。编写完整脚本时必须围绕真实交流目标构成完整微剧情。,appreciate,thoughtful,generous,EP178;EP190;EP214,not_scripted,not_generated
+EP167,扩展场景库,扩展·社交,,扩展·社交,礼貌地不同意,扩展场景：礼貌地不同意。编写完整脚本时必须围绕真实交流目标构成完整微剧情。,respectfully,alternative,consider,EP179;EP191;EP215,not_scripted,not_generated
+EP168,扩展场景库,扩展·旅游,,扩展·旅游,旅行时描述房间问题,扩展场景：旅行时描述房间问题。编写完整脚本时必须围绕真实交流目标构成完整微剧情。,leak,reservation number,maintenance,EP180;EP192;EP216,not_scripted,not_generated
+EP169,扩展场景库,扩展·生活,,扩展·生活,遇到问题后总结经验,扩展场景：遇到问题后总结经验。编写完整脚本时必须围绕真实交流目标构成完整微剧情。,lesson learned,next step,plan B,EP181;EP193;EP217,not_scripted,not_generated
