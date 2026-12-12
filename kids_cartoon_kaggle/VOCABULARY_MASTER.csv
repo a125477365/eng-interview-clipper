@@ -2,9 +2,9 @@
 VOC-0001,alarm clock,正式剧本写作时核对,按所在场景归类,EP001,EP014;EP026;EP050,待正式剧本写入,待复习剧本写入,planned
 VOC-0002,blanket,正式剧本写作时核对,按所在场景归类,EP001,EP014;EP026;EP050,待正式剧本写入,待复习剧本写入,planned
 VOC-0003,pillow,正式剧本写作时核对,按所在场景归类,EP001,EP014;EP026;EP050,待正式剧本写入,待复习剧本写入,planned
-VOC-0004,bed,正式剧本写作时核对,按所在场景归类,EP002,EP015;EP027;EP051,待正式剧本写入,待复习剧本写入,planned
-VOC-0005,bedside table,正式剧本写作时核对,按所在场景归类,EP002,EP015;EP027;EP051,待正式剧本写入,待复习剧本写入,planned
-VOC-0006,slippers,正式剧本写作时核对,按所在场景归类,EP002,EP015;EP027;EP051,待正式剧本写入,待复习剧本写入,planned
+VOC-0004,bed,床,卧室家具,EP002,EP015;EP027;EP051,"Shot 02: ""I don't want to leave my bed.""",Shot 05 blackboard: Bed 床,taught
+VOC-0005,bedside table,床头柜,卧室家具,EP002,EP015;EP027;EP051,"Shot 03: ""They're not beside the bedside table.""",Shot 05 blackboard: Bedside table 床头柜,taught
+VOC-0006,slippers,拖鞋,衣物鞋类,EP002,EP015;EP027;EP051,"Shot 02: ""Where are my slippers?""",Shot 05 blackboard: Slippers 拖鞋,taught
 VOC-0007,toothbrush,正式剧本写作时核对,按所在场景归类,EP003,EP016;EP028;EP052,待正式剧本写入,待复习剧本写入,planned
 VOC-0008,toothpaste,正式剧本写作时核对,按所在场景归类,EP003,EP016;EP028;EP052,待正式剧本写入,待复习剧本写入,planned
 VOC-0009,faucet,正式剧本写作时核对,按所在场景归类,EP003,EP016;EP028;EP052,待正式剧本写入,待复习剧本写入,planned
