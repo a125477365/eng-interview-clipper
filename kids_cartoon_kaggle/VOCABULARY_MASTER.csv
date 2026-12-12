@@ -5,9 +5,9 @@ VOC-0003,pillow,正式剧本写作时核对,按所在场景归类,EP001,EP014;EP
 VOC-0004,bed,床,卧室家具,EP002,EP015;EP027;EP051,"Shot 02: ""I don't want to leave my bed.""",Shot 05 blackboard: Bed 床,taught
 VOC-0005,bedside table,床头柜,卧室家具,EP002,EP015;EP027;EP051,"Shot 03: ""They're not beside the bedside table.""",Shot 05 blackboard: Bedside table 床头柜,taught
 VOC-0006,slippers,拖鞋,衣物鞋类,EP002,EP015;EP027;EP051,"Shot 02: ""Where are my slippers?""",Shot 05 blackboard: Slippers 拖鞋,taught
-VOC-0007,toothbrush,正式剧本写作时核对,按所在场景归类,EP003,EP016;EP028;EP052,待正式剧本写入,待复习剧本写入,planned
-VOC-0008,toothpaste,正式剧本写作时核对,按所在场景归类,EP003,EP016;EP028;EP052,待正式剧本写入,待复习剧本写入,planned
-VOC-0009,faucet,正式剧本写作时核对,按所在场景归类,EP003,EP016;EP028;EP052,待正式剧本写入,待复习剧本写入,planned
+VOC-0007,toothbrush,牙刷,洗手间用品,EP003,EP016;EP028;EP052,Shot 02-03 spoken: toothbrush,Shot 05 blackboard: Toothbrush 牙刷,taught
+VOC-0008,toothpaste,牙膏,洗手间用品,EP003,EP016;EP028;EP052,Shot 02-03 spoken: toothpaste,Shot 05 blackboard: Toothpaste 牙膏,taught
+VOC-0009,faucet,水龙头,洗手间用品,EP003,EP016;EP028;EP052,Shot 02-03 spoken: faucet,Shot 05 blackboard: Faucet 水龙头,taught
 VOC-0010,school uniform,正式剧本写作时核对,按所在场景归类,EP004,EP017;EP029;EP053,待正式剧本写入,待复习剧本写入,planned
 VOC-0011,hanger,正式剧本写作时核对,按所在场景归类,EP004,EP017;EP029;EP053,待正式剧本写入,待复习剧本写入,planned
 VOC-0012,socks,正式剧本写作时核对,按所在场景归类,EP004,EP017;EP029;EP053,待正式剧本写入,待复习剧本写入,planned
