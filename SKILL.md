@@ -1242,6 +1242,17 @@ overlay; and replaces the v5 1150x864 + bottom-band layout, retired
   and below the row content. One LBar event per window, merged
   over adjacent windows with the same rect. The old
   selected-bar-bottom y_en+106 rule is retired.
+  Bar/dots geometry revised (user-approved preview 2026-12-13,
+  supersedes the v4 bar-contains-dots geometry above): the
+  selected-row bar wraps only the EN+ZH content — bar top =
+  y_en − 68 (EN ink top − ~7), bar bottom = y_en + 50 (ZH ink
+  bottom + ~8) — and the dots sit BELOW the bar, never inside it
+  or overlapping its shadow: dots 22pt, anchor y_en + 74, ink
+  approx y_en + 57..+70, leaving ≥6 px clearance to the bar
+  bottom above and to the next row's bar top below (pitch 144:
+  next bar top = y_en + 76). Verify by frame check with the
+  selected row at top/middle/bottom window positions: dots touch
+  neither bar, gloss, nor next-row word.
   Dots spacing v6 (user-approved 2026-11-01, extended to ALL
   interview horizontals by user 2026-11-09) is superseded by the
   v4 spacing above for every new interview horizontal: ZH 42pt at
@@ -4135,5 +4146,11 @@ a number.
 正确自然；配音 ASR 回环过；教学卡文字无错别字、简繁对应
 （§24a：繁体版卡面文字转繁体，中文讲解音频简繁共用同一条）；
 教学内容（讲解+例句）同样过政治筛查（§25），例句不得引入
-敏感内容。样片先行：新形态第一支先出样片给用户确认（教学点
-选择、配音音色、卡面版式），确认后冻结，后续照此执行。
+敏感内容。样品先行（通用流程，2026-12-13 用户定）：新形态或
+版式改动先出短试看版（约 2 分钟，拼关键段落：开头引入、一段
+完整教学、生词栏选中行在不同位置、结尾练习一题+回顾卡）给
+用户确认，不直接全版渲染；用户通过后才全版渲染一次，实测细节
+参数（几何、字号、间隙等）通过后才写入 skill，未通过的参数
+不进 skill。每集具体内容（教学点、讲解词、报题词、标题）只进
+该集教学稿/发布信息，不进 skill；skill 只记通用规则，举例用
+通用模板。
