@@ -35,7 +35,8 @@ into a build of the other. Three buckets only:
   first, never below 720p); §2 opening/ending trims + frame-0 check
   on the RENDERED file; §3/§9a burned-in logos KEEP by default
   (removal only when rare/brief); §3a 7 s title overlay (2 s source
-  card cancelled 2026-10-16).
+  card cancelled 2026-10-16; §27 teaching-insertion form exempt,
+  §27e).
 - §4 transcription + non-speech filtering; §5/§5a/§5b translation,
   proofreading, overlap fixing, final AI review, translation-shift
   audit; §6/§6a content screening (Taiwan zero tolerance, three-layer
@@ -51,7 +52,9 @@ into a build of the other. Three buckets only:
   spot-checks, audio format, frame-accurate cuts, true cut-point
   walk-back, mechanical gates ≠ translation gate, post-render
   political re-scan); §11 covers (both ratios); §12 episode
-  splitting; §13 vocab Excel; §14/§14a outro + assembly; §14b
+  splitting; §13 vocab Excel; §14/§14a outro + assembly (landscape interview
+  §14c review outro; §27 form: no fan-group card either
+  orientation, §27e); §14b
   Traditional version; §15 publish (full-quality master, tags
   verified, publish only on explicit go-ahead); §16 clips (cut from
   the finished master, batch review, every-day upload,
@@ -131,8 +134,8 @@ into a build of the other. Three buckets only:
 
 ### Easy confusions — check these before every build
 
-- Subtitle EN size: vertical 64 px vs landscape 72 px (ZH is 60 px
-  in both — do not "fix" one from the other).
+- Subtitle size: vertical EN 64 / ZH 60 px vs landscape EN 96 /
+  ZH 80 px (§9L/§27g) — do not "fix" one from the other.
 - Vocab rows: vertical ~4 rows, two-line format vs landscape
   5 rows, EN/ZH/dots format.
 - Card lines: vertical EN ≤2 / ZH ≤2 vs landscape strictly 1+1.
@@ -1218,16 +1221,17 @@ overlay; and replaces the v5 1150x864 + bottom-band layout, retired
   Row pitch 144 px (v4, user-approved 2026-11-30; was 150, was 178 —
   tightened so the list clears the subtitle zone); within a row
   (bottom-anchored): EN at y_en, ZH gloss + phonetic at y_en+48,
-  dots at y_en+80 — the v4 spacing. Measured ink gaps (v4): EN
+  dots at y_en+80 — the v4 spacing (dots anchor superseded
+  2026-12-13: 22pt at y_en+74, see bar/dots revision below). Measured ink gaps (v4): EN
   bottom → ZH top ~12 px, ZH bottom → dots top ~11 px, dots
   bottom → next EN top ~46 px — within a row tight, between rows
   loose, so no two rows or row elements ever touch or overlap.
-  Row 1 EN y=200, row 5 EN y=776 (ZH 824, dots 856, dots ink
-  bottom ~851).
+  Row 1 EN y=200, row 5 EN y=776 (ZH 824, dots anchor 850, dots
+  ink bottom ~846 with the 2026-12-13 dots revision).
   BOUNDARY RULE (user 2026-10-25): the panel BACKGROUND (frost)
   runs to y=1080, but the vocab LIST never enters the subtitle
-  zone — the last row's dots bottom (~851) must clear the subtitle
-  EN ink top (939) by ≥10 px (here ~88 px). Only background sits
+  zone — the last row's dots bottom (~846) must clear the subtitle
+  EN ink top (939) by ≥10 px (here ~93 px). Only background sits
   under the subtitles, never list text. Verify by frame check: no
   row element may touch or overlap any subtitle line.
   Panel v4 (user-approved 2026-11-30, supersedes the v6 spacing
@@ -1264,7 +1268,7 @@ overlay; and replaces the v5 1150x864 + bottom-band layout, retired
   vs subtitle EN ink top 946 (~82 px clear). The v2 offsets
   (+56/+108) measured dots bottom → next EN top ~1 px — that is
   why v6 moved ZH and dots up 17 px together.
-- Each row: EN word (72 px, pale #C7D8C7; current word 82 px gold
+- Each row: EN word (72 px, green #6EC88C; current word 82 px gold
   bold; phrases / words over 14 chars render smaller: 57 px,
   current 62 px gold) — ZH gloss + phonetic below it (64 px white;
   current 70 px gold), phonetic in a SINGLE slash pair AFTER the
@@ -1274,7 +1278,8 @@ overlay; and replaces the v5 1150x864 + bottom-band layout, retired
   libass width (fs = size×670/width×0.98; PIL ×0.695 is only the
   screen — CJK/IPA gloss lines run 0.60–0.65, so a PIL-only rule
   over-shrinks them).
-- Dots row under each gloss (42 px): one dot per occurrence (capped
+- Dots row under each gloss (22 pt, anchor y_en+74, 2026-12-13
+  revision; was 42 px at y_en+80): one dot per occurrence (capped
   at 14, scaled proportionally) — filled gold = already occurred
   (for the current word this includes the ongoing occurrence),
   hollow gray = remaining. The ×N number stays authoritative.
@@ -1344,8 +1349,9 @@ overlay; and replaces the v5 1150x864 + bottom-band layout, retired
   v6b g73 defect): a landscape subtitle card is ALWAYS EN 1 line
   + ZH 1 line, never more. A 2-line ZH block shifts the whole
   block upward (EN center pulled to y=885) and the EN line then
-  collides with the panel's last-row dots (dots bottom 908) — the
-  g73 frame showed the EN line and the panel dots touching. So:
+  collides with the panel's last-row dots — the
+  g73 frame showed the EN line and the panel dots touching
+  (dots bottom then 908; current geometry ~846, EN ink top 939). So:
   any sentence that would wrap to 2 lines in either language is
   SPLIT by clause boundaries (then phrase/comma boundaries if a
   single clause still overflows) into more cards, EN/ZH paired per
@@ -1353,7 +1359,8 @@ overlay; and replaces the v5 1150x864 + bottom-band layout, retired
   method as the vertical safe-zone rule (§9). Multi-line shift
   arithmetic is therefore retired for landscape: no card ever
   needs it, because no card ever has 2 lines. The panel boundary
-  (dots 908 vs EN top 928) holds precisely because every card is
+  (dots ~846 vs EN ink top 939) holds precisely because every
+  card is
   1+1 lines.
   Anchor alignment (2026-10-25 Yahoo v6c lesson): a Chinese cut
   placed by proportional position can misplace a distinctive ASCII
@@ -3003,7 +3010,9 @@ a number.
   added duration). User 2026-11-08: "7秒是直接在视频中显示，不需要
   有一个单独的标题卡，也就是可以直接覆盖在视频上就行。"
 - Applies to interview (horizontal/vertical), conversation, and
-  bedtime. Listening is EXEMPT: listening has no theme (its episodes
+  bedtime. §27 teaching-insertion interview form is EXEMPT
+  (2026-12-13 user order, §27e: the spoken intro replaces it).
+  Listening is EXEMPT: listening has no theme (its episodes
   are sets of everyday sentences, not a themed topic), so it gets no
   overlay and no title. Listening keeps its existing 6 s explanation
   card + shared sting exactly as before (§18a/§20b).
@@ -4175,17 +4184,24 @@ a number.
   （§9L 链：原帧缩 36x20 再放大、lutrgb 0.62/0.62/0.70）；
   逐镜头人脸定裁切窗（场景检测分镜，单人近景脸居中、多人全景
   等宽条带），等比裁切绝不拉伸，头部不截。
-- 字幕：EN 96 白粗体 pos(960,964)、ZH 80 金 #FFC61A
+- 字幕横屏：EN 96 白粗体 pos(960,964)、ZH 80 金 #FFC61A
   pos(960,1042)，一卡 EN1 行+ZH1 行，中文 ≤22 字，超宽按
   §9L 的 {\fs} 规则缩字号不换行；生词在字幕中黄粗高亮。
-- 生词栏：header「本集生词 N 个」66px (1200,100)，进度 i/N
+  字幕竖屏（§9，未经 §27 样片验证）：EN 64 白粗体锚点
+  y=1330、ZH 60 金 #F5D67B 锚点 y=1430，安全区 x=180..900、
+  行宽 ≤720px，EN/ZH 各 ≤2 行、超长按从句拆卡；横竖字号
+  颜色不得互串。
+- 生词栏横屏：header「本集生词 N 个」66px (1200,100)，进度 i/N
   64px 金右对齐 x=1870；5 行窗、当前词在底行，pitch 144，
   行1 EN y=200；EN 72 绿 #6EC88C（当前 82 金粗，长词/短语
   57/62），ZH 64 白（当前 70 金），音标单斜杠在释义后，
   ×N 57 灰（当前 64 金）右对齐 x=1870；选中条只包 EN+ZH
   （y_en−68..+50，x 1190..1880，深色半透明），dots 22pt
   锚点 y_en+74、墨迹 +57..+70，在条下方不压条不压下一行。
-  首帧即显面板、首词预选金，进度必须到 N/N。
+  首帧即显面板、首词预选金，进度必须到 N/N。生词栏竖屏
+  （§7b/§9，未经 §27 样片验证）：4 行窗、两行式（EN+×N /
+  ZH+音标），面板顶 y=180、行距 100、首行 EN y=240，当前词
+  EN+ZH+×N 同转金、无背景条；访谈画面 1080x608 顶边 y=610。
 - 教学卡横屏（clipper.make_teaching_card_landscape）：深蓝渐变
   底 (8,14,38)→(26,44,96)；左上「短语 i / N」36px 灰
   (96,64)；目标短语金 #FFD700 粗体 96px（超宽缩至 ≥48）
@@ -4214,12 +4230,18 @@ a number.
   「生词练习 i / N」36px 灰；题面白粗 80px 居中 y=380
   （模板「第 N 题：{中文意思}，英文怎么说？」），男声报题后
   停顿约 3 秒，亮答案金粗 96px y=620 + Aria 朗读；每题
-  约 8–10 秒。竖屏同内容按竖卡安全区排。
+  约 8–10 秒。竖屏练习卡（横版等比推导，未经样片验证）：
+  同渐变底，文字 x72..880、y≤1560；「生词练习 i/N」36px 灰
+  (72,180)，题面白粗 64px 左排 y=520（超宽折行、行距 96），
+  答案金粗 84px y=900。
 - 回顾卡（make_teaching_review_card_landscape）：「本期短语
   回顾」Serif 粗 64px (96,72)；每条英文金粗 56px 左列
   x=96、中文释义白 44px 列 x=1220（x=1280/46px 会裁字，
-  已实测修正），行距 150；停留约 6 秒配回顾旁白。
-- §14c 复习屏：见 §14c（3 列×6 行、每页 18 条、5 秒/页、
+  已实测修正），行距 150；停留约 6 秒配回顾旁白。竖屏回顾
+  卡（横版等比推导，未经样片验证）：标题 Serif 粗 56px
+  (72,180)，每条英文金粗 52px x=72、中文释义白 44px 下一行
+  x=72，条距 170，文字 x≤880；来源行在卡底部 y≈1500 小灰字。
+- §14c 复习屏（仅横屏；竖屏回顾卡后直接结束，§27e）：见 §14c（3 列×6 行、每页 18 条、5 秒/页、
   来源行末页底部）；函数 make_review_card_landscape /
   make_outro_review_landscape。
 - 字体：PIL 文字一律 _cjk_font 取 Noto CJK SC（.ttc index=2），
@@ -4228,7 +4250,8 @@ a number.
   「Noto Sans SC」同族可替，须验证简体字形）。
 - 封面：横 4:3 1200x900、竖 3:4 900x1200（或 1080x1440
   同比例），各按自身版式重排（§27f）；文案层级 §11
-  （kicker 嘉宾·话题金小字、大标题两行、副标白字带生词数、
+  （kicker 嘉宾·话题金小字、大标题两行、副标白字带生词数
+  （有集数时带集数，§11）、
   账号徽章，横竖元素一致）；真人实拍帧、头部完整、logo
   不擦；文字安全区：竖版左右边距 ≥70px、上下避 130px
   裁切区，提交前模拟裁切查文字完整。
