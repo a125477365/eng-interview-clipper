@@ -1,359 +1,202 @@
-# Daily-Life English Cartoon Muse Generation for 12-Year-Old Learners
-
-> Project baseline updated 2026-12-05: this Skill now governs a comprehensive everyday-English animation series for a 12-year-old student. Muse's own video model remains the primary and only generation route. Older kindergarten-age curriculum assumptions and shot-specific rules that conflict with this baseline have been replaced. The directory name `kids_cartoon_kaggle/` is legacy.
-
-## Plan the batch before you start it
-
-- There is no Kaggle session, no GPU queue, no idle death after 30 minutes, no model download, and no 30-minute restart cost. Do not plan, quote, or wait for any of those.
-
-- Gather every file, reference image and prompt before you start so a batch never waits on a missing input.
-
-- Muse generates at most 6 videos per user message, so split an episode into batches of up to 6 atomic clips and verify each batch before the next. Do the opening clip first (Gate 2), verify it, then continue with the remaining clips in batches. A multi-speaker scene normally uses one generation when reliable; shot/reverse-shot is a fallback and its extra generations must be included in the batch budget.
-- **Multi-episode production is strictly one episode at a time.** When several episodes are due in one production cycle, process them in episode order and complete the full loop for one episode before starting the next: script (if missing) → generate → assemble → verify → submit with that episode's correct publish date → verify the submission and update state → only then start the next episode. Do not generate all episodes first, do not produce episodes in parallel, and do not skip an unfinished episode to work on a later one. The coordinator personally generates ZERO videos; each episode is produced in its own independent generation batch (its own worker/message) so one episode cannot consume the generation budget of the next. If an episode fails or gets stuck, stop at that episode, report/notify as instructed, and do not start or submit later episodes until it is resolved.
+# 实用英语｜AI 真人老师居家实用英语 Muse 生成 Skill
+
+> 定版依据（用户 2026-12-13 决定）：「跟着灰灰学英语」系列停止，不再制作新集；全面改成学而思橙橙《在家就可以和宝贝说的实用英语》那种形式——竖屏、单名 AI 真人老师在真实生活场景里用一条动作链教 8 句英语、挖空猜词倒计时、结尾汇总卡。新合集名「实用英语」，从第 1 集重新编号。已发布的灰灰 EP001–EP006 保留不动（EP004–EP006 于 2026-12-14/15/16 18:00 发布完），不删除、不重拍、不替换。
+> 本 skill 只写通用规则，不写单集剧情；具体台词、道具、集数只出现在单集剧本里。本 skill 必须自包含：任何 agent 只看本文件即可按同等质量制作。目录名 `kids_cartoon_kaggle/` 是历史遗留。
+> 推进节奏（用户 2026-12-13 决定）：先做 1 集样片验证（厨房篇），用户批准后才量产；样片批准前不批量制作、不把本 skill 的量产节奏当作已启动。
 
-- Quota is Muse's overall weekly usage, not a Kaggle account quota. Do not quote a Kaggle quota, account, or GPU hours.
+## 1. 批量生产与协调规则（硬规则）
 
-- Never start a batch that waits on a user click.
+- 没有 Kaggle 会话、GPU 队列、模型下载或重启成本，不要计划、报价或等待这些。视频生成额度是 Muse 的整体用量；不要引用任何外部平台额度。
+- 开批前备齐全部文件、参考图和提示词，批次不得等缺失输入；不得启动需要用户点击才能继续的批次。
+- **多集生产严格一集一集做。** 一个生产周期内有多集时，按集数顺序逐集完成完整闭环后才开始下一集：剧本（缺则先写）→ 生成 → 组装 → 验收 → 按该集正确的发布日期提交 → 后台回读确认并更新状态 → 然后才开始下一集。禁止全部生成完再提交，禁止多集并行，禁止跳过未完成集先做后面的。
+- **协调者本人生成零个视频。** 每集由独立的制作批次（独立 worker/消息）完成，避免一集吃掉下一集的生成预算。
+- **每批最多 6 次成功视频生成——这是每批/每个 worker 的上限，不是每集总上限。** 一集 8 句＝8 个生成段，分两批（如 6＋2）；修复重拍进新的顺序批次。总生成次数超过 6 本身不算失败，也绝不能成为组装/提交拒收段的理由。
+- **失败停集、不跳集。** 某集失败或卡住时停在该集，不开始、不提交后面的集；按通知规则汇报，解决后再续。
+- **失败通知（用户 2026-12-05 决定）：** 制作或提交失败/卡住时，发邮件到 125477365@qq.com 并在对话汇报；成功不发邮件，只在对话汇报。用户不会登录后台检查。
+- 每周量产节奏（样片批准后生效）：每周六逐集制作下一批 7 集并逐集提交，分别选下周日至周六每天 18:00（Asia/Singapore）发布，一天一集。样片批准前，周任务只做样片 1 集；样片等用户批准期间不生成、不提交新集。
 
-## Single-command continuation and project-state protocol — mandatory
+## 2. 项目状态与续做协议
+
+- 状态文件是生产依据，不是可选笔记：`EPISODE_STATUS.md`（集数与完成状态）、`VOCABULARY_MASTER.csv`（词表主表）、`VOCABULARY_REVIEW_LEDGER.csv`（复现台账）。旧 `EPISODE_ROADMAP.csv` / `SERIES_MASTER_PLAN.md` 是灰灰系列的历史规划，其词表可按生活场景重新分配复用，但旧集号顺序（EP007 起）已作废，不得照旧集号续做。
+- 用户说「按 Skill 继续生成下一集」或等价短指令时，不要让用户重述受众、人物、词数、形式等要求，自动套用本 skill 全部规则；从 `EPISODE_STATUS.md` 确定下一集（先续最低集号的未完成集，其次写最低集号的未写剧本），绝不悄悄跳集。
+- **词汇台账机制保留：** 每集 6 个关键词为本集新词，写入主表（英文、中文、场景、首教集数、例句）；已学词要在后续集的动作句和句中自然复现并记入复现台账（实际台词与集数）。灰灰 EP001–EP006 已教的 18 个词（alarm clock / blanket / pillow / bed / bedside table / slippers / toothbrush / toothpaste / faucet / school uniform / hanger / socks / bowl / cereal / milk / backpack / notebook / pencil case）计入已学，不得再当新词正式教，但可自然复现。旧路线图未教的词按场景重新分配，不照搬旧顺序；发现重复或不合适的词，用同类备用词替换并同步更新主表与台账后再写剧本。
+- 每集完成后更新 `EPISODE_STATUS.md`、词汇主表、复现台账和该集剧本状态。
+- 若当前环境没有 Muse 视频生成能力，只产出完整剧本与制作包，状态标「未生成」并明说；绝不把只有剧本说成已生成视频。
 
-- Current roadmap structure: Day 1 has 13 episodes (EP001–EP013) because the existing EP001 hands off to a separate slippers episode; Days 2–12 currently have 12 episodes each (EP014–EP145). The 24-episode extension pool is EP146–EP169. Do not force the old “12 episodes every day” assumption where it contradicts EP001's already scripted continuity.
-
-- The files `SERIES_MASTER_PLAN.md`, `EPISODE_ROADMAP.csv`, `VOCABULARY_MASTER.csv`, `VOCABULARY_REVIEW_LEDGER.csv` and `EPISODE_STATUS.md` are required project state, not optional notes. They are the source of truth for episode order, target-word allocation, future recurrence and completion state. Read them before continuing production.
-- When the user says “按 Skill 继续生成下一集”, “继续下一集” or an equivalent short command, do not ask them to restate age, character designs, word count, dialogue density, object coverage, pacing, voice or production requirements. Apply all approved project rules automatically.
-- Determine the next work item from `EPISODE_STATUS.md`: first resume the lowest-numbered episode whose script exists but video generation/verification is incomplete; otherwise select the lowest-numbered planned episode with no complete script. Never skip an unfinished episode silently.
-- Pull that episode's exact 2–5 new target words from `EPISODE_ROADMAP.csv` and `VOCABULARY_MASTER.csv`. Do not invent replacements casually, do not teach previously taught words as new, and do not alter the series target allocation. If a genuine duplicate or unsuitable term is found, replace it only with a reserved same-category term, then update every master and review ledger before writing the script.
-- Retrieve all review words due in that episode from `VOCABULARY_REVIEW_LEDGER.csv`. Use them naturally in story dialogue and record the exact spoken line and shot after the episode script is written. A review item must not be counted among the episode's new words.
-- Every useful target object must be spoken by a character in the story dialogue of its assigned first-teaching episode, be visible in the related shot, have an accurate Chinese translation, and appear in that episode's review. The master must record later review episodes; each later script must include a natural spoken reuse and the ledger must record the actual line.
-- Standard 10-second story clips normally contain 3–5 connected spoken turns and about 14–18 English words total, with replies that respond to one another. Natural delivery is the priority. Measure the speech burst: aim around 0.4–0.55 seconds per spoken word; above 0.7 seconds per word is too slow and must be corrected. Do not make dialogue unnaturally fast to satisfy a quota.
-- Standard teaching clip: about 9.5–9.8 seconds. Usually teach 3 short/easy target items per clip; use 2 when pronunciation/compound complexity requires it. If an episode has 4–5 target items, use two teaching clips. Never omit a target item from the review.
-- Design standard episodes to fit within 6 successful Muse video generations per user instruction when feasible. Muse's limit is at most 6 successful video generations per user message. If a required quality fallback exceeds that, report the exact remaining work and continue only within the supported batch limits; do not claim the episode is complete.
-- If a Muse video-generation connector is unavailable in the current environment, produce the complete script and production package, mark video status “not generated”, and say so explicitly. Never claim a video was created when only a script exists.
-- After each episode, update `EPISODE_STATUS.md`, `VOCABULARY_MASTER.csv`, `VOCABULARY_REVIEW_LEDGER.csv` and the relevant episode script. Preserve previous canonical character profiles and ages; target audience age and narrative situation never alter them.
-
-## Series scope and teaching goals
-
-- Target learner: a student around 12 years old. Use natural, age-appropriate everyday American English that a middle-school student could realistically hear and say. Do not write for kindergarten children or limit the series to US Grade 3 language.
-- **Three age fields are independent and must never be conflated:** (1) target viewing/learning age describes the audience (around age 12); (2) canonical character/visual age is the age already established in the original character bible and reference images (immutable unless the user explicitly changes it); (3) narrative age is the age or role a character occupies in a particular story, recorded separately in that episode's metadata. Never age up, age down, redesign or reinterpret a character because the audience or narrative role is different. Huihui's original character age remains about 7 and Ningning's remains about 4 unless the user explicitly changes the character bible.
-- **The series is a sequence of multi-episode day arcs, not one episode per whole day.** A realistic day runs from waking to bedtime, but its routine is distributed across as many episodes as the story needs. For example, Day 1 may use several episodes for waking, getting out of bed, bathroom routines, dressing, breakfast, leaving home, commuting, school, lunch, after-school activities, dinner and bedtime. Do not try to teach every morning object or expression in one “morning episode”.
-- **The series continues across many days.** After one day arc reaches bedtime, a later arc may begin again the next morning and continue through another day. Revisit the same everyday routines with a different small event, problem, weather condition, family interaction, school task or friend interaction. Previously taught words return naturally; each episode introduces only its own 2–5 new target vocabulary items. Aim for an average of about 3 new items per episode across the series. Repetition across days is a deliberate learning feature, not unwanted duplication.
-- There is no fixed final episode count and no fixed number of episodes per day. Keep a living episode roadmap and coverage matrix. Episode numbering follows the story order; day/arc labels are separate metadata (e.g. Day 1, Morning; Day 1, Afternoon; Day 2, Morning).
-- **An episode is one meaningful everyday micro-situation, not an entire life stage and not one tiny physical action.** It has one main communication goal and one small problem, decision or interaction. Combine several connected actions into the episode. Do not stretch a simple action into a whole episode, but also do not cram an entire morning into one episode.
-- The goal is practical communication, not a collection of isolated word lists. Each episode shows a recognizable real-life situation, the objects involved, what the student needs to communicate, the response and the outcome.
-- **New vocabulary rule: each episode must formally teach 2–5 new target vocabulary items, with about 3 per episode as the series-wide planning average.** The episode's selected 2–5 items are the only words formally taught as new in that episode. Do not teach 10, 15 or 20 new words in one episode. Do not turn incidental words in dialogue or objects in the background into extra target words. Reuse previously taught vocabulary naturally. Choose the number within the 2–5 range according to the story's natural learning load; never pad the episode with irrelevant objects or unnatural dialogue just to reach a count.
-- Count a lexicalized multiword term such as “alarm clock”, “school uniform” or “class schedule” as one target vocabulary item when it names one concept. A phrase or sentence pattern is tracked separately in the dialogue/function bank, not counted as a vocabulary item. Inflections link to the same lemma unless they have a genuinely different meaning.
-- **Eight mandatory episode-design rules:** (1) teach 2–5 new target vocabulary items per episode; aim for an average of about 3 across the series; (2) build each episode around one complete, satisfying micro-story, never one isolated action; (3) within a day arc, story time and events must move forward rather than remaining in the same time slot merely to teach more words; (4) distribute episodes sensibly across morning, daytime, afternoon and evening according to story pacing; (5) later day arcs may begin again in the morning, but must introduce new events and communication needs; (6) previously taught words must recur naturally in later dialogue; (7) every useful target object in the Object Master must be formally taught in at least one assigned episode and its English name must be spoken in that episode's story dialogue; (8) every episode script must include the complete spoken dialogue with speaker labels and Chinese translations for every communicative scene, not just action descriptions. These eight rules override any older conflicting episode-planning guidance in this file.
-
-## Write the episode script
-
-- **Episode scope:** choose one manageable micro-situation with one communication objective. A full morning, school day or evening routine is a multi-episode arc. For example, waking, finding slippers, checking the weather, waiting for the bathroom, brushing teeth, choosing clothes and packing a school bag are separate possible episodes within the same morning arc; they are not all crammed into EP001. A later day may begin again with a morning routine and use a different story problem.
-- **Daily-cycle continuity:** every episode carries `Day/Arc`, `Time of day`, `Previous episode state` and `Next episode handoff` metadata. Keep chronological order within a day arc. Each successive episode on the same day should normally advance the clock, location, task or consequence; do not create many episodes that leave the story stuck in the same morning moment. Distribute the day's episodes across morning, daytime, afternoon and evening according to natural pacing. When a later day begins, reset time-of-day and routine state naturally, but retain character relationships and previously learned vocabulary. Do not assume that once “morning” has been covered it is permanently closed; a new day may return to morning with a different event and new dialogue.
-
-- An episode is a sequence of logical story scenes, each broken into atomic Muse generation clips. The opening may be a silent visual hook with the announcement. Every other scene that contains a realistic opportunity to communicate MUST include the exact spoken English dialogue and a clear Chinese translation. Action-only scenes are permitted only for a purposeful visual beat with no natural communication; they must be rare and should not be used just to fill time.
-- A storyboard row is incomplete unless it includes: shot/segment number; Muse generation count; target duration; full action and visual timeline; every spoken line with speaker name; exact English dialogue; matching Chinese translation; delivery/emotion; vocabulary and visible objects; and continuity/verification notes. Never submit a storyboard that lists only actions without dialogue.
-- Every line of dialogue must be natural, useful in real life, age-appropriate for a 12-year-old, and tied to the action on screen. If a character is looking for glasses, the dialogue should concern the glasses; if the character is brushing teeth, the dialogue should relate to brushing, the sink, toothpaste, timing, or the next step. Do not place unrelated lines over an action.
-- **Conversational continuity for 10-second clips:** a normal dialogue clip should usually contain **3–5 short spoken turns** (preferably an A–B–A–B exchange, or an equivalent natural back-and-forth), with a target of roughly **14–18 spoken words in total**, while linked physical actions happen at the same time. The purpose is to make the clip sound like a real conversation, not one isolated sentence or two unrelated lines. Each reply should respond to, clarify, answer, or naturally advance the previous line. Carry the conversation across adjacent clips when a scene needs more time; the next clip must pick up from the previous exchange without restarting or repeating the same information. This is a pacing target, not a quota: use fewer turns for an urgent reaction, emotionally important pause, complex physical action, or genuinely brief exchange; use slightly more only when the speech still sounds natural. Do not add filler, unrelated lines, or artificial repetitions just to reach a line count. Never make characters speak unnaturally fast to fit 10 seconds.
-- Do not enforce a universal seven-word sentence limit. Most everyday lines will be concise, but allow complete natural sentences of varied lengths. Use clarification, explanation, reasons, polite requests, refusals, disagreement, apologies, emotional language, health descriptions, safety language and conversation-repair expressions where the situation requires them.
-- Do not ban negative grammar or vocabulary. Students must learn to say things such as “I don't understand”, “I don't feel well”, “I can't find my phone”, “Please stop”, “I don't agree”, and “That's not what I meant”. These are essential everyday communication and self-advocacy. Keep the values healthy: no bullying, humiliation, cruelty, harmful instruction or successful deception.
-- Maintain a vocabulary master, an object master and a dialogue/function master. Track canonical forms, Chinese meanings, category, difficulty, first visual appearance, first incidental spoken exposure, assigned formal target-teaching episode, exact in-story target-teaching dialogue ID/quotation, end-review appearance, later review episodes, example sentences and related expressions. Distinguish an incidental early mention from the episode that formally teaches the item. Do not count inflections as separate headwords without linking them to the base form.
-- **NON-NEGOTIABLE SPOKEN-OBJECT-COVERAGE RULE:** A useful, teachable object must not be treated as learned merely because it appears in the picture, is pointed at, is labeled on a board, or is named only in the end-of-episode vocabulary review. Its English name must be spoken naturally by a character in the story dialogue of at least one assigned episode. The corresponding Chinese meaning must be documented in the subtitle/script record, and the object must be visibly identifiable before or as it is named. The episode's review lesson then reinforces it; the review lesson does NOT replace the in-story spoken use.
-- Every useful object in the series Object Master must have an assigned **formal target-teaching episode**. Its English name must be spoken naturally in story dialogue in that assigned episode, shown clearly, translated, and included in that episode’s review. It may be mentioned incidentally in an earlier episode, but that earlier mention does not count as formal teaching unless it is one of that episode’s 2–5 selected target items and is reviewed there. If it is not suitable for the current episode, assign a future episode and record the planned scene/context and at least one natural sample line. Do not leave it as “shown only”, “maybe later”, or an unassigned backlog item.
-- For every episode, audit each recognizable functional/teachable object in its visual inventory and classify it as one of: (A) **spoken and taught in this episode** — exact English noun/compound occurs in a story line and in the review; (B) **spoken as a previously learned item** — exact name occurs naturally in dialogue but is not retaught as new; or (C) **visible continuity/decor prop scheduled for a named future episode** — record the future episode number and planned spoken use. Decorative details that are not useful vocabulary (for example, a non-distinct wall texture) may remain scenery, but recurring recognizable objects and all functional objects must be covered by A, B or C.
-- **Do not count a prop as dialogue coverage when the character only says “it”, “that”, “this one”, or points at it.** At least one natural story line in the assigned first-teaching episode must say the actual English object name, such as “Where is my toothbrush?”, “Put the notebook in your backpack”, or “The alarm clock says seven fifteen.” Articles, possessives, plural forms and natural compounds are acceptable. If the item has multiple common names, register the chosen teaching form and aliases in the Object Master.
-- Vocabulary records must include (a) the episode’s 2–5 new target items, (b) useful previously taught words reused in dialogue, (c) incidental new exposures, and (d) all recognizable functional objects in the visual inventory. Each new target item must be spoken by a character in story dialogue, shown in the connected shot, translated in the subtitle script, and reviewed at the end. Incidental exposures and visible objects not formally taught in this episode must be logged separately and assigned a named future formal teaching episode with a planned dialogue line. Do not silently omit a visible, named or recurring object from the inventory.
-- **NEW-VOCABULARY DENSITY — NON-NEGOTIABLE:** Each episode formally teaches **2–5 new target vocabulary items**, with a planning average of about **3 per episode** across the series. Do not hide extra target items inside word groups or the end review. Incidental vocabulary may occur naturally in the story but is not formally taught in that episode. Across N episodes, estimate the initial target-entry plan at about 3 × N, then calculate the actual total from each episode's selected 2–5 items after duplicate/alias consolidation in the master vocabulary database. Never promise a fixed total series vocabulary before the episode roadmap and deduplication are complete.
-- Count a lexicalized multiword term such as “alarm clock”, “school uniform” or “class schedule” as one target vocabulary entry when it names one concept. Record its full canonical form; do not count each token in that term as a separate teaching target. Count a phrase or sentence pattern separately in the dialogue/function bank, not as a new vocabulary item. Inflections (e.g. “brush”, “brushes”, “brushing”) link to the same lemma unless they have a genuinely different meaning.
-- Separate **new target vocabulary** from **incidental exposure**. A story may naturally contain more words than the episode's 2–5 formally taught target items. Incidental words may appear in dialogue because the situation requires them, but they are not counted as new targets, must not all be given equal emphasis or placed on the end-review board, and must be logged for a later formal teaching episode when they are useful vocabulary. Record first incidental spoken exposure separately from the assigned formal target-teaching episode.
-- Reuse previously taught words naturally in later episodes. The end-of-episode vocabulary review teaches only that episode’s selected 2–5 new target items, not every noun that happened to appear in the scene. Prior vocabulary can appear in story dialogue without being retaught as new.
-- Each episode normally highlights 1–2 key sentence patterns or communication functions, with other natural lines supporting the scene. Reuse them naturally in the story and in later episodes with different objects, people and circumstances. Do not force a fixed sentence pattern into unrelated scenes.
-- Each episode follows a compact, coherent micro-story: opening hook; one everyday situation/problem; a few natural exchanges; an attempt or small complication; resolution; and a short final review lesson. Do not resolve an entire day in one episode. Count the story in logical beats and generation clips, not by imposing an arbitrary number of actions or lines.
-- Picture first, then dialogue: when a new concrete object is named, show it clearly before or as the line identifies it. Every named concrete object must be visible in that shot or in a clearly connected preceding shot. **The picture never substitutes for the word:** every target object assigned to an episode must also be named aloud in a natural story line; an attractive visual-only montage is not vocabulary teaching.
-- Every episode ends with a review lesson that teaches its target vocabulary and key sentences. This teaching segment is separate from story dialogue and is not counted as a normal conversational scene.
-- **Review-lesson format (locked):** Tiaotiao teaches the review lesson standing at a small blackboard, holding a thin wooden pointer stick in her paw. The blackboard displays the teaching content — the target words (English with Chinese) for the vocabulary review, or the key sentence (English with Chinese) for the sentence practice — written clearly and legibly as part of the scene. This is the ONE exception to "no text in the picture": the blackboard text must be spelled correctly and legible. She points the pointer at the line or picture card she is teaching as she says each word — the pointer tip aims at the item being taught. The pointer must be visible in her paw in every frame of the review lesson. This format carries over from the earlier series (where Tiaotiao taught at the blackboard with a pointer and the words written on it); it was missing from this skill and caused review shots to be generated without the blackboard and pointer. Pointer sync does not converge by prompt wording alone — the model tends to start the pointer on the wrong line and drift it downward across the lines, and rewording does not fix it across takes. Verify pointer position on frames at least every second, with finer sampling around line transitions, BEFORE assembly. If the pointer is on the wrong line or off the board while a word is being taught, that take is rejected: never assemble or submit it as-is. The mandatory repair is to split the review lesson into one generation per line (each segment teaches one line with the pointer held on that line the whole segment) and assemble the segments; small visual jumps at the cuts are acceptable. Plan generation budget for this repair, or continue it in a fresh generation batch — a wrong pointer is a quality failure, not an acceptable deviation. Blackboard Chinese must be Simplified Chinese characters only; explicitly prompt for simplified glyphs and check every character on frames, because the model may render traditional forms. If a traditional glyph persists after a retry, report it as a known deviation rather than claiming the board text is fully correct.
-- **10-second vocabulary-teaching density:** a normal 9.5–9.8-second teaching clip should usually cover **3 short/easy target vocabulary items** when the episode has three new words. For each item, show the matching object/picture, say the English term, then its Chinese meaning, with a short natural pause; add accurate English/Chinese text overlays in post-production. Do not leave a clip teaching only 2 simple words when 3 can be covered clearly and comfortably.
-- Do not overpack teaching clips. For 4–5 new items, use 2 teaching clips (normally 3 + 1/2, adjusted for word length and pronunciation difficulty). For long multiword terms, unfamiliar pronunciation or visually complex objects, 2 items in one 10-second clip may be appropriate. For an episode with only 2 new items, teach both clearly and use any remaining time for a meaningful listen-and-recall/use-in-a-short-sentence practice, not filler or unnecessary repeated explanations.
-- The teaching voice must remain natural and child-friendly. Never speed up speech unnaturally just to fit 3 items. The 3-items-per-10-seconds rule is a normal target, not a rigid quota; prioritize correct pronunciation, comprehension and clear picture-to-word matching. Every target item must be reviewed at least once. Teach key expressions in a separate short practice clip or a distinct practice beat; do not displace one of the episode's target words from the vocabulary review.
-- Do not use a pinned-comment multiple-choice quiz. No static end card is required; finish cleanly on the teaching or final story shot.
-- Humor should come from harmless misunderstanding, reversal, exaggerated expression or light physical comedy. Avoid injury, fear, humiliation and cruel behavior. Positive qualities such as responsibility, honesty, kindness, cooperation and self-advocacy should appear naturally rather than as a lecture.
-- Maintain a multi-day chronological map and an episode coverage matrix. One day arc spans multiple episodes from morning through bedtime; later day arcs may revisit the same sequence with new situations. Multiple episodes may happen in the same room or school area, but each must have a distinct communication goal and meaningful micro-problem. Do not create filler episodes by splitting one tiny action into a standalone episode; combine connected actions into a coherent scene. Conversely, do not compress several separate life situations into one overloaded episode.
-- Suggested story-function coverage includes: greetings; introductions; asking for information; time and schedules; locations and directions; requests; permission; needs and preferences; opinions and agreement/disagreement; reasons and explanations; uncertainty; clarification and repetition; misunderstanding repair; gratitude and apology; invitations and refusals; emotions and boundaries; problem-solving; asking for help; health and safety; schoolwork; digital communication; shopping; plans and changes; and social conversation.
-- A script document must contain: episode metadata; learning objectives; target vocabulary; complete object inventory; target dialogue functions; exact subtitle script (EN + ZH); character set and voice anchors; scene map and prop layout; generation budget; one record per Muse clip with detailed time-coded action, dialogue, prompt and checks; review-lesson script; subtitle timing plan; and a coverage/continuity audit.
-
-## 10-second generation planning — mandatory
-
-- Muse generations are approximately 10 seconds each. There is no reliable formal duration setting. Design each atomic generation clip to use almost all of that duration, normally targeting 9.5–9.8 seconds (default 9.7 seconds), leaving only a small assembly margin.
-- One Muse generation is one atomic production clip. A logical story beat may use 2 or more clips; if so, show the breakdown (for example, Shot 03-A and Shot 03-B), the number of generations and the combined target duration. A 2-clip beat normally targets about 19.0–19.6 seconds; a 3-clip beat about 28.5–29.4 seconds. Each individual clip still needs its own prompt, action timeline and dialogue.
-- Plan the generation count before finalizing dialogue. Do not assume that “one action = one generation”. Combine multiple adjacent, causally connected actions into the same 9.5–9.8-second clip. For example, turning off an alarm takes only a moment and must be combined with waking, checking the time or getting out of bed; it must not be stretched into a standalone 10-second clip.
-- Each clip should normally contain 2–4 linked actions, with dialogue integrated into the actions when people would naturally speak. Avoid idle standing, repeated gestures, empty pauses and invented actions used only to fill 10 seconds.
-- If an action sequence naturally needs longer than one clip, split it at a meaningful story beat, not in the middle of a sentence, object handoff or essential movement. Do not create redundant establishing/closing clips unless continuity or model reliability requires them.
-- Target 9.5–9.8 seconds for every clip in the script. At assembly, inspect the actual generated duration and trim only the small excess or defective frames. Do not assume the source file is exactly 10 seconds, and do not cut meaningful action or dialogue to force a duration.
-- The opening announcement may occupy the beginning of the opening clip. Its timing is measured from the actual announcement audio; keep the established pause after it before story dialogue begins.
-- Every episode script must include a generation budget showing logical shot count, atomic Muse generation count, target duration per clip, combined story duration, teaching duration and total episode duration.
-
-## Use Muse's own video model as the only model
-
-- Use Muse's own video generation (`media.generate_video`) as the only model. Do not use Kaggle, MiniMax H3 Turbo, LTX-2.5, or any other external video model as the primary route.
-
-- One atomic production clip normally equals one Muse generation. Multiple speakers do NOT automatically require one generation per line. Default to a single coherent clip with the speaking characters shown together in a clear medium shot when mouth synchronization is reliable. Use shot/reverse-shot only when a multi-speaker generation fails speaker/mouth verification or when the action genuinely requires separate views. Record all extra generations in the budget.
-
-- **TRUE LANDSCAPE ONLY (user, 2026-12-12): every generated clip must be native landscape 16:9 with the scene filling the whole frame.** State "true 16:9 landscape, wider than tall, full-frame composition" in every image/video prompt and use a 16:9 first-frame still. A portrait, square, or near-square generation is a REJECTED take: regenerate it in a fresh batch. Never rescue it with blurred side fill, pillarboxing, letterboxing, stretching, or a crop that cuts heads/props/blackboard text. A 1280×720 file whose picture is a portrait image in the middle with blurred sides is NOT landscape and must never be assembled or submitted. Verify both pixel dimensions AND full-frame picture content on frames before assembly.
-
-- At most 6 videos per user message (successful calls only). A request needing more than 6 must be split across messages; never promise a whole episode in one message.
-
-- The speaking voice and lip movement are generated together by the model. Do not generate a silent picture and add separate dubbing as a finished shot.
-
-## Write the prompt the Muse way
-
-- One combined prompt per shot. Put the picture, the speaker order with voice anchors, the dialogue in quotes, the sound effects, and the ambient sound in the same prompt. There are no separate H3 structured fields (Scene/action, Spoken line, Language, Sound effects, Background music) in the Muse route.
-
-- Dialogue is quoted exactly in the prompt, each line spoken once, and only the characters in the shot speak. Any introduction written before a quoted line can be spoken aloud by the model, so do not write introductions to the dialogue.
-
-- Speaker order and voice anchors go in the prompt, for example "The white little animal speaks first, in a voice like young Nala... The tiger answers sleepily..., in a voice like young Simba..."
-
-- The prompt carries the picture, the speaker order with voice anchors, the lighting, the exact dialogue, sound effects and a fixed closing instruction appropriate to the shot. Do not force every shot to be wide: prefer a stable medium or medium-wide frame with the speaker(s) large and the action readable. State that the camera framing stays stable unless movement is deliberately scripted. Verify framing on every clip.
-
-- Lighting must suit the actual time and place while preserving the series look: daytime uses bright, even, warm natural light; morning/evening interiors use soft warm practical light; night interiors remain safely and clearly illuminated without frightening darkness. Avoid harsh directional beams, crushed shadows, dark corners and vignettes. Keep saturated warm colors and sharp HD details. Do NOT use the word "flat" as a lighting instruction.
-
-- For daytime scenes, describe sunlight as soft, diffused warm light, not a hard directional beam. For night scenes, use soft, warm indoor lamps or street lighting with enough visibility to read expressions and actions. If a clip is too dark, report it and correct only the affected clip; do not silently re-grade all other shots.
-
-- Sound effects follow the script. Do not ask the model for background music; music is added at assembly.
-
-- Describe every animal in full in every shot's prompt, and keep only one of each animal in the whole episode.
-
-- Write "exactly ONE rabbit" in the prompt, not just "one rabbit": the model produced a duplicate rabbit in Shot 3 v8 and v22. Write Ningning as "only slightly chubby, NOT very fat" and place that phrase AFTER the bipedal instruction, never before it. Never write "slim" before "bipedal": Shot 3 v7 and v25 both regressed her into a QUADRUPED real goat when "slim" came before the bipedal wording. **Every close-up prompt must name the setting (the bedroom, the wardrobe, the mostly-closed curtains, the bed) — Shot 4 v1's Ningning close-up named only her and the model put her outdoors on grass; Shot 4 v2 anchored the bedroom and she stayed in it.**
-
-- Remove "standing" from the appearance block when the action is not standing, because appearance wording can override the action sentence.
-
-- When a clip's scripted dialogue is short relative to its duration, the model may add improvised sounds. Guard with "each line spoken once" and "only the named characters speak" in the prompt. Listen for unplanned vocalizations before accepting the clip.
-
-- When a line names a concrete thing, the picture must show it. If the line says apple, an apple is visible in the picture. It does not have to be held in the hand. Do not let a line be spoken over an unrelated picture.
-
-- In a sleepy scene, when a character is just woken up, the sleepiness must be visible in the action as well as the voice: slow heavy movements, eyelids barely open, a big yawn, rubbing the eyes, arms rising slowly overhead in a stretch. Never write energetic words such as "bright and energetic" in the same prompt as sleepiness, because they fight the performance. This applies only to sleepy scenes, not to other scenes.
-
-## First frames and reference images
-
-- Never use the previous shot's last frame directly as the next shot's first frame. For every shot from shot 2 onward, first regenerate an identical high-quality still from the previous shot's settled last frame with the image model, and use that regenerated still as the first-frame image input for the next shot.
-
-- The regenerated still keeps the same characters, poses, positions, room and props, and only raises the quality to the reference-image standard: lighting appropriate to the scene, clean saturated colors, sharp HD. Resize it to 1280x720 and show it to the user before the shot is dispatched. If the user does not answer within 1 minute, proceed on the assistant's own recommendation.
-- Generate the still from the previous shot's settled LAST frame, never from an earlier still. Bridging from the previous shot's first-frame still was tried for Shot 4 and rejected by the user: it is not the last frame, and the characters come out wrong.
-- **Curtains stay mostly closed until the scripted moment a character opens them:** still generations keep opening the curtains (Shot 4 still v1 came out with the curtains wide open and bright sunlight streaming in). Pin them with strong wording: "curtains stay mostly closed the whole time, they never open", "the curtains cover almost the whole window, only a narrow vertical gap in the middle", and "NO bright sunlight streaming through the window". Regenerate the still if the curtains open.
-- Keep the last frame's composition and framing in the still. Do NOT widen a close-up last frame into a full wide room shot: the image model redraws the scene, moves the characters, and breaks continuity. If the last frame is a close-up, the next shot's first frame stays a close-up with the same composition.
-- A character's size in the still must match how they look in the previous shot. Ningning drawn smaller than she appears in the previous shot was rejected by the user (Shot 4 still v1).
-- Re-render the still as a sharp high-definition image (the image model outputs 2048x1152 natively). A frame taken from the video is soft; the still must be re-rendered crisply, with fine fur detail, clear eye highlights, and no blur or compression artifacts. (2026-11-29: the user asked for the Shot 4 first frame to be re-rendered in HD for this reason.) Method: generate a new HD still with the image tool, using the previous shot's settled last frame as the reference — NOT a direct upscale of the 1280x720 frame. The generated still matches the last frame's composition closely (verify it), but it is a new rendering, not the original pixels. (2026-11-29: the user asked whether the first frame is a direct HD render of the last frame; no decision yet on switching to direct upscaling.)
-
-- The regenerated still gets closer to the reference look, but it cannot be pixel-identical to the last frame. Judge it by whether the characters, poses, and composition match and the quality is high, not by pixel equality.
-
-- Put only characters present at the opening in the first frame.
-
-- Check that the first frame expression matches the opening moment, with eyes closed when the character is asleep at the opening.
-
-- Verify the first-frame image is actually passed as an image input before you generate, because a run without it generates text-only with the wrong opening.
-
-- Pass reference images for every character who appears in the shot, together with the first frame. The first frame and the character images are both mandatory inputs for every shot. This replaces the earlier rule that reference images were only for characters who enter after the first frame.
-
-- Use an end-frame still as an extra image input when a shot needs both ends anchored. The opening shot uses a first-frame still and an end-frame still of the same static wide shot (Huihui asleep, then sitting up with his paw on the alarm clock), per the user's approval. The opening push-in is done at assembly, not by the video model.
-
-- Never crop a character out of a line still to remove them from the frame — the model invents the missing character (a cropped-out tiger came back as an ORANGE tiger instead of the white character). If a listener's mouth is open in the still, generate a NEW still with the listener's mouth closed instead of cropping them out. (This is about the still, not the video segment: cropping a character out of an assembled video segment is a separate fallback — see the background-character lesson below.)
-
-## Object permanence: nothing changes without a reason
-
-- The scene must behave like the real world. Every object has a defined place and remains there unless the script shows a character moving it. No object moves, changes, disappears or is replaced without a cause. Background drift is a defect; fix it when it affects story continuity or object identity.
-- **The original Huihui bedroom set is canonical and must not be deleted or redesigned:** a large light-wood bed on the LEFT with a blue blanket; a small light-wood bedside table next to the bed with ONE round red alarm clock on it; a window on the RIGHT wall with a white frame and light-blue curtains; a light-wood wardrobe beside the window; a light-wood door on the FAR RIGHT; a low light-wood bookshelf with colorful books near the door; a round soft warm-orange rug on the light-wood floor in the center; small framed children's drawings on the wall; and exactly three plush toys on the floor beside the bed, left to right: a beige plush bunny, a yellow plush duck and a blue plush starfish. The wall is warm cream and the floor is light wood. Do not remove, replace, reorder or redesign these established props.
-- Additional study or school-preparation props may be added only as supplements (for example, a small desk, chair, class schedule, notebooks, textbooks, pencil case, backpack or water bottle). They must not replace, relocate or conceal the canonical furniture, alarm clock, drawings, orange rug or three plush toys. Once added to the series room map, keep their positions consistent in later bedroom episodes.
-- The original curtains remain mostly closed until the scripted moment a character opens them. After they are opened, preserve that state in subsequent clips unless the script explicitly closes them.
-- Every prompt must name the established props that are visible or relevant to the action, including the three plush toys by name, count and order whenever the full room is visible. Do not list irrelevant props in excessive detail when they are outside the frame; do keep the room identity and essential continuity anchors clear.
-- First-frame and end-frame stills must preserve the same room geometry, prop identity, character positions and framing unless the script deliberately changes them. Verify important props in first, middle and last frames.
-- Object vocabulary must match the actual object shown. Do not use different English labels for the same prop unless the distinction is real (for example, wardrobe vs. closet depends on the intended variety of English; select one primary term and record alternatives in the vocabulary database).
-
-## Characters and picture style — canonical profiles are immutable
-
-- **No established character may be aged up, aged down, redesigned or silently restyled to match the target audience.** The target audience can be 12 years old while the character's canonical appearance age and the character's narrative age remain separate. Add new roles or temporary costume variants only as clearly identified supplements; never overwrite the original character bible, reference image, signature features, voice anchor or canonical age.
-- Keep the established visual style verbatim: 'Pixar-style cute 3D in the 小胖豹 style: chubby round bodies, big round heads (head about 1/3 of body height), short stubby limbs, huge round protruding eyes with highlights and clear irises, soft plush short fur with fluffy volume and no individual hair strands visible, bright saturated warm colors, bright, even, warm natural morning light throughout, no dark corners, no vignette, bright daylight, soft shadows, shallow depth of field, clean cinematic look; environments near-photorealistic 3D. 16:9 landscape, cheerful and warm.' For scenes at other times of day, adjust the scene's practical lighting without altering character identity or the established overall style. Keep an expression library and write each expression into the shot's action sentence.
-- **Character scale anchors — state age, height, build/weight impression, and proportions in EVERY prompt for every character on screen** (user, 2026-12-12), together with the reference image; relative height must be explicit when characters share a frame. Prompt scale anchors (visual equivalents, reference image wins on face/outfit): Dad adult, about 180 cm / 78 kg, tallest, broad soft adult build, head ~1/5 body height. Mom adult, about 165 cm / 58 kg, soft rounded adult build, head ~1/5. Huihui about 7 years old, about 112 cm / 21 kg, chubby round child build (not fat, belly not wider than reference), head ~1/3 body height, arms ~15% of height with paws at waist. Ningning about 4 years old, about 88 cm / 14 kg, only slightly chubby, clearly shorter and smaller-headed than Huihui, head ~1/3, arms ~15%. Tiaotiao small child rabbit, about 76 cm / 11 kg excluding ears, smallest of the three children, head ~1/3, arms ~15%. Never let a younger/smaller character match or exceed an older/taller one in the same frame; verify relative heights and head sizes on frames.
-- **Huihui (灰灰):** a white tiger with white fur and grey-black stripes; red vest with gold buttons, open at the front; red shorts; big round deep-blue eyes. His arms are SHORT and stubby like a chubby cartoon child: his paws end at his waist, well above his shorts; his arms are about 15% of his total height. He is about **7 years old** in the original character bible, strong, boyish, brave and friendly. His established catchphrases are “I can try!”, “Don't worry, I'm here!”, and “We are friends!” His canonical visual age remains about 7. If an episode assigns him a 12-year-old student's narrative role, record that only as the story role; do not change his canonical face, body proportions or visual age.
-- **Ningning (宁宁):** a white little goat character with white fur, a pink dress and pink scarf, small horns, and a bipedal human-like stance. Her arms are SHORT and stubby: her paws end at her waist, well above the hem of her dress, about 15% of her total height. She has NO beard, NO goatee and NO facial hair; her chin is clean, smooth white fur. She is Huihui's younger sister, about **4 years old** in the original character bible, gentle and curious, and she often asks “why”. Her voice is clearly a little girl's voice. Her original visual age, face, proportions and signature pink outfit must remain unchanged. In video prompts, retain the proven beard-safe wording: describe her as “a white little animal” with small curved horns and floppy ears rather than using the word “goat” where that wording causes the known artifact.
-- **Tiaotiao (跳跳):** exactly ONE white rabbit in the whole series; white fur, long upright ears with pink inner ears, pink bow headband and red dress; standing on two legs like a person. Her arms are short and stubby, with paws ending at her waist, well above the hem of her dress. Preserve her original face, proportions, bow and red dress. **Original speaking rule remains unchanged:** she does not speak in story shots; she appears visually and follows Ningning. She speaks in the final review lesson as the teaching character, and elsewhere only if the user explicitly approves an exception.
-- **Zhuangzhuang (壮壮):** a grey-blue little elephant with plain grey-blue skin and subtle wrinkles (smooth skin, NOT furry), big floppy ears and a long trunk in front; NO clothes and NO vest by design; clearly larger than the other animals; chubby round body, big round head, small round friendly eyes with highlights and a friendly smile; bipedal, standing on two legs with two arms.
-- **Pipi (皮皮):** a brown monkey with soft plush brown fur, a red cap and a long tail; no other clothes by design; huge round eyes with highlights, chubby round body, big round head and small round ears; bipedal, two arms and two legs.
-- **Dudu (嘟嘟):** a brown bear with soft plush brown fur, round chubby body, yellow cap and no other clothes by design; small round ears, huge round eyes with highlights and big round head; carries a honey pot; bipedal, two arms and two legs.
-- **Qiuqiu (球球):** a brown hedgehog with soft rounded spines (cute 3D, NOT sharp), carrying a small red apple, no clothes by design; huge round eyes with highlights, small round body, big round head and small round ears; bipedal, two arms and two legs.
-- **Huahua (花花):** a light-brown deer with soft plush fur, white spots and a flower crown, no clothes by design; huge round eyes with highlights, chubby round body, big round head and long legs; bipedal, two arms and two legs.
-- **Mom (妈妈):** appearance LOCKED 2026-12-05 (user-approved additive new design). Adult female white tigress: white fur with soft grey-black stripes, large round warm brown eyes with long lashes, gentle maternal smile, small pink nose, a small tuft of fur on her head with a tiny light-purple flower hairpin. Adult proportions — head about one-fifth of body height, longer torso, arms and legs than a child character; soft rounded adult body. She wears a soft lavender knee-length dress and a clean white apron. Voice anchor Sarabi. Reference image `mom_char_ref.png`. Note: EP001 originally used Mom for the wake-up, but on 2026-12-05 the user replaced her with Dad (Mom's wake-up shots were declined by the video tool 6 times); Mom does not appear in EP001. The locked design applies when she appears on screen in a later episode.
-- **Dad (爸爸):** appearance LOCKED 2026-12-05 (user-approved additive new design). Adult male white tiger, the tallest in the family: white fur with soft grey-black stripes (slightly bolder than Mom's), large round deep-blue eyes (like his son Huihui), warm fatherly smile, small pink nose, no beard, a small tuft of fur on his head. Adult proportions — head about one-fifth of body height, longer torso, arms and legs than a child character; soft rounded adult body, broader-shouldered than Mom. He wears a deep teal-blue long-sleeve shirt (sleeves rolled up) and dark brown trousers. Voice anchor Mufasa. Reference image `dad_char_ref.png`. In EP001 he is voice-only (off-screen) and is never shown; he does the wake-up in Shots 02–04.
-- **Adult roles:** Teacher, Grandma and Doctor retain their established voice anchors (Teacher—adult Nala; Grandma—older Sarabi; Doctor—Mufasa). Their original appearance descriptions were not fixed in the original character bible. Any proposed appearance for these roles is an additive new design, not a revision of an existing profile; label it as a proposal and obtain the required approval before using it as a locked reference.
-- Every character's clothes or intentional no-clothes design must be written out in each prompt. Temporary episode costumes may be added as wardrobe variants only when the plot requires them; they are additions to, not replacements for, the canonical character design and signature outfit. Record the costume state and continuity for every clip. Do not permanently replace Huihui's red vest/red shorts, Ningning's pink dress/pink scarf, Tiaotiao's red dress/pink bow or the deliberate no-clothes designs of the other characters.
-- Existing character reference images remain the visual source of truth: `huihui_char_ref.png`, `ningning_char_ref.png`, `tiaotiao_char_ref.png`, `mom_char_ref.png`, `dad_char_ref.png`. Preserve each reference's face shape, body width, head-to-body ratio, eye color, limb proportions and signature traits. If a new character has no reference image, generate a clearly marked supplementary reference in the established set style; do not modify or overwrite existing reference images.
-- Eyes remain very large perfect circles, with clear irises, black pupils and highlights. Huihui's irises are DEEP BLUE in every frame, never brown or amber. Preserve the same face shape, body width and head-to-body proportion as the reference. Do not make characters progressively larger, puffier, older-looking or younger-looking in later shots.
-- Count limbs and characters in every checked frame. Every bipedal character stands and moves on two legs like a person unless a specific safe action requires another pose.
-- Target look remains the established warm, bright, evenly lit and clean look. Do NOT add anti-cinema prompt wording; retain the original high-definition requirements.
-
-## Dialogue and voice
-
-- Dialogue is natural everyday American English suitable for a 12-year-old student. It should sound like things a real middle-school student, parent, teacher or friend would say. Do not use preschool-only language or enforce a seven-word maximum.
-- Every spoken line in every script must be recorded exactly, with speaker, English wording, Chinese translation, emotion/delivery and approximate speech timing. The Chinese translation must convey the actual meaning naturally, not translate word by word unnaturally.
-- Any scene with a natural communication opportunity must contain dialogue. A row that only says “student opens the wardrobe” or “student puts on socks” is incomplete. Write what the student asks, says, explains or responds to while doing the action. Silent clips are reserved for the opening hook or a genuinely meaningful nonverbal beat.
-- On a 9.5–9.8-second clip, aim for about 2–4 spoken lines and roughly 8–16 total spoken words, adjusting for natural pace and action complexity. This is guidance rather than a hard cap. Never force a line to be spoken unnaturally quickly; if the dialogue does not fit, split the story beat across another generation clip.
-- Cover real communication functions: asking and answering questions; requesting help or permission; giving instructions; describing objects and locations; stating needs and preferences; agreeing and disagreeing; explaining reasons; expressing uncertainty; asking for repetition or clarification; repairing misunderstandings; apologizing and thanking; inviting and declining; expressing feelings and boundaries; describing health problems; asking for safety assistance; shopping; planning; and digital communication.
-- Include useful negative forms, refusals, discomfort, uncertainty and self-advocacy. Expressions such as “I don't understand,” “I can't find it,” “I don't feel well,” “Please stop,” and “That's not what I meant” are part of normal communication and must not be excluded.
-- Avoid lengthy grammar lectures and technical phonetics lessons inside the story. Teach vocabulary, pronunciation and sentence use through clear examples, natural repetition and the end review. A brief plain-language usage note is allowed where it genuinely helps.
-- Vocabulary lists must clearly separate the episode’s 2–5 new target items, reused known words and incidental exposures. The end review teaches only the episode’s selected 2–5 new target items and 1–2 key expressions. Record additional visible-but-not-yet-formally-taught objects separately, assign them to a future episode, and ensure their English names are spoken in that future episode’s story dialogue. The end review must not teach words that were never shown or used without a clear visual reference.
-- Key sentence patterns are normally 1–2 practical expressions or communication functions per episode. Reuse them naturally in the story and revisit them in later episodes with new situations. Do not repeat a sentence mechanically just to satisfy a count.
-- Voice anchors: Huihui is young Simba; Ningning is young Nala; Tiaotiao is young Nala, higher and livelier; Zhuangzhuang is young Pumbaa; Pipi is Timon; Dudu is young Mufasa; Qiuqiu is Zazu; Huahua is Nala gentler and more elegant. Mom is Sarabi; Dad is Mufasa; Teacher is adult Nala; Grandma is older Sarabi; Doctor is Mufasa (Dad and Doctor share the Mufasa anchor; they do not appear together). Keep each role's established timbre and distinguish speakers clearly. Do not put pitch words in a voice anchor; per-line delivery words control the emotion.
-- Each character's line must be spoken in that character's own clearly distinct voice. Write the speaker, voice anchor and delivery/emotion in every generation prompt. The model generates the voice and lip movement together; do not create a silent finished video and add unrelated dubbing afterward.
-- **MOUTH DISCIPLINE — WHO SPEAKS, WHOSE MOUTH MOVES (hard acceptance rule).** Only the current speaker's mouth moves while that character speaks; every other visible character listens with a closed mouth (closed-lip smile). In the prompt, state this per line with names: "<speaker> speaks this line and only <speaker>'s mouth moves; <listener> listens silently with mouth closed." First-frame stills must already show listeners with closed mouths. Before assembly, audit EVERY dialogue line: using ASR word timestamps for the line's span, check frames at line start, middle, and end (finer around speaker changes) and confirm the speaker's mouth is moving and each listener's mouth stays closed for the whole line. If the wrong character's mouth opens/moves during a line, or the speaker's mouth stays shut, the take is REJECTED — never assemble or submit it. Repair by regenerating that clip, or by the proven fallback: per-speaker close-up segments assembled in dialogue order (listener out of frame or mouth closed in still). Prompt wording alone is known unreliable for this; verification and fallback, not rewording, are the fix.
-- Laughter, sighs and other vocalizations must remain in the character's own consistent voice. Keep laughter brief unless the script explicitly calls for more.
-- For sleepy scenes, show heavy eyelids, slow movements, yawning or eye-rubbing and require the voice itself to sound sleepy. Do not slow audio artificially to fake sleepiness.
-
-## Multi-speaker shots and 10-second clip assembly
-
-- Default framing: use a medium or medium-wide shot with the speaking characters together and large enough to read their expressions. When two characters converse, keep both in frame when possible. The current speaker's mouth moves; the listener's mouth remains closed and listens naturally. Avoid far-back shots where characters are tiny.
-- Do not automatically isolate each speaker into a separate generation. Use one generation for a natural two-person exchange whenever the model can keep voice identity and mouth movement correct. A physical action that supports the dialogue should remain visible while the line is spoken.
-- Use shot/reverse-shot only as a quality fallback when a group clip shows incorrect mouth movement, voice confusion, identity drift or an action that cannot be staged clearly. In that case, make each speaker segment a separate Muse generation and assemble it with short, purposeful reaction coverage. Record the increased generation count and combined target duration in the script budget.
-- Do NOT ask Muse to generate internal cuts inside one prompt (for example, “CUT TO” multiple camera angles). Generate separate clips and assemble with ffmpeg.
-- **Do not default to one or two lines per 10-second generation.** For ordinary conversational scenes, keep a complete 3–5-turn micro-conversation in the same generation whenever voice identity and mouth synchronization are reliable. State the exact speaker order, voice anchors, delivery, and each exact line once. Do not split every speaker turn into a separate video merely for convenience. Do not add introductions before quoted dialogue that the model may speak aloud. Only the named characters speak. One- or two-line clips are exceptions for a natural short reaction, urgent warning, purposeful silence/action beat, or a scene where the remaining conversation belongs logically in the adjacent clip.
-- Every clip should use its full approximate 10-second generation window through linked action and dialogue. Plan the spoken exchange and the physical action together: the characters may speak while reaching, searching, handling an object, getting ready or moving within the scene. Do not let action interrupt a sentence or make the characters wait unnaturally between turns. Do not create a 1-second establishing clip plus a separate 2-second word clip plus a silent closing clip by default. Such bookends are optional only when a continuity or quality problem genuinely requires them.
-- For separate speaker clips, trim each clip to the useful speech/action interval while retaining a small lead-in and tail. Locate the speech from ASR word timestamps (faster-whisper with word_timestamps=True), not from the RMS profile — RMS loudness cannot tell a spoken word from any other loud sound (a groan, a sigh, a waking-up noise, a sound effect), and it is systematically late on speech onsets (the first syllable is often quieter than the threshold). Use RMS only to find silence versus sound in the rough, never to time a word. Do not cut the start or end of a spoken word.
-- Normalize each accepted true-landscape clip to 1280x720 BEFORE concatenating. Portrait/square/pillarboxed clips are rejected and regenerated (see TRUE LANDSCAPE ONLY above); do not crop, stretch, or blurred-fill them into 16:9.
-- Never concatenate pre-encoded AAC segments directly. Decode audio to WAV, trim to exact durations, concatenate sample-accurately, then mux with video to avoid priming/padding displacement.
-- Always pass `-y` and `-nostdin` to every ffmpeg call. When speeding audio with `atempo`, put `-ss` and `-t` before `-i` (input-side seek).
-- Check every source clip for burned-in text before adding subtitle overlays. A pre-existing caption can create duplicate subtitles.
-- Normal speaking pace should sound lively and natural, not slow. Measure speech rate on every line. If a line is excessively slow, first correct the prompt delivery; only use modest synchronized speed adjustment if necessary and verify that the voice remains natural.
-- If a line is repeated by the model, trim the duplicate only if the first complete utterance is clean. If an important word is repeated or omitted in a way that changes meaning, regenerate or revise the prompt.
-
-## Opening, announcement, and music
-
-- The opening clip may be dialogue-free: establish the episode's central situation visually, add the announcement, leave at least 2 seconds for the protagonist's silent reaction, then begin story dialogue in the next clip. This is the standard silent exception; other clips should contain dialogue whenever the scene naturally calls for communication. At assembly, any opening zoom is added in post, never requested as uncontrolled camera movement from the video model.
-
-- There is no static opening title card. The announcement overlay is the only title text in the video.
-
-- The first dialogue clip after the opening is the hook: protagonist reaction plus a natural first exchange. The first spoken line should respond to the situation, not be an unrelated greeting.
-
-- Then comes the escalation: the problem gets worse or the first attempt fails. By the end of the escalation the viewer knows the problem, the characters, and what to learn.
-
-- The announcement is a youthful Chinese voice saying "跟着灰灰学英语：{episode title}" — playful, energetic and clear without sounding preschool-like — added at assembly with Chinese TTS, never via the video model. If the TTS catalog has no dedicated Chinese child voice, use the accepted fallback voice 'Giddy Confetti' (the user has accepted this voice for the announcement). Its duration is measured from that episode's title TTS, never fixed. The announcement text is overlaid CENTERED on the screen as one stacked block: the original-language line on top in gold with a dark outline at 72pt (at 1280×720, one line), the English line directly below it in white with a dark outline at a size that leaves a clear margin from the 1280 edges (in practice 44pt; 48pt renders ~1147px wide, too close to the edges — check the rendered width and shrink until both side margins are comfortable). The block must not cover faces. Both lines appear together when the voice starts and vanish together exactly when the voice ends, never lingering into the next shot. At least 2 seconds of silent reaction follow before any story speech. The announcement sound is 80% of dialogue level. It is a brand sound, not lesson narration, and the no-narration rule still holds.
-
-- Overlay text never overlaps dialogue: no title, announcement, or other overlay text may remain visible while a character speaks. Remove overlay text before the dialogue starts in that shot. The episode title is not overlaid on a dialogue shot.
-
-- Background music is one continuous piece per episode, same style and speed, never changed between shots. Mix to absolute targets: dialogue baseline peak ~−6 dBFS (~−14 LUFS); announcement 80% of dialogue (~−2dB); music at normal volume peak ~−18 dBFS; music during dialogue peak ~−36 dBFS (a further −18dB below normal). Volume changes use 0.5-second fades, never hard cuts, plus a 1s fade-in from silence at the very start and a 1s fade-out to silence at the very end (the fade-out sits at the end of the final shot). Verify the mixed levels by measurement (music-only = final − dialogue); the dialogue-section music peak should be within ~1dB of target. The style is light, bright, gentle, piano-led, about 100 to 110 BPM. Music runs at normal volume for the opening and the ending review lesson, and is lowered during dialogue. When no suitable royalty-free track is available, the music may be an original piece composed and synthesized by the assistant — an original composition with no copyright issue. When composing an original piece: major key, piano-led, cheerful melody looped to cover the episode length with a final held chord, synthesized by additive synthesis (piano-like harmonics + exponential decay + convolution reverb), and verified by spectrum check (melody notes present) and level check (consistent level, no clipping).
-
-## Assembly pacing
-
-- The target for each atomic Muse generation is 9.5–9.8 seconds, normally 9.7 seconds. This is a storyboard/assembly target, not a formal model setting.
-- Prefer preserving the complete generated clip. Remove only a small amount of excess head/tail silence, accidental duplicate speech, unusable frames or genuine defects. Do not cut useful actions, complete words or natural reactions to hit an exact number.
-- Keep dialogue gaps natural and short. A visible action between lines may remain if it advances the story; shorten only genuinely dead time. Do not speed up normal conversation just to fit the target.
-- A 2-clip logical story beat should normally assemble to about 19.0–19.6 seconds; a 3-clip beat to about 28.5–29.4 seconds. The episode budget must separately report generation count and target assembled duration.
-- The post-announcement reaction interval is deliberate and must be preserved. The title overlay disappears before story dialogue begins and never remains over spoken dialogue.
-
-## Verify every shot yourself
-
-- Never trust a report of resolution, pose, camera, transcription, or file size. Verify every shot yourself by extracting frames from the generated file.
-
-- Extract frames and check for burned-in text on every frame, including the first frame of a no-dialogue shot, plus dialogue/lip synchronization, two-leg posture, action continuity, correct objects and characters.
-- **Run the spoken-object coverage audit before delivery:** for every target object, confirm (1) it is visible in the assigned shot, (2) its actual English name is spoken in a story dialogue line, (3) the line has a matching Chinese translation, and (4) it appears in the episode review. For every visible recurring/functional object not taught in this episode, confirm a specific future episode and planned spoken line are recorded. Any orphan object or image-only target fails Gate 1.
-- Check the camera framing on the first, middle, and last frames: the framing must not change. The model pushes in on its own even when the prompt says the camera never moves (Shot 3 v2 pushed in between t=2 and t=5, v3 between t=5 and t=6.5, and stayed close to the end). A shot whose framing drifts is regenerated.
-- Check voice separation, not only the words: measure the pitch (F0 median) of each line's audio burst. The lines from different characters must sit clearly apart (Shot 3 v3: ~432 Hz for the girl's line, ~184 Hz for the boy's line). Two lines near the same fundamental mean one voice did both lines. Check the echo line too: it must be the rabbit's own high lively voice, not the voice of the character she is echoing. Check a laughing character's voice the same way across the whole laugh, not only at one moment, and against the character's own anchor voice: compare the early laugh with the late laugh (spectral centroid and high-frequency energy). Shot 4 v2 failed this: the laugh's centroid fell from 2091 Hz early to ~1243 Hz late, a child's laugh turning into an adult's laugh mid-shot.
-- **CRITICAL CAVEAT (learned 2026-11-29 from the user's correction):** autocorrelation F0 suffers octave doubling on Huihui's boy voice — it read ~296–381 Hz on a line where the user confirms the voice is actually Huihui's correct boy voice (~150–200 Hz doubled). Do NOT conclude a voice is wrong from a high F0 reading alone; the user's hearing outranks the pitch number. Use F0 only to check that two lines are clearly separated, never as sole proof that a voice is wrong.
-- Check the true last frame by extracting the frame at (duration − 0.1s) from the settled file. A screenshot taken mid-video is not the last frame. Inspect the actual final 0.1 seconds of the settled clip.
-- Check Huihui's eye color (deep blue), character identity, age-appropriate outfit and limb count on every checked frame.
-
-- Run ASR yourself on the generated clip. Whisper hallucinates on non-speech, so verify pauses with ffmpeg silencedetect (noise=-40dB, d=0.2, -v info).
-
-- Verify speech with faster-whisper (tiny + small models). Extract each clip's audio to 16kHz mono wav first; locate each line's speech from ASR word timestamps (transcribe with word_timestamps=True), NOT from the RMS profile. RMS loudness cannot distinguish a spoken word from any other loud sound — a character's groan, sigh, or waking-up noise produces a loud RMS burst with no words in it, and placing a subtitle or a trim on that burst puts it seconds away from the actual speech. RMS is also systematically late on speech onsets (the first syllable is often quieter than the 0.02 threshold), so RMS-based spans start 0.1–0.9s after the words begin. Acceptance: every line must be heard word-perfect, in order, with no repeats, on BOTH the tiny and the small model; cross-check the two models (and per-window ASR) before concluding. If both models hear a different real English word than the scripted word (a near-homophone mispronunciation), treat the take as wrong and regenerate that segment; do not accept it on the grounds that the intended word is guessable from context. Transcribe non-English phrases with language='zh'. (Tooling note: decode wav with the wave module + numpy and pass the float32 array to transcribe() — do not rely on PyAV decode, which is broken here — and the array is assumed 16kHz, so do not pass a sample_rate argument.)
-
-- **Chinese pronunciation — the video model cannot reliably pronounce some Chinese words.** Its Mandarin is stably wrong on certain sounds, notably retroflex initials (zh-, ch-, sh-): it renders 枕头 as a j/g-like "Jantou" on both ASR models, and it flattens tones (the first syllable of 闹钟 comes out as flat English "now"). Prompt direction (standard Mandarin, native voice, correct tones, even pinyin with tone numbers) fixes some words but not others. When a Chinese word is wrong — the user's ears are the arbiter, and ASR (tiny + small, language='zh') is the supporting check — dub it with genuine Chinese text-to-speech: `/opt/hatch/bin/tts speak --language zh` with a high, bright, playful feminine voice (the accepted voice 'Giddy Confetti' matches the teaching rabbit and the announcement). Verify the TTS audio with ASR (small zh must hear the word exactly) before dubbing, splice it into the shot's audio at the word's exact position, and keep the other words untouched. Lip sync will be approximate (the mouth was generated for the mispronounced audio) — that is the known and accepted tradeoff for correct pronunciation, which is what the user explicitly prioritises. Do not replace a Chinese word the user has confirmed is correct.
-
-- Confirm the generated file exists in the workspace media directory with a plausible byte count before you verify it.
-
-- Acceptance: dialogue correctness is the ONLY hard standard. Eyes widening on waking is natural, not a defect. Close-ups and push-ins are not a hard requirement. Still hard: the mouth must genuinely move with the dialogue, there must be no burned-in text (never accept misspelled on-screen text and never hide it by cropping), and the characters and image must stay consistent. A prop slightly off is acceptable, so do not reshoot for a prop alone.
-
-- Trim only the affected opening frames when the rest is clean, and trim only the minimum the user approved.
-
-- If a clip comes out dark, report it and regenerate it; do not silently re-grade all shots.
-
-- The assistant verifies each shot itself and regenerates automatically when a shot fails verification, within the 6-videos-per-message limit. Only the final whole episode is delivered to the user. Publication needs the user's explicit order.
-
-- Check on a running generation and retry it yourself when it fails. Do not wait for the user to ask.
-
-- The user is the final judge of the finished episode. A shot the assistant passes can still be rejected by the user, and that verdict stands.
-
-- When a problem is found and fixed in one shot, proactively apply the same fix and the same check to all later shots — avoid the same class of problem (background drift, stray sounds, wrong close-up distance, mouth discipline, beard, and so on) in later shots instead of fixing each one only after the user spots it.
-
-- Keep generic rules in this skill and keep episode titles, script lines, shot counts and numbers in that episode's script.
-
-## Do not retest what already failed
-
-- Do not use Kaggle, MiniMax H3 Turbo, LTX-2.5, MultiTalk, or audio-driven video (A2V) as the primary route. The user chose Muse's own video model.
-
-- Do not retest slowing audio to fake sleepiness, and do not retest feeding clean F5-TTS audio into CosyVoice to add sleepiness, because F5-TTS clones only the emotion already in its reference and CosyVoice instruction mode reads the instruction aloud or fails.
-
-- Do not retest the multi-take lottery for multi-speaker mouth discipline: 23 takes of Shot 3 (v4–v26) with prompt wording alone never converged. First use the current preferred group framing only when mouth synchronization is verified; if it fails, use shot/reverse-shot as a deliberate fallback rather than repeatedly retrying the same group setup.
-
-- Do not retest generating a multi-cut shot as one generation: the video tool declined it 3 times (integrity_check_failed) and must not be retried or reworded around. Generate the segments as separate clips and assemble with ffmpeg.
-
-- Do not retest XTTS for child voice cloning. Five versions failed because it is trained on adult voices and clones a child's high pitch with a sandy, distorted sound.
-
-- Prove any new mouth method on a single shot first and only then redo earlier shots with it.
-
-- Never use a no-dialogue picture plus separate dubbing as a finished shot, because that route is retired.
-
-## Delivery
-
-- The project state files must travel with the episode scripts: `SERIES_MASTER_PLAN.md`, `EPISODE_ROADMAP.csv`, `VOCABULARY_MASTER.csv`, `VOCABULARY_REVIEW_LEDGER.csv` and `EPISODE_STATUS.md`. They preserve the next-episode pointer and prevent word allocation or review history from being lost between conversations.
-
-- Settled files are the Muse outputs at 1280x720 (no padding). The next shot's first frame is a high-quality still regenerated from the settled file's last frame, never the last frame itself.
-
-- Name settled shots EP<nn>-Shot<N>-settled.mp4 and each assembled episode version EP<nn>-Complete-v<N>.mp4. Present every new version under a NEW filename — never re-send a file under a filename the user has already received, or the user will see the cached old version and think nothing changed. Only copy a version over the settled file once the user has approved it.
-
-- Assembly splices the settled shots, burns bilingual subtitles, and mixes the announcement, dialogue, and music. Subtitles are burned in, centered lower: English on top in white bold with a black outline, Chinese below in gold. Each subtitle event shows the phrase actually being spoken and its span must contain that phrase's words as located by ASR word timestamps (faster-whisper with word_timestamps=True) — NEVER from the RMS profile. RMS loudness cannot tell a spoken word from a groan, sigh, or other loud non-speech sound, and it is systematically late on speech onsets; an RMS-based span can land seconds away from the actual speech. Set each span from the ASR word timings: span start = first-word start minus 0.10s when the speaker is on screen with visible mouth movement (the mouth opens about 0.1s before the audible burst), and span start = first-word start exactly when the speaker is off screen or the mouth does not move; span end = last-word end. In the review lesson, the English phrase and the Chinese phrase are separate subtitle events (one per spoken phrase), not a combined two-line subtitle. Each line lasts 2 to 4 seconds and is synced with the dialogue. The subtitle size is set at assembly and checked phone-readable. Produce and keep a subtitle timing table for the assembled episode and verify every line's words (by ASR word timestamps on the final audio, not by RMS) sit inside its subtitle span. There is no end card: the episode ends cleanly on the last shot, with the music fading out there — leave no trailing black or silence.
-
-- Deliver the finished episode via Google Drive (the episode folder) and the home server video folder.
-
-- A Word document goes with each episode, containing in order: title and learning objectives; the complete subtitle script (every line, speaker, EN + ZH); the target vocabulary; the complete visible-object inventory with spoken-this-episode / previously-learned / scheduled-future-episode status; dialogue functions; key sentences; and the generation/shot timing table. Every target object must have an exact in-story dialogue quotation in its assigned first-teaching episode; each episode must teach 2–5 new target vocabulary items, with about 3 per episode on average across the series; a word appearing only in a picture, title card, vocabulary board or end review does not pass. Every visible teachable object not spoken in this episode must be assigned to a specific future episode with a planned story line before the episode is approved. Name it by the episode title in simplified Chinese and deliver it to the Baidu Netdisk folder '英语视频文档'. (The video itself goes to Google Drive + the home server video folder.)
-
-- Make two covers for each episode: a landscape cover (4:3) at 1280×960 and a portrait cover (3:4) at 960×1280. The background is generated from the episode's content (the scene and its key props) WITHOUT any text, and the episode title text is overlaid on top: the Chinese episode title plus the series line 'Huihui Learns English · EPn' in English (n = episode number). The portrait cover is for the short-video platform's vertical feed (see 'Publishing to the short-video platform' below).
-
-- Publish in episode order on the assigned publish dates under the user's standing autonomous production order; never publish immediately unless the user separately orders it.
-
-- Every frame and every line passes a political-sensitivity check: nothing unfavorable to Chinese politics and nothing Taiwan-related (country names are exempt, Taiwan is not). A hit stops the work and goes to the user. (This is a content review, not a screen/card in the video — the user decided there is no political screen in the episode.)
-
-## Publishing to the short-video platform — router unified upload (user, 2026-12-13)
-
-- **All uploads go through the home router (192.168.6.3), for every platform and every agent.** The old Windows upload channel (`G:\muse\browser-automation`) is retired; Windows does not need to be on for uploading. Do not upload from the generation machine's own browser.
-- Each account has its own independent Chrome profile on the router with its login state saved, under `/mnt/download/douyin-upload/profiles/`: 抖音1 （历史与科技） CDP 9223 `douyin-1`; 抖音2 （灰灰学英语） CDP 9224 `douyin-2` (this series); B站 CDP 9225 `bilibili`; TikTok CDP 9226 `tiktok`; YouTube (EK英語） CDP 9227 `youtube`. Start the account browser with `/mnt/download/douyin-upload/start-account.sh <account> <port>` (e.g. `start-account.sh douyin-2 9224`) and confirm the login is valid by opening the creator center / upload page before uploading.
-- Login renewal is cookie-based only: the user exports cookies on the Mac (`python3 /tmp/export_cookies.py`, keychain authorization clicked by him personally), the agent imports the exported JSON into the matching profile, then deletes the cookie files on both sides. Cookies are login credentials — never send them out, keep no copies. A Google account cannot log in directly in the router headless browser (risk-control block); never try entering a password there. Login QR codes / page screenshots sent to the user are full-page images, never cropped.
-- **The generator delivers the finished episode to the router** — never leave it only on the generation machine (Windows/Mac/VM) waiting for an uploader to fetch it. Stage one folder per episode at `/mnt/download/douyin-upload/videos/<project>/` containing: `成片.mp4` (final publish version, original, uncompressed), the covers （抖音 needs 3:4 and 4:3, one each), and `发布信息.txt` (title, topics/hashtags, description, chapters, scheduled publish time, target platform/account, collection and episode number, AI-content declaration). Transfer by SSH copy through the router (from this VM: `scp -i ~/.ssh/id_ed25519 -o UserKnownHostsFile=/home/hatch/.ssh/known_hosts -P 2222 <files> root@104.223.51.196:/mnt/download/douyin-upload/videos/<project>/`; both `-i` and the explicit known-hosts file are required — plain ssh/scp looks in `/root/.ssh/` for key and known_hosts, finds neither, and cannot log in).
-- Upload from `videos/<project>/` by attaching the file over CDP (pure-Python CDP client at `/mnt/download/douyin-upload/cdp.py`). Fill title, topics, description, covers, collection, schedule, and the AI-content declaration exactly as written in `发布信息.txt`. Select the series collection （合集） with the correct episode number; if no matching collection exists, do not create one — report it and leave the collection unset. Submit both covers where the platform allows separate displays (4:3 for the video page, 3:4 for the vertical feed); if only one cover is allowed, use the portrait 3:4.
-- **Douyin posts must have chapters** — smart-generate them or add them manually, and confirm they are saved after generation. Old videos that already have chapters are left untouched.
-- Schedule the post for the assigned date/time; do not publish immediately unless the user separately orders it. Schedule at least 2 hours in advance — the platform rejects a scheduled time less than 2 hours away (Douyin: "supports scheduled publishing 2 hours from now and within 14 days"). If the assigned time is less than 2 hours away, do not substitute another time on your own — save the post as a draft with everything set, and ask the user for a new time.
-- **After submitting, read back in the platform backend and confirm**: the work exists, and its title, covers, chapters, collection/episode number, and scheduled time are correct. Record the work/video ID only if actually displayed; never guess a public link. Report back the scheduled time, title, covers, collection, and chapters.
-- Before deleting or replacing an existing work, screenshot-verify the exact target and get the user's confirmation — never infer the target from card position.
-- **Mandatory cleanup:** once the backend confirms the submission, immediately delete all process files — on the generation machines (render frames, audio, temp projects, old versions, intermediate products) and on the router (temp files, screenshots, cookie files, upload intermediates). The sole exception is the final files kept under router `/mnt/download/douyin-upload/videos/` （成片、封面、发布信息）. Scripts, state files, and this skill are not process files. Report the cleanup result to the user. Close any temporary services (remote operation pages etc.) after use. Per-platform form-filling scripts are maintained by the uploading agent under router `/mnt/download/douyin-upload/`.
-
-## Available connectors
-
-- Use `muse.connector_search` to find other connectors and `muse.skill_search` to find related skills.
-
-- If nothing here fits, look on the web for a maintained API or MCP server and set it up with [Custom Connectors and MCPs](/opt/muse/skills/custom-connector-setup/SKILL.md), or build a custom connector.
-
-## Websites
-
-- No external video site is used for generation. Do not open Kaggle or a MiniMax notebook for this series.
-
-## Alternatives for better results
-
-- If a Muse clip fails verification, regenerate it with a corrected prompt or first frame, within the 6-videos-per-message limit. Do not switch to Kaggle as a fallback without the user's explicit order.
-
-- Try a corrected prompt or first frame only when the picture is otherwise right; a prompt change does not cure a wrong character or a wrong action.
-
-
-## General production lessons retained for the 12-year-old series
-
-- Keep the main subject large in frame. Prefer a medium or medium-wide composition where the speaker and the action are easy to read. When multiple characters can fit, show them together unless mouth/voice verification proves that the model cannot maintain the non-speaker's closed mouth.
-- When an action must remain visible during speech, explicitly state that the character continues the action throughout the relevant part of the clip and does not walk away or switch to an unrelated pose before the line ends.
-- A background character must retain the correct face, outfit, size and body details throughout the entire clip. If the background character deforms and regeneration is unavailable or repeatedly fails, use a deliberate speaker-focused crop only as a fallback; record it as a production exception.
-- Anthropomorphic animal characters must remain bipedal for human-like actions such as walking, dressing, using a desk, tying shoes and carrying a bag. Explicitly prohibit crawling, pouncing or moving on all fours when that risk applies.
-- Curtains and other movable props remain in their scripted state. If the curtains are meant to stay closed, state that they stay closed until the scripted opening moment. If a clip is meant to open them, show the action and preserve the new state in the following clip.
-- Verify every second of each clip when checking known intermittent defects (mouth movement, facial hair, outfit loss, body-size drift, extra limbs, object disappearance or unplanned camera changes). Check the first, middle, last and any action-critical frames at minimum; use one-second sampling for clips with a known defect risk.
-- A declined generation is not proof that every variant will fail. Do not repeatedly submit the same declined prompt unchanged. Change a clearly implicated wording, action, framing or dialogue; after repeated declines, simplify or replace the line rather than making endless tiny variations. When one clip in an episode is declined, keep every already-verified clip and repair only the missing clip in a fresh generation batch with reworded dialogue/action that preserves the teaching coverage and continuity; do not regenerate the whole episode and do not assemble around a missing story beat.
-- A still frame cannot prove mouth discipline. Watch the actual motion and listen to the actual line. ASR is a supporting check, not a substitute for hearing whether the correct character speaks naturally.
-- The user's verdict on the finished episode is final. Apply a verified fix to every later shot with the same risk instead of waiting for the user to find the same defect again.
+## 3. 受众与教学目标
+
+- 受众：**3–8 岁孩子的家长**，在家陪孩子说英语。句子是家长能直接对孩子说的日常英语；孩子靠画面和倒计时猜词、跟读，家长学整句。
+- 语言：自然、简单、实用的美式英语；每句 4–8 个英文词，第一人称现在时为主（如 "I …"）。不用复杂从句，不用幼儿儿语，不讲语法术语，不教音标。
+- 每集一个真实生活场景、一条完整小任务（做一道简单食物、洗漱、整理、浇花、叠衣服等），动作有先后因果，最后一句有结果/品尝/完成确认。场景按生活轮换（厨房、浴室、卧室、客厅、玄关、阳台、超市、公园等），同一场景可多集、换任务换词。
+- 安全与价值观：无危险示范、无浪费食物的夸张表演；涉及刀/火/电/药从严（见 §9）；需要时加一句安全提醒（如 "Be careful."）或不用该动作。
+
+## 4. 单集结构（标准型）
+
+| 项目 | 规格 |
+|---|---|
+| 画幅 | **真竖屏 9:16，原生生成、画面铺满整个画幅**，成片 1080×1920 |
+| 总时长 | 55–65 秒（目标约 60 秒） |
+| 句数 | **8 句**（6 句挖空句＋2 句纯动作句；允许 7–9 句浮动，挖空:动作约 3:1） |
+| 关键词 | **6 个/集**（简单场景可 7 个，难词多时 5 个）；每个挖空句只挖 1 个关键词，绝不一句挖两词、两轮倒计时 |
+| 人物 | 只有米娅老师 1 人出镜，无孩子、无第二人物 |
+| 开场 | 无开场白、无报幕。0 秒直接第一句动作；顶部黄色大标题（「实用英语 · <场景>篇」）后期叠加约 3 秒后消失，不遮脸 |
+| 结尾 | 汇总卡 3–4 秒（§4.3）。无引导关注话术、无置顶评论题、无尾部黑场/静默 |
+
+### 4.1 挖空倒计时时序（每句挖空句，约 7–8 秒）
+
+1. **动作＋挖空（约 0.5–1 秒）**：老师做出/展示该句动作（举起、指向、正在使用道具）；字幕出现：英文整句中关键词挖空为下划线空格，中文整句完整显示，中文关键词此时全白。
+2. **倒计时猜词（约 3 秒）**：画面中央紫色圆形倒计时 3→2→1（每数约 1 秒，后期叠加）；中文关键词变黄色；老师保持展示姿势、看镜头、**嘴闭合不说话**，给观众猜词/抢答。
+3. **揭示＋朗读（约 2.5–3.5 秒）**：倒计时结束，英文关键词填入空格、变黄色加下划线，中文关键词保持黄色；**同时**老师说出完整英文句一遍。关键词的发音起始必须落在揭示瞬间（§11 用 ASR 对齐）。
+4. **停留（约 0.5–1 秒）**：完整双语字幕停留，老师点头/微笑，剪到下一句。
+
+纯动作句（约 4 秒）：不挖空、无倒计时，老师边做动作边说完整句，英中字幕完整直接出现，停留约 0.5 秒切下一句。
+
+时长账：6 挖空句 × 约 7.5 秒 ＋ 2 动作句 × 约 4 秒 ＋ 汇总卡 3–4 秒 ≈ 56–57 秒。
+
+### 4.2 声音设计
+
+- 老师**只说英文**，中文只出现在字幕里（用户已确认）。不做中文配音/TTS 替换环节。
+- 每句只说一遍；倒计时本身就是猜词/跟读停顿，不额外重复句子，不加台词以外的发声。
+- 背景音乐一条轻快钢琴乐全程贯穿，后期混音（§11）；不要求视频模型生成音乐。
+
+### 4.3 汇总卡
+
+- 最后一句后切汇总卡：背景为本集场景虚化（取最后一镜高斯模糊），中央深色半透明圆角面板，逐行列全部句子：英文行在上、中文行在下，英文关键词黄色下划线、中文关键词黄色。
+- 停留 **3–4 秒**，给足阅读/截图时间。
+- 汇总卡、顶部标题、倒计时圆、全部字幕都由后期排版叠加，**绝不用视频模型生成文字**（模型文字会错字/乱码/繁体）。
+
+## 5. 剧本写作
+
+- **一句一动作一关键词：** 挖空句的动作必须直接演示关键词（拿起它、使用它、指向它），观众在倒计时里能靠画面猜词，这是挖空机制成立的前提。关键词道具必须真实出现在画面里并被上手演示——只出现、只指一下不够。
+- **说出的词必须可见、可见的关键词必须说出：** 每句台词提到的具体物品必须在该句画面里清楚可见；6 个关键词必须各自在自己的挖空句里被完整说出。句中附带出现的已学词/未教词记入台账（附带曝光不算正式教学），有用的未教词安排到后续集正式教，不留无主词。
+- 同一关键词不在同集重复挖空；动作句优先用已学词自然复现。
+- 剧本文件必须包含：集数/场景/任务、6 个关键词（英＋中）、逐句台词（英文原句＋中文翻译＋挖空词）、逐句动作与镜头、字幕时序表、生成分批计划、逐句提示词要点、验收重点、发布信息（标题/文案/标签/合集/封面）。台词逐字记录，中文翻译传达真实意思、不逐词硬译。
+- 剧本只写本集内容；通用规则改动写回本 skill，不塞进剧本。
+
+## 6. 生成分段与批次
+
+- **一句一个原子生成片段：** 每句（含挖空句的「静默展示→说整句」和动作句）单独生成，8 句＝8 次生成。理由：倒计时闭嘴、揭示开口必须逐句验收；某句穿帮只重拍该句。禁止要求模型在一个片段内做内部剪辑（多机位切换靠分段生成＋ffmpeg 组装）。
+- 每批最多 6 次成功生成（§1）：一批 6 句＋一批 2 句，或按机位分批；先生成并验收第一句（形式门），再继续其余句。
+- Muse 每次生成约 10 秒、无可靠时长设置；每段按剧本时序设计，组装时按 ASR 实测裁剪到目标时长，只裁多余头尾/缺陷帧，不切完整词和有用动作，不为凑时长加速说话。
+- **被拒/失败片段的修复：** 保留全部已验收段，只把被拒或不合格的那一句放进新的顺序批次修复；被拒通常是措辞问题——改台词说法、动作或构图再试，不要原样重投同一提示词，也不要无限微调。绝不整集重拍，绝不绕过缺失句组装。修复后仍达不到可发布质量，按 §1 停集并通知。
+- 生成的说话声与口型由模型一起生成；禁止先生成无声画面再另配音当成片。
+
+## 7. 模型与提示词
+
+- **只用 Muse 自有视频模型**（`media.generate_video`）。不用 Kaggle、MiniMax H3、LTX 或任何外部视频模型；片段验收失败就改提示词/首帧重拍，不切换外部模型，除非用户明确下令。
+- **真竖屏（硬规则）：** 每段提示词写明「真竖屏 9:16、画面铺满整个画幅」，首帧静帧也是 9:16。横屏、方屏、竖框里夹横屏内容、带模糊边/黑边的生成一律拒收，在新批次重拍；禁止用模糊填充、黑边、裁切、拉伸救片。1080×1920 的文件若画面内容不是铺满的竖屏画面，同样不合格。验收查画面内容，不只查像素尺寸。
+- 每段一个组合提示词，包含：人物块（§8 逐字复用）、画面块（场景/光线/竖屏/机位）、表演块（静默展示或边做边说）、声音块（§8 固定措辞）、引号内确切台词、环境音。台词只说一遍；**不要在引号台词前写引言**，模型会把引言念出来；只有老师一人说话，不说台词以外的任何话。
+- 机位：腰部以上至膝部中景为主，单场景 2–3 个固定机位剪辑切换；提示词写明机位固定、不推近。老师和道具占画面主体，道具常在一侧或前景展示。背景要写明具体场景（厨房/水槽/台面等），只写人物不写场景模型会把人放到错误环境。
+- 光线：明亮真实居家感，自然光＋暖色室内光，无暗角、无夸张滤镜；不用「flat」作光线词。片段太暗就报告并只重拍该段，不默默全集调色。
+- 画面内无任何文字、无品牌标识：包装类道具用无字纯色包装。生成后逐帧查烧录文字，有错字/乱码文字的段拒收，不靠裁切隐藏。
+- 台词短、片段长时模型可能即兴发声：提示词写明「每句只说一遍、只说引号内台词」，验收时听有没有计划外发声。
+
+## 8. 米娅老师 Mia（形象已锁定）
+
+- **身份：** 原创虚构的居家英语老师「米娅老师 Mia」（用户 2026-12-13 确认锁定）。不是任何真人、网红或演员，不像学而思橙橙（避开其长黑发、蝴蝶结发箍、粉色毛绒家居服），不用任何真人照片做参考。
+- **参考图：** `kids_cartoon_kaggle/mia_teacher_ref.png`（1120×2240，用户确认的定妆图）是视觉唯一标准。每段生成必须同时传入参考图＋该段首帧静帧，缺一不可；传入前确认图片真的作为图像输入传了，纯文本生成会换人。
+- **人物锚点（每段提示词逐字复用，只改动作和台词）：** 约 30 岁成年女性，约 165cm，匀称柔和成年体型，真人头身比约 1:7（非卡通大头）；圆润鹅蛋脸，暖黄色皮肤，小酒窝；深棕色齐肩微卷发扎**低马尾**，无发箍无蝴蝶结；弯眉、深棕色眼睛、自然睫毛、淡妆自然唇色；标志服装**奶油色针织开衫＋鼠尾草绿围裙**。非厨房场景可换同色系家居服，但奶油色＋围裙绿的品牌色组合、发型和脸不变；明确不用粉色毛绒家居服。服装状态逐段记录并保持连续。
+- **表演：** 亲切夸张但不做作——双手托举/指向道具、看镜头点头；倒计时期间期待地看镜头、嘴闭合；说完微笑确认。手势幅度大、动作慢而清楚，方便家长模仿。
+- **声音规格（固定措辞，不写音高词）：** 温暖清晰的成年女性美式英语，语速偏慢、咬字清楚，像老师对家长示范；不模仿任何具体真人/名人声音。每句只说一遍，声音与口型一起生成。
+- **首帧静帧：** 按机位预先生成场景锚点静帧（同一场景 2–3 个机位各一张，道具状态按句调整），9:16、高清锐利；静帧中老师嘴闭合（挖空句）或与该句起始状态一致。不要把上一段最后一帧直接当下一段首帧；需要承接时，用上一段稳定末帧重新生成高质量静帧再用。不要靠裁掉画面元素来「去掉」东西——模型会把缺失部分编回来；状态不对就重新生成静帧。
+- **一致性验收：** 逐段查脸型、发型、服装、酒窝是否漂移；漂移段拒收重拍，不组装。不得让老师在后续集里逐渐变样、变老或变年轻。
+
+## 9. 场景、道具与物品恒常
+
+- 场景真实居家：明亮家庭空间（厨房/浴室/卧室/客厅/玄关/阳台等），背景有生活气息但不杂乱，道具都是日常实物，无品牌标识、无可读文字。
+- **物品恒常性：** 每个道具位置、数量、状态在句与句之间连续；动作链中间状态要承接（洗过的不能变回没洗的，倒出的水不能自己回去）。无故出现/消失/变形/移位的段拒收。提示词写明本句可见的关键道具及其状态；首/中/末帧核对。
+- 同一物品只用一个教学英文名（别名记台账），不一物多名混教。
+- **危险道具：** 刀具、热水、明火、电器只在必要时出现；出现时动作慢、刀刃朝向合理、手离刃口。样片阶段避开刀具和明火，先验证人物与形式；验证通过后才逐步引入。
+- 机位不漂移、不无故推近（模型会自己推近，提示词写了也不保证）；构图漂移的段重拍。
+
+## 10. 字幕与包装规格（1080×1920 基准）
+
+- 位置：画面下部约四分之一居中；右侧留 ≥140px、底部留 ≥320px 安全边距，避开抖音右侧按钮列和底部文案区；不遮老师的脸和手部动作。
+- 排版：英文在上、中文在下，居中；英文约 56–64px 粗体，中文约 48–54px；白字＋黑色描边/阴影，手机可读；长句英文折两行，折行不拆关键词。
+- 挖空态：英文关键词为下划线空格（宽度约等于关键词长度），其余英文白色；中文整句完整，关键词先全白、倒计时开始变黄色。
+- 揭示态：英文关键词黄色（#FFD93B 一类）＋下划线，中文关键词黄色，其余保持白色。
+- 纯动作句：英中完整显示、全白（不做关键词高亮，避免与新词混淆）。
+- 无拼音、无音标。中文一律简体，逐字核对无误字。
+- 顶部标题黄色大字居中（「实用英语 · <场景>篇」），0–3 秒，不遮脸；倒计时紫色圆形居中，每数约 1 秒。全部后期叠加。
+- 产出字幕时序表并逐句核对（§11）。
+
+## 11. 组装与时序（ASR 定时，禁用 RMS）
+
+- **字幕与揭示时序必须来自 ASR 词级时间戳**（faster-whisper，`word_timestamps=True`），**禁止用 RMS 音量定时**：RMS 分不清说话与叹气/环境声/水流声，且系统性地比真实开口晚 0.1–0.9 秒。RMS 只可粗查有声/无声。
+- 对齐规则：倒计时结束点对齐老师开口前约 0.1–0.3 秒；关键词揭示瞬间对齐该关键词的 ASR 起始时间；字幕出现不晚于开口，每句字幕在下一句动作开始前消失。挖空字幕在展示段出现，揭示态从揭示瞬间持续到该句停留结束。
+- 若某句生成时老师提前开口（倒计时未走完就说话）或倒计时段出声，该段拒收重拍，不靠挪字幕掩盖。
+- 裁剪每段到有用区间并保留小量头尾；重复台词只有在第一遍完整干净时才可裁掉重复，重要词重复/遗漏改变意思的必须重拍。说话太慢先改提示词表演，确需变速只做小幅同步调整并验证声音自然。
+- 音频组装：不要直接拼接预编码 AAC；解码为 WAV、精确裁剪、采样级拼接后再与视频混流，避免 priming/padding 位移。所有 ffmpeg 调用带 `-y` 和 `-nostdin`；`atempo` 变速时 `-ss`/`-t` 放在 `-i` 前（输入侧寻址）。无声段保留静音音轨，不用 `-an`。
+- 音乐混音（绝对电平）：对白峰值约 −6 dBFS；音乐正常段峰值约 −18 dBFS、对白段约 −36 dBFS；音量变化 0.5 秒淡变，首尾各 1 秒淡入淡出（淡出落在汇总卡末尾）；汇总卡段音乐回正常音量并淡出。混音后实测验证（音乐-only＝成片−对白），对白段音乐峰值与目标差约 1dB 内。曲风轻快钢琴、约 100–110 BPM；无合适免版税曲时用助手原创合成曲（大调、钢琴主导、循环覆盖全长、结尾长音），做频谱与电平检查。
+- 成片命名：`实用英语-第<N>集-<场景篇>-Complete-v<版本>.mp4`（或等价可辨识名）；**每个新版本用新文件名**，绝不用用户已收到的文件名重发（缓存会显示旧版）。封面与成片同集归档。
+
+## 12. 验收（逐段验收，全部通过才组装/提交）
+
+自己验证每一秒，不信任任何关于分辨率、姿势、机位、转写、文件大小的报告；从生成文件抽帧检查。用户对成片的否决是最终裁决；助手通过的段用户仍可否决。某段发现并修好的问题，要主动把同一检查应用到后续所有段（举一反三），不要等用户逐个指出。
+
+**画面与人物**
+- 真竖屏 9:16、画面铺满，无模糊边/黑边/横屏内容夹中间（查内容不只查 1080×1920）。
+- 老师脸型、发型（低马尾）、服装（奶油开衫＋绿围裙）、酒窝与参考图一致，无漂移、无换人感。
+- 手部：手指数量正确、无融合/多指/穿模；握持姿势合理；撕膜、舀取、倾倒、入口等近手动作重点查。
+- 道具形状/颜色/数量前后一致；水流、液体、食物状态符合真实物理；刀具（如有）刃口方向与手距安全。
+- 背景几何与道具位置连续；无烧录文字/乱码/品牌标识（每帧查，含无台词段首帧）。
+- 机位固定无漂移推近；每秒抽帧，首/中/末帧必查；查真实末帧（duration−0.1s 处抽帧），中途截图不算末帧。
+
+**声音与口型（嘴型纪律的单人版）**
+- 倒计时期间嘴闭合、不出声；揭示后才开口说整句；只说一遍、无计划外发声、无重复遗漏。
+- 口型与英文台词同步：按 ASR 句时段查句首/句中/句尾嘴动。静帧证明不了嘴型纪律，必须看动态、听原声；ASR 是辅助，不能替代听。
+- ASR 双模型（tiny＋small，词级时间戳）逐词听对、顺序正确；**两模型都听成另一个真英文词（近音误读）＝读错，拒收重拍**，不以「结合上下文能猜」接受。先抽 16kHz 单声道 WAV；用 wave＋numpy 解码传 float32 数组给 transcribe（PyAV 解码已坏，不要依赖；数组默认 16kHz，不传 sample_rate）。Whisper 对非语音会幻听，停顿用 ffmpeg silencedetect（noise=-40dB, d=0.2）核对。
+- 声音与参考锚点一致（同一老师声音）、语速自然偏慢不赶。音高测量有倍频程误差，只能作参考；**用户的听感高于任何测量数字**。
+- 生成文件先确认存在于工作区且字节数合理，再验收。
+
+**字幕与时序**
+- 挖空位置正确（只挖关键词）、中文整句完整简体无误字；倒计时每数约 1 秒、结束点对齐开口；揭示瞬间对齐关键词 ASR 起始。
+- 字幕位置/字号/颜色符合 §10，不遮脸和手，避开抖音 UI 安全区；时序表逐句核对，词都在字幕时段内。
+- 汇总卡句子齐全、关键词高亮正确、停留 3–4 秒；顶部标题 0–3 秒消失；音乐电平与淡变符合 §11；无尾部黑场/静默。
+
+**拒收处理：** 任一项不合格只重拍该句一段（新批次、改措辞或换首帧），已验收段保留；绝不为省额度组装/提交拒收段。硬标准是台词正确、嘴型真实同步、无烧录文字、人物与画面一致；道具轻微偏差可接受，不为小道具单独重拍。片段太暗报告并重拍该段，不默默全集调色。只裁用户认可的最小缺陷头尾。生成失败自己检查并重试，不等用户催。
+
+## 13. 不重测已失败路线
+
+- 不用 Kaggle、MiniMax H3、LTX、MultiTalk、音频驱动视频（A2V）作主路线；用户已选 Muse 自有模型。
+- 不把多机位剪辑塞进一次生成（模型会拒绝）；分段生成＋ffmpeg 组装。
+- 不用「无声画面＋后期配音」当成片。
+- 嘴型纪律不靠提示词措辞反复抽奖：单人形式靠「静默展示→开口」分段结构＋逐段验收，坏段重拍，不在同一措辞上连抽。
+- 新方法先在一句上验证，再推广到整集/后续集。
+
+## 14. 发布格式与路由器统一上传
+
+### 14.1 标题 / 文案 / 标签 / 合集 / 封面
+
+- 合集：「实用英语」（抖音2账号下新合集；样片提交时创建），从第 1 集编号。旧合集「启蒙英语动画片」与 EP001–EP006 不动。
+- 标题：「实用英语 第<N>集《<场景>篇：<任务名>》」（N 不带前导零）。
+- 文案：「在家就能和宝贝说的英语：<6 个关键词中文以！分隔>！#日常英语 #生活英语 #英语启蒙 #亲子英语 #英语口语」（正好 5 个标签）。
+- 封面：竖 3:4（960×1280）为主封面，横 4:3（1280×960）附带；画面为老师＋本集场景道具，背景图无文字，标题字后期叠加。平台只允许一张时用竖 3:4。
+- 按分配日期定时发布；未经用户单独下令绝不立即发布。定时至少提前 2 小时（平台限制：2 小时后、14 天内）；分配时间不足 2 小时时不要自作主张换时间——存草稿并请用户定新时间。
+
+### 14.2 路由器统一上传（用户 2026-12-13 定版，全平台全 agent）
+
+- **所有上传经家里路由器（192.168.6.3）**，不用生成机器自己的浏览器；旧 Windows 上传通道（`G:\muse\browser-automation`）已退役，上传不需要 Windows 开机。
+- 每账号独立 Chrome profile 在路由器 `/mnt/download/douyin-upload/profiles/`，登录态已保存：抖音1（历史与科技）CDP 9223 `douyin-1`；抖音2（本系列）CDP 9224 `douyin-2`；B站 9225 `bilibili`；TikTok 9226 `tiktok`；YouTube（EK英語）9227 `youtube`。启动：`/mnt/download/douyin-upload/start-account.sh <账号> <端口>`（如 `start-account.sh douyin-2 9224`），上传前打开创作者中心/上传页确认登录有效，并先查作品/合集列表防重复。
+- 登录续期只走 cookie：用户在 Mac 运行 `python3 /tmp/export_cookies.py`（钥匙串授权本人点），agent 把导出 JSON 导入对应 profile，导入后删除两边 cookie 文件。Cookie 是登录凭证：不外发、不留副本。Google 账号不能在路由器无头浏览器直接登录（风控拦截），绝不在那里输密码。发给用户的登录二维码/页面截图用全页图，不裁剪。
+- **生成方把成片交付到路由器**，不留在生成机器等上传方来取。每集一个文件夹 `/mnt/download/douyin-upload/videos/<项目名>/`，含：`成片.mp4`（最终发布版、原片不压缩）、封面（3:4 与 4:3 各一）、`发布信息.txt`（标题、文案/标签、简介、章节、定时发布时间、目标平台/账号、合集与集数、AI 内容声明）。SSH 拷贝传输（本 VM：`scp -i ~/.ssh/id_ed25519 -o UserKnownHostsFile=/home/hatch/.ssh/known_hosts -P 2222 <files> root@104.223.51.196:/mnt/download/douyin-upload/videos/<项目名>/`；`-i` 与显式 known-hosts 都必须带，裸 ssh/scp 会去 `/root/.ssh/` 找钥匙和 known_hosts、找不到就登不上）。
+- 从 `videos/<项目名>/` 经 CDP 附文件上传（纯 Python CDP 客户端 `/mnt/download/douyin-upload/cdp.py`）。按 `发布信息.txt` 逐项填标题、文案标签、封面、合集「实用英语」与集数、定时、AI 内容声明；合集不存在时按本系列规则创建「实用英语」（其他系列合集不存在则报告、不擅自创建）。双封面平台允许就都交。
+- **抖音必须有章节：** 智能生成或手动添加，生成后确认已保存；旧视频已有章节的不动。
+- **提交后后台回读确认：** 作品存在，标题、封面、章节、合集/集数、定时时间都正确。作品 ID 只记录实际显示的，绝不猜公开链接。汇报定时时间、标题、封面、合集、章节。
+- 删除或替换已有作品前，先截图核对准确目标并经用户确认，绝不按卡片位置推断目标。
+- **强制清理：** 后台确认提交后立即删除全部过程文件——生成机器上的渲染帧、音频、临时工程、旧版本、中间产物，和路由器上的临时文件、截图、cookie 文件、上传中间件。唯一例外：路由器 `/mnt/download/douyin-upload/videos/` 下的成片、封面、发布信息可保留。剧本、状态文件、本 skill 不是过程文件。向用户汇报清理结果。临时服务用完关闭。各平台填表脚本由上传 agent 在路由器 `/mnt/download/douyin-upload/` 维护。
+
+### 14.3 内容合规
+
+- 每帧每句过政治敏感检查：无对中国政治不利内容、无涉台内容（国家名豁免，台湾不豁免）。命中即停工交用户。这是内容审查，不是往视频里加政治屏（用户已决定视频内无政治屏）。
+
+## 15. 历史：灰灰学英语（已停更，仅供查考）
+
+- 灰灰系列 2026-12-13 停更：不再制作新集，旧形式剧本（EP007 起）作废；EP001–EP006 与合集「启蒙英语动画片」保留不动，不删除、不重拍。**新制作禁止套用灰灰形式**（横屏、双人卡通剧情、黑板复习、报幕等均已退役）。
+- 历史角色（不再出镜）：灰灰（约 7 岁白虎，红马甲红短裤，深蓝眼，声音锚点 young Simba，`huihui_char_ref.png`）；宁宁（约 4 岁，粉裙粉围巾，小弯角垂耳、无胡须，young Nala，`ningning_char_ref.png`）；跳跳（白兔，粉蝴蝶结红裙，young Nala 更高更活泼，`tiaotiao_char_ref.png`）；妈妈（成年白虎，薰衣草裙白围裙，Sarabi，`mom_char_ref.png`）；爸爸（成年白虎，蓝绿衬衫棕裤，Mufasa，`dad_char_ref.png`）；另有壮壮、皮皮、嘟嘟、球球、华华等。参考图保留为历史资产，不删除、不覆盖。
+- 灰灰已教 18 词计入已学（§2）；其余旧词表按场景复用。
+
+## 16. 连接器与网站
+
+- 用 `muse.connector_search` 找连接器、`muse.skill_search` 找相关 skill；没有现成能力时按 custom connector 流程接入或自建。
+- 生成不用任何外部视频网站；不要为本系列打开 Kaggle 或 MiniMax 笔记本。
