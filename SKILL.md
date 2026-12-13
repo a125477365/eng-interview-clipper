@@ -1319,15 +1319,15 @@ overlay; and replaces the v5 1150x864 + bottom-band layout, retired
   v6 demo had it inverted, 42 vs 56, and the hierarchy read
   backwards against the reference.)
 - Subtitle center is the FULL frame (x=960). Code-sync note
-  (RESOLVED 2026-10-30, re-synced to v4 2026-12-01):
-  clipper.py's build_ass_landscape constants were synced to the
-  v4 values in this section (LEN 96, LZH 80 #FFC61A, LHh 66,
-  LE 72 #6EC88C, LEC 82, LEP 57, LEPCur 62, LZHn 64, LZHCur 70,
-  LCt 57, LCtCur 64, LDots 42, LSUB_CX=960, panel pitch 144,
-  row offsets ZH +48 / dots +80, row 1 EN y=200, subtitle centers
-  EN (960,964) / ZH (960,1042), LBar per-window geometry with the
-  (20,10) drawing offset) and verified by a test run regenerating
-  the approved v4 ASS byte-for-byte from clipper.py.
+  (re-synced 2026-12-13, supersedes the 2026-12-01 note which
+  claimed a sync that was not in the shipped code): clipper.py
+  build_ass_landscape constants now match this section — LEN 96,
+  LZH 80 #FFC61A, LHh 66, LE 72 #6EC88C, LEC 82, LEP 57,
+  LEPCur 62, LZHn 64, LZHCur 70, LCt 57, LCtCur 64, LDots 22,
+  LSUB_CX=960, panel pitch 144, row offsets ZH +48 / dots +74,
+  row 1 EN y=200, subtitle centers EN (960,964) / ZH (960,1042),
+  LBar selected-row bar x1190..1880 / y_en-68..+50 drawn via
+  \p1. Smoke-verified 2026-12-13 (ASS styles/bar/dots anchors).
   2026-12-01 bug fix folded in: the v3 EN {\fs} script computed 74
   {\fs} but its insertion regex never matched (missing the leading
   "{" before \pos), so 0 were applied — the {\fs} rule now lives
@@ -1470,7 +1470,9 @@ Do NOT use tight per-speaker crops — they don't suit vertical display
 
 - `clipper.make_covers()`: from a clean interview frame (person not
   stretched; burned-in logos stay visible, never blurred), produce BOTH
-  `cover_34.png` (1080x1440) and `cover_43.png` (1200x900).
+  `cover_34.png` (900x1200; 1080x1440 same ratio also accepted)
+  and `cover_43.png` (1200x900), each laid out for its own
+  ratio — never blur-pad one ratio into the other (§27f).
 - Cover copy hierarchy (2026-10-21 user final, three rounds): top
   kicker in small text (guest + topic only); headline line 1
   「英语听力精听课」 (English-listening first); headline line 2
@@ -4159,3 +4161,111 @@ a number.
 平台裁切（竖版上下裁切区、横版左右裁切区）确认全部文字在
 安全区内完整显示，查过才提交；发布时临时凑版、未审封面
 直接提交属违规。
+
+### §27g 实测参数表（2026-12-13 样片定版，通用参数，照此复现）
+
+以下为 §27 首支样片（横屏）经用户确认的实测值，后续各集照此
+执行，不得逐集改版式；代码实现在 clipper.py 对应函数，改参数
+须先改 skill 再同步代码。
+
+- 成片规格：1920x1080（横）/1080x1920（竖），30fps，yuv420p，
+  AAC，+faststart；NVENC CQ21（无显卡 libx264 crf20 veryfast）。
+  原片母版直接上传，不压缩转码（§15 高清铁律）。
+- 访谈段横屏：人物区 x=0..1150、生词栏 x=1150..1920 霜化底
+  （§9L 链：原帧缩 36x20 再放大、lutrgb 0.62/0.62/0.70）；
+  逐镜头人脸定裁切窗（场景检测分镜，单人近景脸居中、多人全景
+  等宽条带），等比裁切绝不拉伸，头部不截。
+- 字幕：EN 96 白粗体 pos(960,964)、ZH 80 金 #FFC61A
+  pos(960,1042)，一卡 EN1 行+ZH1 行，中文 ≤22 字，超宽按
+  §9L 的 {\fs} 规则缩字号不换行；生词在字幕中黄粗高亮。
+- 生词栏：header「本集生词 N 个」66px (1200,100)，进度 i/N
+  64px 金右对齐 x=1870；5 行窗、当前词在底行，pitch 144，
+  行1 EN y=200；EN 72 绿 #6EC88C（当前 82 金粗，长词/短语
+  57/62），ZH 64 白（当前 70 金），音标单斜杠在释义后，
+  ×N 57 灰（当前 64 金）右对齐 x=1870；选中条只包 EN+ZH
+  （y_en−68..+50，x 1190..1880，深色半透明），dots 22pt
+  锚点 y_en+74、墨迹 +57..+70，在条下方不压条不压下一行。
+  首帧即显面板、首词预选金，进度必须到 N/N。
+- 教学卡横屏（clipper.make_teaching_card_landscape）：深蓝渐变
+  底 (8,14,38)→(26,44,96)；左上「短语 i / N」36px 灰
+  (96,64)；目标短语金 #FFD700 粗体 96px（超宽缩至 ≥48）
+  横贯顶部居中 y=150；左栏要点白 48px 起 y=360、行距 104、
+  逐行出现（每步一张图，配音均分段对应要点近似同步）；
+  右栏例句框 x1160..1824/y360..880 圆角描金，「例句」金
+  40px，英文例句白粗 52px，中文释义软金 (245,214,123) 42px。
+- 教学卡竖屏（make_teaching_card_vertical）：1080x1920 同渐变
+  底，单列左排，文字 x≤880 避抖音右侧按钮列、y≤1560 避
+  底部标题区；短语金粗 84px，要点白 52px 行距 128，例句框
+  x72..880/y1180..1560。横竖同教学点同讲解稿同配音。
+- 引入段：访谈开头第一个句界插入，一句中文引入（模板：
+  「今天听{嘉宾}谈{话题}，遇到好短语我们停下来讲，一共
+  {N} 个。」），约 9 秒，中文男声；§27 不用标题覆盖。
+- 教学段拼装：报编号→上下文→重播原句（原声原画面、字幕
+  高亮目标短语）→教学卡（要点逐行）→例句朗读→回访谈；
+  暂停点以 ASR 句界为准（任务单时间落在句中时移到句末）；
+  每段 30–50 秒，讲解稿偏长会使原创占比超 30%，写稿时按
+  每段中文讲解 ≤ 约 180 字控制。
+- 配音：中文固定男声（内置 TTS）管引入/讲解/报题/回顾，
+  英文 Aria 管例句/练习答案；逐段合成、采样率统一 48kHz，
+  音量与访谈原声齐平（峰值约 −6dBFS），段间不加音乐；
+  合成后 ASR 回环逐段回听（中文 zh/英文 en），同音字差异
+  属识别误差不算错读，漏句/错读到影响理解必须重合成。
+- 练习卡（make_practice_card_landscape）：深渐变底，左上
+  「生词练习 i / N」36px 灰；题面白粗 80px 居中 y=380
+  （模板「第 N 题：{中文意思}，英文怎么说？」），男声报题后
+  停顿约 3 秒，亮答案金粗 96px y=620 + Aria 朗读；每题
+  约 8–10 秒。竖屏同内容按竖卡安全区排。
+- 回顾卡（make_teaching_review_card_landscape）：「本期短语
+  回顾」Serif 粗 64px (96,72)；每条英文金粗 56px 左列
+  x=96、中文释义白 44px 列 x=1220（x=1280/46px 会裁字，
+  已实测修正），行距 150；停留约 6 秒配回顾旁白。
+- §14c 复习屏：见 §14c（3 列×6 行、每页 18 条、5 秒/页、
+  来源行末页底部）；函数 make_review_card_landscape /
+  make_outro_review_landscape。
+- 字体：PIL 文字一律 _cjk_font 取 Noto CJK SC（.ttc index=2），
+  标题类用 Noto Serif CJK Bold SC，正文 Noto Sans CJK SC；
+  ASS fontname「Noto Sans CJK SC」（Windows 无此字体时
+  「Noto Sans SC」同族可替，须验证简体字形）。
+- 封面：横 4:3 1200x900、竖 3:4 900x1200（或 1080x1440
+  同比例），各按自身版式重排（§27f）；文案层级 §11
+  （kicker 嘉宾·话题金小字、大标题两行、副标白字带生词数、
+  账号徽章，横竖元素一致）；真人实拍帧、头部完整、logo
+  不擦；文字安全区：竖版左右边距 ≥70px、上下避 130px
+  裁切区，提交前模拟裁切查文字完整。
+- 发布字段（采访 §27）：标题结论句点名嘉宾；描述含本期
+  教学短语清单（英文短语逐个列）+ 生词数 + 来源行
+  「原视频：{频道}《{原标题}》」；话题 ≤5 个下拉点选成
+  选中态（英语听力/高中英语/四六级/雅思/真实对话为默认组，
+  按集微调）；抖音写章节（引入/访谈/教学N 交替/练习/回顾，
+  章节名 ≤12 字可缩写、时间点与成片一致，确认保存），
+  合集选访谈合集（仅首次提交可选）；B站分区知识→校园学习
+  （二级菜单打不开时报用户定夺，不代选其他子分区）；声明
+  自制/原创、不勾 AI 生成（表单预选 AI 时改「无需添加
+  自主声明」）；封面先行确认预览再提交；提交后后台回读
+  （作品ID/标题/封面/章节/话题/合集/状态），后台无此条
+  即未落服务器，绝不当成功、绝不盲目重复提交。
+- 检查清单（并入 §10/§25）：逐镜头抽帧政治审查（每帧界面
+  +每句声音）；字幕/教学稿全文政治关键词复扫；暂停点句界
+  核对；重播原句逐字核对；配音 ASR 回环全过；生词进度
+  N/N、面板首帧在屏；dots/选中条三位置（上/中/下行）抽帧
+  无压字；教学/练习/回顾/复习卡逐张目视简体无错字；
+  freezedetect 无长冻结；封面双版裁切模拟过。
+
+### §27h 全流程清单（照此走完一集）
+
+1. 选片门禁：§0 转载检查 + §6/§25 三层审查（对话/来源/
+   人物）+ 台湾零容忍 + 抖音/B站同源存活核查；命中先报
+   用户，不擅自开工。
+2. 下载原片（最高清），定选段（完整问答、首尾句完整无残句）。
+3. 转写（faster-whisper 词级时间戳）→ 校对英文 → 逐卡翻译
+   （中英对齐、中文 ≤22 字）→ 生词提取（§7，教学短语入栏）。
+4. 按 §27b/§27c 选教学点编号，写教学稿（引入/每段五步
+   讲解稿/例句/练习题面/回顾旁白），政治复扫。
+5. 配音合成（中文男声+Aria）→ ASR 回环校验 → 修错读。
+6. 渲染访谈段（逐镜头裁切窗、霜化生词栏、ASS 字幕）+
+   教学/练习/回顾/复习卡 → 交替拼装 → 封面双版。
+7. 短试看版（约 2 分钟关键段落+双版封面）给用户确认 →
+   通过后全版渲染一次 → §27g 检查清单全过。
+8. Word 文档（字幕稿+生词表+教学短语节）按 §23 归档。
+9. 发布等用户明确下令；按 §27g 发布字段提交，后台回读
+   确认；确认成功后删过程文件、成片归档、报告清理结果。

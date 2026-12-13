@@ -2032,15 +2032,14 @@ LSUB_CX = 960              # subtitle center x = middle of full frame
 EN_POS, ZH_POS = 964, 1042  # subtitle centers; measured ink tops 939/1020
 # --- v4 panel / {\fs} / LBar constants (user-approved 2026-11-30) ---
 LPANEL_ZH_OFF = 48         # gloss y = y_en + 48 (was 39)
-LPANEL_DOTS_OFF = 80       # dots y = y_en + 80 (was 69)
+LPANEL_DOTS_OFF = 74       # dots y = y_en + 74 (2026-12-13; ink +57..+70)
 LEN_LIMIT = 1840           # EN subtitle line width limit (px, libass)
 LEN_FS_MIN, LEN_FS_MAX = 76, 93
 LZH_LIMIT = 670            # panel gloss line width limit (px, libass)
 LBAR_X0_DRAW, LBAR_X1_DRAW = 1170, 1860  # LBar drawing x (renders +20)
 LBAR_OFF_X, LBAR_OFF_Y = 20, 10  # LBar style Alignment 7 + MarginL/V shift
-LBAR_PAD = 12              # bar extends 12 px beyond row content
-LBAR_T_CUR = {"LEC": 65, "LEPCur": 49}  # word ink top above y_en
-LBAR_DOTS_BOT = 75         # dots ink bottom = y_en + 75
+LBAR_TOP_OFF = -68         # bar top = y_en - 68 (2026-12-13: bar wraps
+LBAR_BOT_OFF = 50          # EN+ZH only, y_en-68..+50; dots below bar)
 _LAND_FONT_BOLD = "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc"
 _LAND_FONT_REG = "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc"
 _LAND_FONTDIR = "/usr/share/fonts"
@@ -2210,7 +2209,7 @@ def build_ass_landscape(segments: list[dict], vocab: list[dict],
              "0,0,0,0,100,100,0,0,1,2,0,3,20,20,10,1")
     L.append(f"Style: LCtCur,{FONT},64,&H001AC6FF,&H000019FF,&H00000000,&H80000000,"
              "-1,0,0,0,100,100,0,0,1,2,0,3,20,20,10,1")
-    L.append(f"Style: LDots,{FONT},42,&H00FFFFFF,&H000019FF,&H00000000,&H80000000,"
+    L.append(f"Style: LDots,{FONT},22,&H00FFFFFF,&H000019FF,&H00000000,&H80000000,"
              "0,0,0,0,100,100,0,0,1,0,0,1,20,20,10,1")
     # LBar: the current-row background bar. Alignment 7 + MarginL 20 /
     # MarginV 10 shifts every \p1 drawing by (+20,+10) on render, so
@@ -2368,8 +2367,8 @@ def build_ass_landscape(segments: list[dict], vocab: list[dict],
     # panel — the same order the v1/v4 files were built in. ----
     _bar_events = []
     for (a, b, cur_style, y_en) in _bar_windows:
-        top = y_en - LBAR_T_CUR[cur_style] - LBAR_PAD
-        bot = y_en + LBAR_DOTS_BOT + LBAR_PAD
+        top = y_en + LBAR_TOP_OFF
+        bot = y_en + LBAR_BOT_OFF
         rect = (top, bot)
         if (_bar_events and _bar_events[-1][2] == rect
                 and _bar_events[-1][1] == a):
@@ -2711,3 +2710,170 @@ def make_outro_review_landscape(vocab: list[dict], phrases: list[dict],
         parts.append(part)
     concat_mp4s(parts, out_mp4)
     return out_mp4, n_pages, n_pages * page_seconds
+
+
+# ======================================================================
+# SECTION: §14c review outro + §27 teaching cards + §24f title overlay
+# (added 2026-12-13 reproducibility sync; specs in SKILL.md §14c/§27/§24f)
+# ======================================================================
+_SANS_B = "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc"
+_SANS_R = "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc"
+_SERIF_B = "/usr/share/fonts/opentype/noto/NotoSerifCJK-Bold.ttc"
+_GOLD = (255, 215, 0)
+_GOLD_SOFT = (245, 214, 123)
+_WHITE = (255, 255, 255)
+_GRAY = (170, 178, 190)
+
+
+def _gradient_bg(W, H, top=(8, 14, 38), bottom=(26, 44, 96)):
+    from PIL import Image, ImageDraw
+    img = Image.new("RGB", (W, H), top)
+    d = ImageDraw.Draw(img)
+    for y in range(H):
+        d.line([(0, y), (W, y)], fill=tuple(
+            int(top[i] + (bottom[i] - top[i]) * y / H) for i in range(3)))
+    return img
+
+
+def _fit_font(draw, text, font_path, size, max_w, min_size=28):
+    """Shrink font until text fits max_w; returns (font, width)."""
+    while size > min_size:
+        f = _cjk_font(font_path, size)
+        bb = draw.textbbox((0, 0), text, font=f)
+        if bb[2] - bb[0] <= max_w:
+            return f, bb[2] - bb[0]
+        size -= 2
+    f = _cjk_font(font_path, min_size)
+    bb = draw.textbbox((0, 0), text, font=f)
+    return f, bb[2] - bb[0]
+
+
+def make_teaching_card_landscape(phrase: str, points: list, example_en: str,
+                                 example_zh: str, out_png: str,
+                                 index: int = 1, total: int = 1,
+                                 visible_points: int | None = None):
+    """§27d landscape teaching card (1920x1080): phrase across the top
+    in gold, left = explanation points (逐行出现: render one PNG per
+    visible_points step), right = example box. Deep gradient bg."""
+    from PIL import ImageDraw
+    W, H = LW, LH
+    img = _gradient_bg(W, H)
+    d = ImageDraw.Draw(img, "RGBA")
+    d.text((96, 64), f"短语 {index} / {total}",
+           font=_cjk_font(_SANS_R, 36), fill=_GRAY)
+    f, w = _fit_font(d, phrase, _SANS_B, 96, W - 192, 48)
+    d.text(((W - w) / 2, 150), phrase, font=f, fill=_GOLD)
+    pts = points if visible_points is None else points[:visible_points]
+    y = 360
+    for pt in pts:
+        pf, _ = _fit_font(d, pt, _SANS_R, 48, 980, 34)
+        d.text((96, y), "· " + pt, font=pf, fill=_WHITE)
+        y += 104
+    # example box, right column
+    d.rounded_rectangle([1160, 360, 1824, 880], radius=28,
+                        fill=(255, 255, 255, 18),
+                        outline=(255, 215, 0, 160), width=3)
+    d.text((1210, 400), "例句", font=_cjk_font(_SANS_B, 40), fill=_GOLD)
+    ef, _ = _fit_font(d, example_en, _SANS_B, 52, 560, 36)
+    d.text((1210, 490), example_en, font=ef, fill=_WHITE)
+    zf, _ = _fit_font(d, example_zh, _SANS_R, 42, 560, 32)
+    d.text((1210, 640), example_zh, font=zf, fill=_GOLD_SOFT)
+    img.save(out_png)
+    return out_png
+
+
+def make_teaching_card_vertical(phrase: str, points: list, example_en: str,
+                                example_zh: str, out_png: str,
+                                index: int = 1, total: int = 1,
+                                visible_points: int | None = None):
+    """§27d vertical teaching card (1080x1920): single column, text
+    kept left of the Douyin right button column (x<=880) and above
+    the bottom title zone (y<=1560). Same content as landscape."""
+    from PIL import ImageDraw
+    W, H = 1080, 1920
+    img = _gradient_bg(W, H)
+    d = ImageDraw.Draw(img, "RGBA")
+    d.text((72, 180), f"短语 {index} / {total}",
+           font=_cjk_font(_SANS_R, 40), fill=_GRAY)
+    f, _ = _fit_font(d, phrase, _SANS_B, 84, 800, 44)
+    d.text((72, 260), phrase, font=f, fill=_GOLD)
+    pts = points if visible_points is None else points[:visible_points]
+    y = 520
+    for pt in pts:
+        pf, _ = _fit_font(d, pt, _SANS_R, 52, 800, 38)
+        d.text((72, y), "· " + pt, font=pf, fill=_WHITE)
+        y += 128
+    d.rounded_rectangle([72, 1180, 880, 1560], radius=28,
+                        fill=(255, 255, 255, 18),
+                        outline=(255, 215, 0, 160), width=3)
+    d.text((120, 1220), "例句", font=_cjk_font(_SANS_B, 44), fill=_GOLD)
+    ef, _ = _fit_font(d, example_en, _SANS_B, 56, 700, 38)
+    d.text((120, 1310), example_en, font=ef, fill=_WHITE)
+    zf, _ = _fit_font(d, example_zh, _SANS_R, 46, 700, 34)
+    d.text((120, 1440), example_zh, font=zf, fill=_GOLD_SOFT)
+    img.save(out_png)
+    return out_png
+
+
+def make_practice_card_landscape(zh_meaning: str, out_png: str,
+                                 index: int = 1, total: int = 1,
+                                 answer_en: str = ""):
+    """§27e practice card: question state (answer_en empty) shows only
+    the Chinese meaning; answer state adds the gold English phrase.
+    Render both states; hold question ~3 s pause, then answer."""
+    from PIL import ImageDraw
+    W, H = LW, LH
+    img = _gradient_bg(W, H)
+    d = ImageDraw.Draw(img, "RGBA")
+    d.text((96, 64), f"生词练习 {index} / {total}",
+           font=_cjk_font(_SANS_R, 36), fill=_GRAY)
+    q = f"第 {index} 题：{zh_meaning}，英文怎么说？"
+    f, w = _fit_font(d, q, _SANS_B, 80, W - 192, 44)
+    d.text(((W - w) / 2, 380), q, font=f, fill=_WHITE)
+    if answer_en:
+        af, aw = _fit_font(d, answer_en, _SANS_B, 96, W - 192, 48)
+        d.text(((W - aw) / 2, 620), answer_en, font=af, fill=_GOLD)
+    img.save(out_png)
+    return out_png
+
+
+def make_teaching_review_card_landscape(items: list, out_png: str):
+    """§27e 回顾卡: all teaching phrases, EN left / ZH gloss column at
+    x=1220, 44px (measured fix: x=1280/46px clipped the last gloss)."""
+    from PIL import ImageDraw
+    W, H = LW, LH
+    img = _gradient_bg(W, H)
+    d = ImageDraw.Draw(img, "RGBA")
+    d.text((96, 72), "本期短语回顾", font=_cjk_font(_SERIF_B, 64),
+           fill=_WHITE)
+    y = 260
+    for i, it in enumerate(items, 1):
+        en, zh = it["phrase"], it.get("gloss", "")
+        f, _ = _fit_font(d, f"{i}. {en}", _SANS_B, 56, 1040, 38)
+        d.text((96, y), f"{i}. {en}", font=f, fill=_GOLD)
+        zf, _ = _fit_font(d, zh, _SANS_R, 44, 620, 32)
+        d.text((1220, y + 8), zh, font=zf, fill=_WHITE)
+        y += 150
+    img.save(out_png)
+    return out_png
+
+
+def title_overlay_events(kicker: str, title_lines: list, subline: str,
+                         start: float = 0.0, dur: float = 7.0,
+                         center_x: int = 575) -> list:
+    """§24f 7 s title overlay ASS Dialogue lines (non-§27 interview).
+    Landscape: centered on the PERSON zone (x=575), not full frame,
+    so it never covers the vocab panel. Caller merges into the ASS
+    with styles TTitle (96 bold white) / TKick (44 gold) / TSub
+    (48 white) defined; returns event strings."""
+    a, b = _ass_time(start), _ass_time(start + dur)
+    ev = [f"Dialogue: 2,{a},{b},TKick,,0,0,0,,"
+          f"{{\\pos({center_x},300)\\an5}}{kicker}"]
+    y = 430
+    for line in title_lines:
+        ev.append(f"Dialogue: 2,{a},{b},TTitle,,0,0,0,,"
+                  f"{{\\pos({center_x},{y})\\an5}}{line}")
+        y += 140
+    ev.append(f"Dialogue: 2,{a},{b},TSub,,0,0,0,,"
+              f"{{\\pos({center_x},{y + 20})\\an5}}{subline}")
+    return ev
