@@ -765,7 +765,7 @@ import sys
 
 W, H = 1080, 1920
 VID_H = 608
-VID_Y = 656          # video top edge: centered (960-304)
+VID_Y = 610          # video top edge (§27g 2026-12-14: y=610, 1080x608 full-width)
 PANEL_Y = 180        # vocab panel top: below iPhone status bar/Dynamic Island (~177px safe)
 PANEL_H = 400        # 4 rows
 PANEL_L = 290        # vocab text left (centered: (290+790)/2=540)
@@ -1377,7 +1377,7 @@ def compose(source: str, segments: list[dict], vocab: list[dict],
     _crop = "" if pre_cropped else "crop=980:551:150:85,"
     vf = (
         f"[0:v]{_crop}scale=1080:608,setsar=1,fps=30[v];"
-        f"[v]pad=1080:1920:0:{VID_Y}:color=black[vp];"
+        f"[v]pad=1080:1920:0:{VID_Y}:color=0x0A0E1A[vp];"  # §27f: same deep bg as teaching/practice/review cards, no frosted/black
         f"[vp]subtitles={ass_path}:fontsdir=/usr/share/fonts,format=yuv420p[out]"
     )
     cmd = ["ffmpeg", "-y", "-v", "error",
@@ -2786,31 +2786,91 @@ def make_teaching_card_vertical(phrase: str, points: list, example_en: str,
                                 example_zh: str, out_png: str,
                                 index: int = 1, total: int = 1,
                                 visible_points: int | None = None):
-    """§27d vertical teaching card (1080x1920): single column, text
-    kept left of the Douyin right button column (x<=880) and above
-    the bottom title zone (y<=1560). Same content as landscape."""
-    from PIL import ImageDraw
+    """§27g vertical teaching card (1080x1920, 2026-12-14 user-confirmed):
+    solid deep bg #0A0E1A (same as whole vertical film), gold top line 6px,
+    single column x=72; label 40px gray y=180; phrase gold bold 84px y=260;
+    points white 46px from y=560 pitch 110; example box x72..880/y1120..1500,
+    label gold 40px, EN white 48px, ZH soft-gold 42px. Text x<=880 keeps
+    clear of the Douyin right button column."""
+    from PIL import Image, ImageDraw
     W, H = 1080, 1920
-    img = _gradient_bg(W, H)
+    img = Image.new("RGB", (W, H), (10, 14, 26))
     d = ImageDraw.Draw(img, "RGBA")
-    d.text((72, 180), f"短语 {index} / {total}",
+    d.rectangle([0, 0, W, 6], fill=_GOLD)
+    d.text((72, 180), f"第 {index} 个短语",
            font=_cjk_font(_SANS_R, 40), fill=_GRAY)
     f, _ = _fit_font(d, phrase, _SANS_B, 84, 800, 44)
     d.text((72, 260), phrase, font=f, fill=_GOLD)
     pts = points if visible_points is None else points[:visible_points]
-    y = 520
+    y = 560
     for pt in pts:
-        pf, _ = _fit_font(d, pt, _SANS_R, 52, 800, 38)
+        pf, _ = _fit_font(d, pt, _SANS_R, 46, 800, 34)
         d.text((72, y), "· " + pt, font=pf, fill=_WHITE)
-        y += 128
-    d.rounded_rectangle([72, 1180, 880, 1560], radius=28,
+        y += 110
+    d.rounded_rectangle([72, 1120, 880, 1500], radius=28,
                         fill=(255, 255, 255, 18),
                         outline=(255, 215, 0, 160), width=3)
-    d.text((120, 1220), "例句", font=_cjk_font(_SANS_B, 44), fill=_GOLD)
-    ef, _ = _fit_font(d, example_en, _SANS_B, 56, 700, 38)
-    d.text((120, 1310), example_en, font=ef, fill=_WHITE)
-    zf, _ = _fit_font(d, example_zh, _SANS_R, 46, 700, 34)
-    d.text((120, 1440), example_zh, font=zf, fill=_GOLD_SOFT)
+    d.text((120, 1160), "例句", font=_cjk_font(_SANS_B, 40), fill=_GOLD)
+    ef, _ = _fit_font(d, example_en, _SANS_B, 48, 700, 34)
+    d.text((120, 1240), example_en, font=ef, fill=_WHITE)
+    zf, _ = _fit_font(d, example_zh, _SANS_R, 42, 700, 32)
+    d.text((120, 1360), example_zh, font=zf, fill=_GOLD_SOFT)
+    img.save(out_png)
+    return out_png
+
+
+def make_practice_card_vertical(zh_meaning: str, out_png: str,
+                                index: int = 1, total: int = 1,
+                                answer_en: str = ""):
+    """§27g vertical practice card (1080x1920, 2026-12-14 user-confirmed):
+    solid deep bg #0A0E1A, centered: title gold bold 64px y=300,
+    label gray 44px y=520, question white bold 84px y=700,
+    prompt gray 48px y=850, answer gold bold 64px y=1100 (answer state).
+    Render both states; hold question ~3 s, then answer."""
+    from PIL import Image, ImageDraw
+    W, H = 1080, 1920
+    img = Image.new("RGB", (W, H), (10, 14, 26))
+    d = ImageDraw.Draw(img, "RGBA")
+
+    def centered(text, y, size, fill, bold=True):
+        f, w = _fit_font(d, text, _SANS_B if bold else _SANS_R, size, W - 144, 36)
+        d.text(((W - w) / 2, y), text, font=f, fill=fill)
+
+    centered("生词练习", 300, 64, _GOLD)
+    centered(f"第 {index} 题", 520, 44, _GRAY, bold=False)
+    centered(zh_meaning, 700, 84, _WHITE)
+    centered("英文怎么说？", 850, 48, _GRAY, bold=False)
+    if answer_en:
+        centered(answer_en, 1100, 64, _GOLD)
+    img.save(out_png)
+    return out_png
+
+
+def make_teaching_review_card_vertical(items: list, out_png: str,
+                                       source_line: str = ""):
+    """§27g vertical review card (1080x1920, 2026-12-14 user-confirmed):
+    solid deep bg #0A0E1A; title gold bold 64px centered y=260;
+    items left x=90 from y=460, EN white 52px + ZH soft-green 40px,
+    pitch 190; source line gray 30px centered y=1560 (§27e: vertical
+    ends here, no §14c review screen)."""
+    from PIL import Image, ImageDraw
+    W, H = 1080, 1920
+    img = Image.new("RGB", (W, H), (10, 14, 26))
+    d = ImageDraw.Draw(img, "RGBA")
+    title = "本集短语回顾"
+    f, w = _fit_font(d, title, _SANS_B, 64, W - 144, 40)
+    d.text(((W - w) / 2, 260), title, font=f, fill=_GOLD)
+    y = 460
+    for i, it in enumerate(items, 1):
+        en, zh = it["phrase"], it.get("gloss", "")
+        ef, _ = _fit_font(d, f"{i}. {en}", _SANS_B, 52, 900, 34)
+        d.text((90, y), f"{i}. {en}", font=ef, fill=_WHITE)
+        zf, _ = _fit_font(d, zh, _SANS_R, 40, 900, 30)
+        d.text((90, y + 72), zh, font=zf, fill=(110, 200, 140))
+        y += 190
+    if source_line:
+        sf, sw = _fit_font(d, source_line, _SANS_R, 30, W - 144, 24)
+        d.text(((W - sw) / 2, 1560), source_line, font=sf, fill=_GRAY)
     img.save(out_png)
     return out_png
 
