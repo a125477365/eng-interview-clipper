@@ -63,7 +63,7 @@ into a build of the other. Three buckets only:
   immersive listening practice; §19 immersive daily conversation; §20
   new-line shared rules (screening, intro sting, collections, weekly
   cadence, style freeze); §21 bedtime late-night English.
-- §23 download docs (Word, Simplified-only, local only — no Baidu upload since 2026-12-18);
+- §23 download docs (Word, Simplified-only, local only);
   §24 dual-version + ASR gate + paragraph build; §25 four-line full
   review (highest gate, every frame + every sentence); §27 interview
   teaching-insertion segments (interview line, both orientations).
@@ -2232,7 +2232,7 @@ Traditional (§24a) and passes the ASR gate (§24b).
   致的封面，可以没有文字。封面不带“完整版”字样（新线各期
   均为独立单期，不是访谈完整版）。本条封面要求仅针对三条新线视频（沉浸式英语听力练习、沉浸式日常英语对话、睡前英语静听），采访视频封面另见访谈线规则、不适用本条。
 - 下载文档见 §23（简体版一份、字幕稿为准、采访字幕＋生词表
-  同一文件；2026-12-18 起不再上传百度网盘，只留本地）。
+  同一文件，只留本地）。
 - 发布时四项必办（2026-10-30 用户立下，仅三条新线，不含采访
   视频）：上传时在发布表单里选好定时发布时间、合集、选原创（2026-11-05 用户令：不再选 AI 生成；有原创选项就选，无则不选）；封面因发布页上传按钮对浏览器无响应，走
   编辑页提交。合集是上传时选的，不是发布后才选的；且只在第
@@ -2753,13 +2753,11 @@ a number.
   covers video generation for the 4 types only. Do not import
   non-generation MEMORY items into build decisions.
 
-## §23 下载文档（2026-10-30 用户立下，通用；2026-12-18 用户令：百度网盘不再上传）
+## §23 下载文档（2026-10-30 用户立下，通用）
 
 - Every generated video gets a Word doc named exactly after the video
   title. Generate right after generation, so the doc is ready by
-  publish time. **不再上传百度网盘**（2026-12-18 用户令「百度网盘
-  不用转了」）：文档只留本地项目目录/归档位置，不传任何网盘、
-  不维护分享链接；百度连接器授权过期也不用再续。
+  publish time. 文档只留本地项目目录/归档位置，不传任何网盘。
 
 - Doc content is English only, format approved 2026-10-30. Interview
   full versions and clips: subtitle sentences, numbered. Listening:
