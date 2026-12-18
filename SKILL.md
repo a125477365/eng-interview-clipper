@@ -63,7 +63,7 @@ into a build of the other. Three buckets only:
   immersive listening practice; §19 immersive daily conversation; §20
   new-line shared rules (screening, intro sting, collections, weekly
   cadence, style freeze); §21 bedtime late-night English.
-- §23 download docs (Word, Simplified-only, Baidu folder, one share);
+- §23 download docs (Word, Simplified-only, local only — no Baidu upload since 2026-12-18);
   §24 dual-version + ASR gate + paragraph build; §25 four-line full
   review (highest gate, every frame + every sentence); §27 interview
   teaching-insertion segments (interview line, both orientations).
@@ -2232,7 +2232,7 @@ Traditional (§24a) and passes the ASR gate (§24b).
   致的封面，可以没有文字。封面不带“完整版”字样（新线各期
   均为独立单期，不是访谈完整版）。本条封面要求仅针对三条新线视频（沉浸式英语听力练习、沉浸式日常英语对话、睡前英语静听），采访视频封面另见访谈线规则、不适用本条。
 - 下载文档见 §23（简体版一份、字幕稿为准、采访字幕＋生词表
-  同一文件、百度网盘文件夹「英语视频文档」同一分享）。
+  同一文件；2026-12-18 起不再上传百度网盘，只留本地）。
 - 发布时四项必办（2026-10-30 用户立下，仅三条新线，不含采访
   视频）：上传时在发布表单里选好定时发布时间、合集、选原创（2026-11-05 用户令：不再选 AI 生成；有原创选项就选，无则不选）；封面因发布页上传按钮对浏览器无响应，走
   编辑页提交。合集是上传时选的，不是发布后才选的；且只在第
@@ -2247,7 +2247,7 @@ Traditional (§24a) and passes the ASR gate (§24b).
   - 集合选择：只在第一次提交（上传表单）时可选；提交后、发布前（定时中/审核中）编辑页选不上；合集下拉点不开时先看视频状态：已是定时发布中即属此规则，不要反复点；漏选的补救二选一：①视频尚未发布——删旧定时、原样重传，第一次提交即选上合集（重传须原标题/描述/标签/定时不变）；②视频已发布——经合集管理补加。已发布的视频绝不删了原样重传（平台去重机制判重复/搬运压推荐）。
   - 发布时间：周五批次——三条线周五上午集中生成（睡前 07:19、听力 08:19、对话 09:19），周五统一交用户审核，审核通过后周五一次上传全部三条，上传界面定时发布时间填原档期（听力周五 18:00、对话周六 18:00、睡前周日 18:00）；无批准绝不发；批准晚于档期则立即发。（注：周六/周日档期已被 2026-11-22 发布日历取代——以后只在周一、三、五发布，见 §20d 顶部。）平台规则：定时视频编辑保存时，距发布时间不足 2 小时或超过 14 天会被拒（“定时时长不短于2小时，不长于14天”）；编辑提交后视频进审核中、无继续编辑入口，审核通过后回到定时发布中，定时时间不变。
   - 每次编辑提交后复核清单：标题、简介、标签、合集、声明、定时时间——除本次授权改的项外其余必须与原来一致；列表缩略图已更新；封面检测通过。任一项不符先汇报、不擅自再提交。
-  - 视频改名联动：视频标题改了，下载文档文件名须同步改为新标题并重新上传到百度网盘文件夹“英语视频文档”（同一文件夹、同一个分享），旧标题文档处理掉，保证一视频一份文档。
+  - 视频改名联动：视频标题改了，下载文档文件名须同步改为新标题，旧标题文档处理掉，保证一视频一份文档（2026-12-18 起文档只留本地、不传网盘）。
   - 话题标签（2026-10-30 晚用户定，仅三条新线）：每视频最多 5 个，优先顺序 #小学英语 #启蒙英语 #初中英语 #高中英语，第 5 个按本线补一个最贴切的——听力 #英语听力、对话 #英语口语、睡前 #睡前英语。添加方法：输入话题后点一次话题、再从下拉列表里选，字体变色才生效；上限 5 个。
 - 多平台发布核对清单（2026-11-01 用户令：以抖音四项必办为模板；TikTok 标签＋YouTube 声明/类别漏写教训）：每平台发布前按其详情页字段逐项列出、逐项核对，含默认值项；核对只核任务单上的项等于没核，漏掉的项留默认值无人发现。本清单针对三条新线；采访线按 §15（实拍一律不勾 AI 声明；B站自制勾选、AI 不勾）。（2026-11-05 用户令：三条新线改与采访线一致——都不选 AI 生成，选原创/自制；此前“新线与采访线相反”的区分作废。）
   - 抖音：沿用上条四项必办＋复核清单（定时/合集/原创声明/封面走编辑页；标题/简介/5 标签/合集/声明/定时）。
@@ -2753,12 +2753,13 @@ a number.
   covers video generation for the 4 types only. Do not import
   non-generation MEMORY items into build decisions.
 
-## §23 下载文档与网盘（2026-10-30 用户立下，通用）
+## §23 下载文档（2026-10-30 用户立下，通用；2026-12-18 用户令：百度网盘不再上传）
 
 - Every generated video gets a Word doc named exactly after the video
-  title, uploaded to Baidu Netdisk. Generate and upload right after
-  generation, so the doc is ready by publish time. No extra approval
-  is needed for the upload itself.
+  title. Generate right after generation, so the doc is ready by
+  publish time. **不再上传百度网盘**（2026-12-18 用户令「百度网盘
+  不用转了」）：文档只留本地项目目录/归档位置，不传任何网盘、
+  不维护分享链接；百度连接器授权过期也不用再续。
 
 - Doc content is English only, format approved 2026-10-30. Interview
   full versions and clips: subtitle sentences, numbered. Listening:
@@ -2778,28 +2779,9 @@ a number.
   title). Traditional versions get NO doc — neither a subtitle doc
   nor a vocab doc. This applies to all 4 lines.
 
-- Docs live in `~/workspace/new-lines/downloads/`, built by
-  `generate_download_docs.py`. Upload with the Baidu connector helper
-  `~/workspace/custom-connectors/custom.baidu-netdisk/bin/upload_docs.py`,
-  which uploads into the folder `/英语视频文档` and skips files already
-  present there.
-
-- The folder is shared once, as one private share with one link and one
-  extraction code. The share create API returns 404 for this personal
-  app, so create the share once via the Baidu web UI or App. Later docs
-  go into the same folder under that same share; do not create a new
-  share per video.
-
-- Baidu token lifetime and form rule (2026-11-01 re-authorization):
-  the access_token lasts 30 days; when it expires, re-authorize
-  through the simplified OAuth flow (response_type=token,
-  redirect_uri=oob, scope=basic,netdisk) and submit the new token
-  via the secure form. The form takes ONLY the access_token shown
-  on the authorize page — never the AppKey/SecretKey from the app
-  console, and never in chat. API calls must carry a browser-like
-  User-Agent header; the default Python-urllib User-Agent is
-  rejected with HTTP 403 (error code 1010). Full flow: the
-  custom.baidu-netdisk connector doc.
+- Docs live in `~/workspace/new-lines/downloads/`（或该视频项目
+  目录），built by `generate_download_docs.py`。只生成、只留本地，
+  不上传（见上条 2026-12-18 用户令）。
 
 ## §24 简繁双版、音频校验与睡前段落生成（2026-11-01 用户立下）
 
