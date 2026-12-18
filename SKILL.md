@@ -635,6 +635,23 @@ supersedes the 2026-10-17 per-video stance)
 - 全面审查见 §25（2026-11-01 用户令，4 线通用最高 gate）：每一帧
   界面＋每一句声音都查，禁政治人物；§6 原“外国政治人物标时间戳
   交用户定夺、不自动剪”口径由 §25 取代（定夺机制保留，默认是禁）。
+- **Candidate selection — latest and high-attention only**
+  (2026-12-14 / 2026-12-16 user rules): when the assistant proposes
+  the next interview (as opposed to the user naming one), a candidate
+  must pass ALL of these before it is presented: (a) it is a latest
+  interview — newly published, not an old clip however clean or
+  popular; (b) attention is high (views / discussion clearly ahead
+  of comparable new interviews, stated with the actual figure);
+  (c) the guest is well known in China; (d) political / religion
+  risk is pre-screened clean before presenting — a candidate whose
+  usable material depends on dodging large political segments is
+  excluded up front, not presented with caveats. Verify the item is
+  an actual new interview, not a compilation / re-upload channel or
+  a news livestream. A specific clip the user declined is closed and
+  never re-pitched; a candidate the user deferred stays parked
+  until the revisit date they named and is not pressed before then.
+  If nothing passes, say so and keep watching — do not fill the
+  list with older or riskier pieces.
 
 ### 6a. Copyright — read before you publish
 
@@ -4268,6 +4285,12 @@ x=1150..1920 做开场信息栏：半透明深色底、白字，内容=
   音量与访谈原声齐平（峰值约 −6dBFS），段间不加音乐；
   合成后 ASR 回环逐段回听（中文 zh/英文 en），同音字差异
   属识别误差不算错读，漏句/错读到影响理解必须重合成。
+  拼接声道坑（2026-12-18 实测）：访谈段立体声、配音段单声道，
+  用 concat demuxer 直拼会把单声道帧按立体声解码成杂音
+  （访谈段正常、配音段起全是杂声）；多段拼接一律走 concat
+  filter，每路先 aresample=48000+aformat 统一立体声再拼
+  （配音单声道扩立体声、左右相同，访谈立体声原样保留，
+  绝不把全片压成单声道）；交付前逐段 volumedetect 验音量。
 - 练习卡（make_practice_card_landscape）：深渐变底，左上
   「生词练习 i / N」36px 灰；题面白粗 80px 居中 y=380
   （模板「第 N 题：{中文意思}，英文怎么说？」），男声报题后
